@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { IntegrationCatalogSurface, McpSourcePreset } from "@rakazo/contracts";
-import { Button, Field, FieldDescription, FieldLabel, Input, OptionSelect } from "@rakazo/ui-web";
+import type { IntegrationCatalogSurface, McpSourcePreset } from "@allora/contracts";
+import { Button, Field, FieldDescription, FieldLabel, Input, OptionSelect } from "@allora/ui-web";
 import { useState } from "react";
 import { ViewTitle } from "./parts";
 

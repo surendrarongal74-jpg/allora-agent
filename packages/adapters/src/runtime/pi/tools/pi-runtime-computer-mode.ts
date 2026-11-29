@@ -1,6 +1,6 @@
 import type { AgentTool } from "@earendil-works/pi-agent-core";
-import type { AgentRunModel, AgentRunRequest } from "@rakazo/adapter-kit";
-import { DEFAULT_THINKING_LEVEL } from "@rakazo/contracts";
+import type { AgentRunModel, AgentRunRequest } from "@allora/adapter-kit";
+import { DEFAULT_THINKING_LEVEL } from "@allora/contracts";
 import type {
   ComputerModeCheckpoint,
   ComputerModeSelection,

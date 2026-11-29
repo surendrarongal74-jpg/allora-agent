@@ -1,11 +1,11 @@
-appId: com.rakazo.app
+appId: com.allora.app
 name: Messaging
 ---
 - runFlow:
     file: ../subflows/sign-in.yaml
     env:
-      RAKAZO_ACTIVE_EMAIL: ${RAKAZO_SCREENSHOT_EMAIL}
-- openLink: "rakazo:///messaging"
+      ALLORA_ACTIVE_EMAIL: ${ALLORA_SCREENSHOT_EMAIL}
+- openLink: "allora:///messaging"
 - extendedWaitUntil:
     visible: ".*#launch.*"
     timeout: 15000

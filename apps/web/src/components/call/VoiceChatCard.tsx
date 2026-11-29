@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { VoiceChatGroup } from "@rakazo/core";
+import { useTimeout } from "@allora/chat-ui/hooks";
+import type { VoiceChatGroup } from "@allora/core";
 import {
   callRequestBlock,
   speechFromBlocks,
   voiceChatDuration,
   voiceChatSummary,
-} from "@rakazo/core";
-import { Button, buttonVariants, Collapsible, CollapsibleContent, cn } from "@rakazo/ui-web";
+} from "@allora/core";
+import { Button, buttonVariants, Collapsible, CollapsibleContent, cn } from "@allora/ui-web";
 import { ChevronDown, Phone, PhoneIncoming, PhoneMissed } from "lucide-react";
 import { useMemo, useState } from "react";
 import { BuiCard } from "../ai/primitives";

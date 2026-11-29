@@ -3,8 +3,8 @@ import type {
   RpcInput,
   RpcOutput,
   ActionApprovalRule as StoredActionApprovalRule,
-} from "@rakazo/contracts";
-import { BUILTIN_TOOL_NAMES } from "@rakazo/contracts";
+} from "@allora/contracts";
+import { BUILTIN_TOOL_NAMES } from "@allora/contracts";
 
 export { isSecretAskBlock } from "../asks/ask-kind.js";
 

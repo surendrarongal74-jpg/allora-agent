@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
-import type { AdapterContext, ArtifactStore, SecretStore } from "@rakazo/adapter-kit";
-import { forgetPageShareSecrets } from "@rakazo/adapters";
+import type { AdapterContext, ArtifactStore, SecretStore } from "@allora/adapter-kit";
+import { forgetPageShareSecrets } from "@allora/adapters";
 import type {
   Actor,
   PageDetail,
@@ -8,16 +8,16 @@ import type {
   PageSummary,
   PageVisibility,
   SharedPage,
-} from "@rakazo/contracts";
-import { pageReviewPath, pageShareTokenFromSlug, pageShareUrl } from "@rakazo/contracts";
-import { ClientError, escapeSearchWildcards } from "@rakazo/core";
+} from "@allora/contracts";
+import { pageReviewPath, pageShareTokenFromSlug, pageShareUrl } from "@allora/contracts";
+import { ClientError, escapeSearchWildcards } from "@allora/core";
 import type {
   PageShareSecret,
   Prisma,
   PrismaClient,
   StoredPageImage,
   ThreadEvents,
-} from "@rakazo/db";
+} from "@allora/db";
 import {
   cancelPageGrantRequests,
   findPageVersionImage,
@@ -31,8 +31,8 @@ import {
   runAsSystem,
   signalPage,
   signalPageUsers,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/db";
+import { getLogger } from "@allora/logging";
 
 const PAGE_SHARE_SECRET_KIND = "page_share";
 const DEFAULT_LIST_LIMIT = 30;

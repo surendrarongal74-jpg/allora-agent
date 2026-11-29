@@ -4,8 +4,8 @@ import type {
   PartnerProgram,
   ProductAnalytics,
   TransactionalEmailProvider,
-} from "@rakazo/adapter-kit";
-import { LAST_SIGN_IN_COOKIE, PartnerClickId, SignupAttribution } from "@rakazo/contracts";
+} from "@allora/adapter-kit";
+import { LAST_SIGN_IN_COOKIE, PartnerClickId, SignupAttribution } from "@allora/contracts";
 import {
   displayName,
   emailAllowed,
@@ -16,16 +16,16 @@ import {
   partnerClickFromHeaders,
   signupAttributionFromHeaders,
   signupPolicyFromEnv,
-} from "@rakazo/core";
-import type { PrismaClient, SecurityEventType } from "@rakazo/db";
+} from "@allora/core";
+import type { PrismaClient, SecurityEventType } from "@allora/db";
 import {
   bootstrapUserSpace,
   clearAccountIdentity,
   OwnedOrganizationHasMembersError,
   recordSecurityEvent,
   SpaceDeletionInProgressError,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@allora/db";
+import { bestEffort } from "@allora/logging";
 import type { BetterAuthOptions, BetterAuthPlugin } from "better-auth";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
@@ -167,7 +167,7 @@ function isUnusedEmailCodePath(path: string, body: { type?: unknown } | undefine
  * The only header Better Auth reads a client IP from. The API sets it from the socket peer and its
  * trusted proxies and drops any client-supplied copy, so a caller cannot choose its own address.
  */
-export const CLIENT_IP_HEADER = "x-rakazo-client-ip";
+export const CLIENT_IP_HEADER = "x-allora-client-ip";
 
 /** Routes that end sessions other than the caller's own sign-out. Recorded per deleted session. */
 const REVOCATION_PATHS = new Set(["/revoke-session", "/revoke-sessions", "/revoke-other-sessions"]);
@@ -1089,7 +1089,7 @@ export function buildTrustedOrigins({
   return [...new Set([...listed, ...extraOrigins, ...variants])];
 }
 
-const APP_SCHEME_ORIGIN = "rakazo://";
+const APP_SCHEME_ORIGIN = "allora://";
 
 function requestOriginVariants(origin: string): string[] {
   const variants = loopbackTwinOrigins(origin);

@@ -1,11 +1,11 @@
 import type { Credential, OAuthCredential } from "@earendil-works/pi-ai";
-import type { ModelCredentialFailedState, ModelCredentialRetireReason } from "@rakazo/adapter-kit";
-import { isModelCredentialRejected } from "@rakazo/adapter-kit";
-import { containsSecret, redactSecrets } from "@rakazo/core";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred, flush } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
-import { createLogger, createTestSink, getLogger, installLogger } from "@rakazo/logging";
+import type { ModelCredentialFailedState, ModelCredentialRetireReason } from "@allora/adapter-kit";
+import { isModelCredentialRejected } from "@allora/adapter-kit";
+import { containsSecret, redactSecrets } from "@allora/core";
+import type { Deferred } from "@allora/core/test-async";
+import { deferred, flush } from "@allora/core/test-async";
+import type { PrismaClient } from "@allora/db";
+import { createLogger, createTestSink, getLogger, installLogger } from "@allora/logging";
 import type { Mock } from "vitest";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {

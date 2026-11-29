@@ -1,5 +1,5 @@
-import { USER_DEVICE_CONNECT_PATH } from "@rakazo/contracts";
-import { secureHttpOrigin } from "@rakazo/contracts/network-host";
+import { USER_DEVICE_CONNECT_PATH } from "@allora/contracts";
+import { secureHttpOrigin } from "@allora/contracts/network-host";
 import WebSocket from "ws";
 import type { HostScreen } from "../screens/host-screen.js";
 import type { HostComputerFrame } from "./host-computer-protocol.js";

@@ -1,6 +1,6 @@
-import type { BillingStatus } from "@rakazo/contracts";
-import { computerHoursOut } from "@rakazo/contracts";
-import { normalizeRunError } from "@rakazo/core";
+import type { BillingStatus } from "@allora/contracts";
+import { computerHoursOut } from "@allora/contracts";
+import { normalizeRunError } from "@allora/core";
 import { describe, expect, it } from "vitest";
 import {
   computerHoursOutCopy,

@@ -1,8 +1,8 @@
-import type { AdapterContext, ArtifactStore, JobPublisher } from "@rakazo/adapter-kit";
-import { mediaPollJob } from "@rakazo/adapter-kit";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
-import { chargeMedia } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AdapterContext, ArtifactStore, JobPublisher } from "@allora/adapter-kit";
+import { mediaPollJob } from "@allora/adapter-kit";
+import type { Prisma, PrismaClient, ThreadEvents } from "@allora/db";
+import { chargeMedia } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import { persistMessageInTransaction } from "../runs/assembly/run-messages.js";
 import { wakeRun } from "../runs/wakeups/wake-run.js";
 import { mediaVideoWakePrompt } from "../runs/wakeups/wakes.prompt.js";

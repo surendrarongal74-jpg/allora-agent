@@ -11,11 +11,11 @@ const AGENT_INSTRUCTIONS_INTRO = `# ALLORA
 
 ## Canonical resources
 
-- [AI Catalog](https://rakazo.com/.well-known/ai-catalog.json): machine-readable index of the public agent resources.
-- [Website](https://rakazo.com/): product overview, supported models, and common questions.
-- [Website Markdown](https://rakazo.com/index.md): the English product overview as Markdown.
-- [Docs](https://rakazo.com/docs/): getting started, using ALLORA, and self-hosting. Each page has a Markdown version.
-- [Source](https://github.com/elie222/rakazo)
+- [AI Catalog](https://allora.example.com/.well-known/ai-catalog.json): machine-readable index of the public agent resources.
+- [Website](https://allora.example.com/): product overview, supported models, and common questions.
+- [Website Markdown](https://allora.example.com/index.md): the English product overview as Markdown.
+- [Docs](https://github.com/surendrarongal74-jpg/allora-agent/tree/main/docs): getting started, using ALLORA, and self-hosting. Each page has a Markdown version.
+- [Source](https://github.com/surendrarongal74-jpg/allora-agent)
 `;
 
 function markdownPath(path: string): string {
@@ -68,14 +68,14 @@ export function aiCatalog(groups: readonly AgentResourceGroup[]) {
     },
     entries: [
       {
-        identifier: "urn:air:rakazo.com:docs:llms",
+        identifier: "urn:air:allora.example.com:docs:llms",
         displayName: "ALLORA agent guide",
         type: "text/plain",
         url: `${SITE_URL}/llms.txt`,
         description: "Product overview, agent-assisted setup guidance, and canonical resources.",
       },
       {
-        identifier: "urn:air:rakazo.com:docs:overview",
+        identifier: "urn:air:allora.example.com:docs:overview",
         displayName: "ALLORA overview",
         type: "text/markdown",
         url: `${SITE_URL}/index.md`,
@@ -84,7 +84,7 @@ export function aiCatalog(groups: readonly AgentResourceGroup[]) {
       ...marketing.agentCatalogEntries,
       ...groups.flatMap((group) =>
         group.resources.map((resource) => ({
-          identifier: `urn:air:rakazo.com:${group.id}:${resource.id}`,
+          identifier: `urn:air:allora.example.com:${group.id}:${resource.id}`,
           displayName: resource.name,
           type: "text/markdown",
           url: `${SITE_URL}${markdownPath(resource.path)}`,

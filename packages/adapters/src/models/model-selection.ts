@@ -1,14 +1,14 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import type { Actor, ModelSettings } from "@rakazo/contracts";
+import type { SecretStore } from "@allora/adapter-kit";
+import { SecretStoreUnavailableError } from "@allora/adapter-kit";
+import type { Actor, ModelSettings } from "@allora/contracts";
 import {
   ConnectionSetupError,
   canonicalPiProviderId,
   selectCompatibleModelCredential,
   usableModelId,
-} from "@rakazo/contracts";
-import { MODEL_UNPRICED_FOR_CREDITS_ERROR } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@allora/contracts";
+import { MODEL_UNPRICED_FOR_CREDITS_ERROR } from "@allora/core";
+import type { PrismaClient } from "@allora/db";
 import {
   chooseModelCredential,
   findModelCredential,
@@ -16,7 +16,7 @@ import {
   GUEST_ROLE,
   modelCredentialProviderFilter,
   organizationForMember,
-} from "@rakazo/db";
+} from "@allora/db";
 import { approvedModelCreditOffering, modelCreditOfferings } from "../model-credits/offerings.js";
 import { availableModelCreditOfferings } from "../model-credits/routing.js";
 import type { ModelCredentialAuthKind } from "../runtime/pi/models/pi-catalog-availability.js";

@@ -21,7 +21,7 @@ const SIGN_IN_FILES = ["acp_token.json", "acp_business_token.json", "settings.js
  * hooks, MCP servers, skills and shared settings stay out of the bot's turn. It lasts across turns
  * because the CLI keeps its sessions there.
  */
-const botHome = privateFolder("rakazo-antigravity-home", false);
+const botHome = privateFolder("allora-antigravity-home", false);
 
 async function linkSignIn(home: string, operatorHome: string): Promise<void> {
   const own = join(home, ACP_FOLDER);

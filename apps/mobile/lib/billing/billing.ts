@@ -1,6 +1,6 @@
-import type { BillingStatus } from "@rakazo/contracts";
-import { MOBILE_BILLING_CALLBACK_URL } from "@rakazo/contracts";
-import { subscriptionLive } from "@rakazo/core";
+import type { BillingStatus } from "@allora/contracts";
+import { MOBILE_BILLING_CALLBACK_URL } from "@allora/contracts";
+import { subscriptionLive } from "@allora/core";
 import { Linking } from "react-native";
 import type { SaveSend } from "../query/query";
 

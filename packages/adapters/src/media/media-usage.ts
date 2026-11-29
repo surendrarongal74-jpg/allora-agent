@@ -1,7 +1,7 @@
-import type { MediaGenerationProvider } from "@rakazo/adapter-kit";
-import { MEDIA_ALLOWANCE_CENTS } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { mediaAllowancePlan, mediaChargedMicros } from "@rakazo/db";
+import type { MediaGenerationProvider } from "@allora/adapter-kit";
+import { MEDIA_ALLOWANCE_CENTS } from "@allora/contracts";
+import type { PrismaClient } from "@allora/db";
+import { mediaAllowancePlan, mediaChargedMicros } from "@allora/db";
 import { queuedMediaMicros } from "./media-queued.js";
 import type { ResolvedMediaSource } from "./media-sources.js";
 import { MEDIA_REFUSALS } from "./media-usage.prompt.js";

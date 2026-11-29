@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import type { UserDeviceHub, UserDeviceRevokeReason, UserDevices } from "@rakazo/adapters";
+import type { UserDeviceHub, UserDeviceRevokeReason, UserDevices } from "@allora/adapters";
 import {
   createUserDeviceToken,
   hashUserDeviceToken,
@@ -9,17 +9,17 @@ import {
   userDeviceDisconnectBody,
   userDeviceForwardBody,
   validUserDeviceForwardSecret,
-} from "@rakazo/adapters";
-import type { UserDeviceList, UserDevicePairResponse } from "@rakazo/contracts";
+} from "@allora/adapters";
+import type { UserDeviceList, UserDevicePairResponse } from "@allora/contracts";
 import {
   USER_DEVICE_CONNECT_PATH,
   USER_DEVICE_PAIR_PATH,
   USER_DEVICE_PATH,
   USER_DEVICE_SESSION_PATH,
   userDevicePairRequest,
-} from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { lockOwner, recordSecurityEvent, runAsSystem } from "@rakazo/db";
+} from "@allora/contracts";
+import type { PrismaClient } from "@allora/db";
+import { lockOwner, recordSecurityEvent, runAsSystem } from "@allora/db";
 import type { Hono } from "hono";
 import { readBoundedBody } from "../http/http-body.js";
 

@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { Connection, ConnectionCatalogItem } from "@rakazo/contracts";
-import { catalogItemAccounts, catalogItemKey, connectCatalogItem } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { Connection, ConnectionCatalogItem } from "@allora/contracts";
+import { catalogItemAccounts, catalogItemKey, connectCatalogItem } from "@allora/core";
+import { bestEffort } from "@allora/logging/best-effort";
 import type { DataTag, QueryKey } from "@tanstack/react-query";
 import type { Dispatch, SetStateAction } from "react";
 import { useCallback, useRef } from "react";

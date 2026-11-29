@@ -1,8 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ConnectionCatalogItem } from "@rakazo/contracts";
-import { CONNECTION_LABEL_MAX_LENGTH } from "@rakazo/contracts";
-import { catalogItemAccounts, catalogItemKey } from "@rakazo/core";
-import { Button, Input, Spinner } from "@rakazo/ui-web";
+import type { ConnectionCatalogItem } from "@allora/contracts";
+import { CONNECTION_LABEL_MAX_LENGTH } from "@allora/contracts";
+import { catalogItemAccounts, catalogItemKey } from "@allora/core";
+import { Button, Input, Spinner } from "@allora/ui-web";
 import { ChevronLeft, Plus } from "lucide-react";
 import { ChatAppLink } from "./parts";
 import { ToolPermissions } from "./tool-permissions";

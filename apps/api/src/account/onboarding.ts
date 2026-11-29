@@ -1,7 +1,7 @@
-import type { ConnectorRegistry } from "@rakazo/adapters";
-import type { Actor, ConnectionCatalogItem, MessageBlock } from "@rakazo/contracts";
-import { appConnectCard, connectedAppBlock, matchAppCatalog } from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { ConnectorRegistry } from "@allora/adapters";
+import type { Actor, ConnectionCatalogItem, MessageBlock } from "@allora/contracts";
+import { appConnectCard, connectedAppBlock, matchAppCatalog } from "@allora/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@allora/db";
 import {
   appendEventInTransaction,
   changeMessageBlocks,
@@ -9,7 +9,7 @@ import {
   IsolationError,
   storedMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
+} from "@allora/db";
 import { requireBotThread } from "../bots/bot-thread.js";
 import { resolveThreadTarget } from "../threads/thread-target.js";
 

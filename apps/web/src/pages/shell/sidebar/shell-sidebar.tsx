@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { Bot, Group, NavLink } from "@rakazo/contracts";
-import { accountDisplay } from "@rakazo/core";
-import { formatBillingDate } from "@rakazo/i18n/billing";
+import type { Bot, Group, NavLink } from "@allora/contracts";
+import { accountDisplay } from "@allora/core";
+import { formatBillingDate } from "@allora/i18n/billing";
 import {
   Button,
   InputGroup,
@@ -9,7 +9,7 @@ import {
   InputGroupButton,
   InputGroupInput,
   Sidebar,
-} from "@rakazo/ui-web";
+} from "@allora/ui-web";
 import { Search, SlidersHorizontal } from "lucide-react";
 import type { ReactNode, Ref, UIEvent } from "react";
 import { useState } from "react";

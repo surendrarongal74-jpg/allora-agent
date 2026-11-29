@@ -1,19 +1,19 @@
 import { randomBytes } from "node:crypto";
-import type { BackgroundJob, QueuedAhead } from "@rakazo/adapter-kit";
+import type { BackgroundJob, QueuedAhead } from "@allora/adapter-kit";
 import {
   MESSAGING_INBOUND_SETTLE_MAX_ATTACHMENTS,
   MESSAGING_INBOUND_SETTLE_MAX_ATTEMPTS,
   messagingInboundSettleJobKey,
-} from "@rakazo/adapter-kit";
-import type { OutboundLane, OutboundRow } from "@rakazo/adapters";
+} from "@allora/adapter-kit";
+import type { OutboundLane, OutboundRow } from "@allora/adapters";
 import {
   inboundDeliveryClientNonce,
   MESSAGING_DM_OUTBOUND_CAP,
   messagingWakeIdempotencyKey,
-} from "@rakazo/adapters";
-import { ATTACHMENT_MAX_COUNT } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
-import { decryptText, SendClaimLostError, SpaceDeletionInProgressError } from "@rakazo/db";
+} from "@allora/adapters";
+import { ATTACHMENT_MAX_COUNT } from "@allora/contracts";
+import { deferred, flush } from "@allora/core/test-async";
+import { decryptText, SendClaimLostError, SpaceDeletionInProgressError } from "@allora/db";
 import type { Mock } from "vitest";
 import { describe, expect, it, vi } from "vitest";
 import { storeInboundAttachment } from "../content/artifacts.js";

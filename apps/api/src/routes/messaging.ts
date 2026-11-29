@@ -1,7 +1,7 @@
 import { ORPCError } from "@orpc/server";
-import { MessagingInstallRefusedError } from "@rakazo/adapter-kit";
-import { ClientError, displayName } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import { MessagingInstallRefusedError } from "@allora/adapter-kit";
+import { ClientError, displayName } from "@allora/core";
+import type { PrismaClient } from "@allora/db";
 import {
   crossSpaceCommunicationAllowed,
   formatMessagingLinkCode,
@@ -9,7 +9,7 @@ import {
   isUniqueViolation,
   runAsSystem,
   spaceIsShared,
-} from "@rakazo/db";
+} from "@allora/db";
 import type { RouterContext } from "./context.js";
 
 export function messagingRoutes(ctx: RouterContext) {

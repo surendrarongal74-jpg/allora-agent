@@ -4,7 +4,7 @@ import { constants } from "node:fs";
 import { mkdir, open, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { AgentMessage } from "@earendil-works/pi-agent-core";
-import { getLogger } from "@rakazo/logging";
+import { getLogger } from "@allora/logging";
 
 export const PI_SESSION_RETENTION_DAYS = 30;
 export const PI_SESSION_MAX_FILES_PER_BOT = 100;
@@ -199,12 +199,12 @@ export class PiJsonlSessionRecorder implements PiSessionRecorder {
     }
     const handle = new BestEffortPiSession(file, input.runId);
 
-    await handle.appendCustomEntry("rakazo_context", {
-      rakazoUserId: input.userId,
-      rakazoBotId: input.botId,
-      rakazoRunId: input.runId,
-      rakazoThreadId: input.threadId,
-      ...(input.traceId ? { rakazoTraceId: input.traceId } : {}),
+    await handle.appendCustomEntry("allora_context", {
+      alloraUserId: input.userId,
+      alloraBotId: input.botId,
+      alloraRunId: input.runId,
+      alloraThreadId: input.threadId,
+      ...(input.traceId ? { alloraTraceId: input.traceId } : {}),
       model: input.model,
       provider: input.provider,
       thinkingLevel: input.thinkingLevel,

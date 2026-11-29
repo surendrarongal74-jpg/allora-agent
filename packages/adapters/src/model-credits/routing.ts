@@ -1,9 +1,9 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { SecretStore } from "@allora/adapter-kit";
+import { SecretStoreUnavailableError } from "@allora/adapter-kit";
+import { ClientError } from "@allora/core";
+import type { PrismaClient } from "@allora/db";
+import { runAsSystem } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import { modelProviderDefinition } from "../models/model-provider-registry.js";
 import { parseModelSecret, secretValuesToRedact } from "../models/model-secret.js";
 import { connectionModelSettings } from "../models/model-settings.js";

@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
-import type { TransactionalEmail } from "@rakazo/adapter-kit";
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { TransactionalEmail } from "@allora/adapter-kit";
+import type { Actor } from "@allora/contracts";
+import type { PrismaClient } from "@allora/db";
 import {
   acceptOrganizationInvitation,
   asSystem,
@@ -16,7 +16,7 @@ import {
   OwnedOrganizationHasMembersError,
   publishOrganizationChange,
   revokeOrganizationMember,
-} from "@rakazo/db";
+} from "@allora/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router.js";
@@ -168,7 +168,7 @@ describePostgres("organization members and invitations (PostgreSQL)", () => {
         invitationRecipientKey: "fake-recipient-key",
         sandboxProvider: "fake",
       },
-      dataDir: "/tmp/rakazo-organization-members-test",
+      dataDir: "/tmp/allora-organization-members-test",
     } as unknown as RouterDeps;
     handler = new RPCHandler(createRouter(deps), {
       clientInterceptors: [

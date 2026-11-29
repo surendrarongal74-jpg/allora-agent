@@ -1,7 +1,7 @@
 import { ORPCError } from "@orpc/server";
-import { spaceInvitationEmail } from "@rakazo/auth";
-import type { Actor, SpaceNavigation } from "@rakazo/contracts";
-import type { createGroupRepos, createRepos, PrismaClient } from "@rakazo/db";
+import { spaceInvitationEmail } from "@allora/auth";
+import type { Actor, SpaceNavigation } from "@allora/contracts";
+import type { createGroupRepos, createRepos, PrismaClient } from "@allora/db";
 import {
   acceptSpaceInvite,
   accountPreferencesChangesScope,
@@ -27,7 +27,7 @@ import {
   SpaceNotFoundError,
   setSpaceSettingOverride,
   spaceSettingOverrides,
-} from "@rakazo/db";
+} from "@allora/db";
 import { hasChatHistory } from "../account/first-bot.js";
 import { otherSpaceOfBot, otherSpaceOfGroup } from "../bots/bot-space.js";
 import { invitationRecipientKey, sendInvitationEmail } from "../email/invitation-email.js";

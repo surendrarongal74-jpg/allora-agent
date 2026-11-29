@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
-import type { TransactionalEmail } from "@rakazo/adapter-kit";
-import { displayName, matchUiLocale, textDirectionForLocale, translate } from "@rakazo/core";
-import { webLightTokens as lightTokens, webDarkTokens } from "@rakazo/ui-tokens";
+import type { TransactionalEmail } from "@allora/adapter-kit";
+import { displayName, matchUiLocale, textDirectionForLocale, translate } from "@allora/core";
+import { webLightTokens as lightTokens, webDarkTokens } from "@allora/ui-tokens";
 import type { ReactNode } from "react";
 import { Fragment } from "react";
 import {
@@ -160,7 +160,7 @@ export async function message(
                   letterSpacing: "-0.5px",
                 }}
               >
-                rakazo
+                allora
               </Text>
             )}
             {content}

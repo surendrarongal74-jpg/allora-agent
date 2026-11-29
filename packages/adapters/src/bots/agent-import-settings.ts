@@ -4,13 +4,13 @@ import type {
   AgentImportWarning,
   CreateRoutineInput,
   McpServerConfigInput,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   AGENT_IMPORT_MAX_FILE_LENGTH,
   isValidTimeZone,
   McpServerConfigInput as McpServerConfigSchema,
-} from "@rakazo/contracts";
-import type { GrokBot, RoutineTriggersAvailable } from "@rakazo/core";
+} from "@allora/contracts";
+import type { GrokBot, RoutineTriggersAvailable } from "@allora/core";
 import {
   AGENT_IMPORT_PROVIDER_KEYS,
   grokRoutineTrigger,
@@ -22,7 +22,7 @@ import {
   normalizeImportProvider,
   parseDotEnv,
   readAgentImportConfig,
-} from "@rakazo/core";
+} from "@allora/core";
 import { isCatalogProviderBaseUrl, listPiCatalog } from "../runtime/pi/models/pi-models.js";
 
 /**

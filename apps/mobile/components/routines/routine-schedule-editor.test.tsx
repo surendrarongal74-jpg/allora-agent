@@ -1,5 +1,5 @@
-import type { CronPreset } from "@rakazo/core";
-import { cronFromPreset } from "@rakazo/core";
+import type { CronPreset } from "@allora/core";
+import { cronFromPreset } from "@allora/core";
 import { expect, it, vi } from "vitest";
 import { RoutineScheduleEditor } from "./routine-schedule-editor";
 

@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/server";
-import { createAdapterContext, runJobKey } from "@rakazo/adapter-kit";
+import { createAdapterContext, runJobKey } from "@allora/adapter-kit";
 import {
   claimNativeCalendar,
   finishNativeCalendar,
@@ -8,8 +8,8 @@ import {
   pendingNativeCalendar,
   settleCallRequest,
   wakeRun,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
+} from "@allora/adapters";
+import type { Actor } from "@allora/contracts";
 import {
   AttachmentValidationError,
   CALL_CLIENT_NONCE_PREFIX,
@@ -18,8 +18,8 @@ import {
   expandSkillReferencesInPrompt,
   MODEL_REQUIRED_SEND_ERROR,
   QUEUE_HOLDING_RUN_STATUSES,
-} from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@allora/core";
+import type { Prisma } from "@allora/db";
 import {
   AnswerTooLongError,
   answerToolQuestion,
@@ -33,7 +33,7 @@ import {
   THREAD_LOCK_TRANSACTION_OPTIONS,
   touchGroupUpdatedAt,
   withTransactionRetry,
-} from "@rakazo/db";
+} from "@allora/db";
 import { HANG_UP_PROMPT } from "../bots/hidden-turns.prompt.js";
 import { assertTeachingSendAllowed } from "../bots/taught-skills.js";
 import { answerComputerRequest } from "../computers/computer-control.js";

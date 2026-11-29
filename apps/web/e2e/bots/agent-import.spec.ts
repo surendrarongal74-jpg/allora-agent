@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
-import type { Bot, MemoryDocument, Routine } from "@rakazo/contracts";
+import type { Bot, MemoryDocument, Routine } from "@allora/contracts";
 import {
   activeBotId,
   captureScreenshot,
@@ -117,7 +117,7 @@ test("imports an OpenClaw folder and another assistant's document as new bots", 
   context,
 }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `agent-import-${stamp}@rakazo.test`, "password12", "Import User");
+  await signup(page, `agent-import-${stamp}@allora.test`, "password12", "Import User");
   await completeOnboarding(page);
   await page.goto("/app");
   await page.waitForURL(/\/app\/[^/]+$/);
@@ -410,7 +410,7 @@ function grokReply(...bots: object[]) {
 
 test("imports a Grok Bot export as a new bot", async ({ page }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `grok-import-${stamp}@rakazo.test`, "password12", "Grok User");
+  await signup(page, `grok-import-${stamp}@allora.test`, "password12", "Grok User");
   await completeOnboarding(page);
   await page.goto("/app");
   await page.waitForURL(/\/app\/[^/]+$/);
@@ -480,7 +480,7 @@ test("imports a Grok Bot export as a new bot", async ({ page }, testInfo) => {
 
 test("imports every Bot in a Grok Bot export at once", async ({ page }) => {
   const stamp = Date.now();
-  await signup(page, `grok-import-many-${stamp}@rakazo.test`, "password12", "Grok User");
+  await signup(page, `grok-import-many-${stamp}@allora.test`, "password12", "Grok User");
   await completeOnboarding(page);
   await page.goto("/app");
   await page.waitForURL(/\/app\/[^/]+$/);

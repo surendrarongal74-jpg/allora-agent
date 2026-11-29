@@ -1,5 +1,5 @@
-import type { MessagingOutbound } from "@rakazo/adapter-kit";
-import { isVitestRuntime } from "@rakazo/core/node/test-runtime";
+import type { MessagingOutbound } from "@allora/adapter-kit";
+import { isVitestRuntime } from "@allora/core/node/test-runtime";
 import { inboundOrigin } from "../ingress/ingress-factory.js";
 import { larkMessaging } from "../providers/messaging/lark/lark-messaging.js";
 import { photonMessaging } from "../providers/messaging/photon/photon-messaging.js";

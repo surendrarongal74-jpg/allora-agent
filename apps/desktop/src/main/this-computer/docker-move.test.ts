@@ -17,7 +17,7 @@ import {
 
 let dir: string;
 beforeEach(async () => {
-  dir = await mkdtemp(path.join(tmpdir(), "rakazo-move-"));
+  dir = await mkdtemp(path.join(tmpdir(), "allora-move-"));
 });
 afterEach(async () => {
   await rm(dir, { recursive: true, force: true });
@@ -130,10 +130,10 @@ describe("settleStackWhenNeeded", () => {
 
 const target = (dataDir: string) => ({
   cli: "/usr/local/bin/container",
-  container: "rakazo-postgres",
+  container: "allora-postgres",
   env: { PATH: "/usr/bin:/bin" },
-  user: "rakazo",
-  database: "rakazo",
+  user: "allora",
+  database: "allora",
   dataDir,
   signal: new AbortController().signal,
   onLine: () => undefined,
@@ -184,14 +184,14 @@ describe("moveDockerStack", () => {
           : `${call.binary} ${call.args.slice(0, 3).join(" ")}`.trim(),
       ),
     ).toEqual([
-      "compose docker-compose.images.yml --project-name rakazo-desktop stop web",
-      "compose docker-compose.images.yml --project-name rakazo-desktop start postgres",
-      "compose docker-compose.images.yml --project-name rakazo-desktop exec -T",
-      "/usr/local/bin/container exec --interactive rakazo-postgres",
+      "compose docker-compose.images.yml --project-name allora-desktop stop web",
+      "compose docker-compose.images.yml --project-name allora-desktop start postgres",
+      "compose docker-compose.images.yml --project-name allora-desktop exec -T",
+      "/usr/local/bin/container exec --interactive allora-postgres",
       "pipe",
-      "compose docker-compose.images.yml --project-name rakazo-desktop ps --all",
+      "compose docker-compose.images.yml --project-name allora-desktop ps --all",
       `cp abc123:/data/. ${dataDir}`,
-      "compose docker-compose.images.yml --project-name rakazo-desktop stop",
+      "compose docker-compose.images.yml --project-name allora-desktop stop",
     ]);
     expect(calls[3]?.input).toContain("CREATE ROLE rakazo_app NOLOGIN NOSUPERUSER NOBYPASSRLS");
     const [from, to] = piped[0]!;
@@ -209,14 +209,14 @@ describe("moveDockerStack", () => {
       args: [
         "exec",
         "--interactive",
-        "rakazo-postgres",
+        "allora-postgres",
         "pg_restore",
         "--no-owner",
         "--exit-on-error",
         "-U",
-        "rakazo",
+        "allora",
         "-d",
-        "rakazo",
+        "allora",
       ],
       env: { PATH: "/usr/bin:/bin" },
     });

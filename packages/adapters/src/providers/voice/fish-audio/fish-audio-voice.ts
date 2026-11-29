@@ -8,9 +8,9 @@ import type {
   VoiceSynthesizeRequest,
   VoiceTranscribeRequest,
   VoiceVerifyResult,
-} from "@rakazo/adapter-kit";
-import { deadlineSignal, ResponseTooLargeError } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/adapter-kit";
+import { deadlineSignal, ResponseTooLargeError } from "@allora/core";
+import { getLogger } from "@allora/logging";
 import {
   isSpeechModelId,
   readVoiceAudio,

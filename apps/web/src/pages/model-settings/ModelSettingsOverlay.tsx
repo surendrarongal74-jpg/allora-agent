@@ -1,19 +1,19 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ModelSignInCancelReason, SettingsScope } from "@rakazo/contracts";
+import type { ModelSignInCancelReason, SettingsScope } from "@allora/contracts";
 import {
   modelConnectionNames,
   modelRoleChoiceKey,
   OPENAI_COMPATIBLE_PROVIDER_ID,
   savedCompatibleEndpointMatches,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   catalogEntryFor,
   connectionModels,
   connectionServesModel,
   isFirstModelConnection,
   popularModelProvidersFirst,
-} from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
+} from "@allora/core";
+import { localizeModelEntry } from "@allora/i18n/model-provider";
 import {
   Button,
   Dialog,
@@ -23,7 +23,7 @@ import {
   DialogTitle,
   DropdownMenuItem,
   Spinner,
-} from "@rakazo/ui-web";
+} from "@allora/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";

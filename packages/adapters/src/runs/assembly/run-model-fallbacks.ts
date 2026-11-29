@@ -1,5 +1,5 @@
-import { modelRoleConnectionId } from "@rakazo/contracts";
-import { availableInSpace } from "@rakazo/db";
+import { modelRoleConnectionId } from "@allora/contracts";
+import { availableInSpace } from "@allora/db";
 import type { ExecutorDeps } from "../executor/executor-deps.js";
 import type { RunHold } from "../lifecycle/run-attempt.js";
 import type { RunCapabilities, StartedTurnModel } from "./run-assembly-capabilities.js";

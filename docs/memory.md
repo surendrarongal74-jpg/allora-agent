@@ -58,7 +58,7 @@ their notes. In **Settings → Memory**, choose **Connect memory provider**:
   sessions, including groups it left. Other bots' independently learned copies remain.
   To let bots read memories another app keeps in the same Hindsight, list its banks
   under **Recall from banks**; bots read those banks only through explicit recall, never automatic context, and never write to them. Names beginning with
-  `rakazo-` are reserved for Space isolation and cannot be imported. Bots can also ask
+  `allora-` are reserved for Space isolation and cannot be imported. Bots can also ask
   their own bot memory to answer a question by combining what it knows; reflection does not query
   the Space's shared bank. Shared facts remain available through recall. Summaries of long chats stay in
   ALLORA: Hindsight learns from the conversation itself, not from summaries of it.

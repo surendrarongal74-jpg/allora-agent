@@ -1,6 +1,6 @@
-import type { BillingSubscriptionSnapshot } from "@rakazo/adapter-kit";
-import { retry } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import type { BillingSubscriptionSnapshot } from "@allora/adapter-kit";
+import { retry } from "@allora/core";
+import { bestEffort } from "@allora/logging";
 import type { ScheduleLifecycleEmail } from "../email/lifecycle-email.js";
 import {
   AGENT_IMPORT_EMAIL_DELAY_MS,

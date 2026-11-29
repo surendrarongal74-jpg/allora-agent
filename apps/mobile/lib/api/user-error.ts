@@ -1,13 +1,13 @@
 import { t } from "@lingui/core/macro";
-import { isServerUnreachable, isUnreachableStatus } from "@rakazo/core";
-import { authErrorText, errorText } from "@rakazo/i18n/user-error";
+import { isServerUnreachable, isUnreachableStatus } from "@allora/core";
+import { authErrorText, errorText } from "@allora/i18n/user-error";
 
 export {
   authErrorText,
   credentialIssueText,
   errorText,
   voiceAccountErrorText,
-} from "@rakazo/i18n/user-error";
+} from "@allora/i18n/user-error";
 
 /** Status copy is a fallback: keep human server messages and known auth codes. */
 export function authResponseErrorText(

@@ -3,13 +3,13 @@ import {
   ATTACHMENT_IMAGE_QUALITY,
   ATTACHMENT_MAX_BYTES,
   ATTACHMENT_MAX_COUNT,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   attachmentExtensionForMimeType,
   inferAttachmentMimeType,
   isStaticPng,
   PNG_ANIMATION_HEADER_BYTES,
-} from "@rakazo/core";
+} from "@allora/core";
 import * as DocumentPicker from "expo-document-picker";
 import { File, FileMode } from "expo-file-system";
 import type * as ImageManipulatorModule from "expo-image-manipulator";

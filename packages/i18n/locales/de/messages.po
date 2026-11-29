@@ -6,7 +6,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 "Language: de\n"
-"Project-Id-Version: rakazo-web\n"
+"Project-Id-Version: allora-web\n"
 "Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
@@ -9265,12 +9265,12 @@ msgid "ALLORA credits"
 msgstr "ALLORA-Guthaben"
 
 #: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "ALLORA is free to self-host. If you'd like to support it, subscribers can email support@rakazo.com for help."
-msgstr "ALLORA kann kostenlos selbst gehostet werden. Wenn du es unterstützen möchtest, erhalten Abonnenten Hilfe unter support@rakazo.com."
+msgid "ALLORA is free to self-host. If you'd like to support it, subscribers can email allorasupport@gmail.com for help."
+msgstr "ALLORA kann kostenlos selbst gehostet werden. Wenn du es unterstützen möchtest, erhalten Abonnenten Hilfe unter allorasupport@gmail.com."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "rakazo-shared and IDs starting with bot- are reserved for ALLORA."
-msgstr "rakazo-shared und IDs, die mit bot- beginnen, sind für ALLORA reserviert."
+msgid "allora-shared and IDs starting with bot- are reserved for ALLORA."
+msgstr "allora-shared und IDs, die mit bot- beginnen, sind für ALLORA reserviert."
 
 #: apps/mobile/app/(settings)/account.tsx
 msgid "Rate ALLORA"
@@ -9338,7 +9338,7 @@ msgstr "Aus Speichern abrufen"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Recall from this peer; save to ALLORA’s own peers."
-msgstr "Aus diesem Peer abrufen; in Rakazos eigenen Peers speichern."
+msgstr "Aus diesem Peer abrufen; in Alloras eigenen Peers speichern."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Recall only"

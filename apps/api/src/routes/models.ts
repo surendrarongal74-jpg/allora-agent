@@ -3,8 +3,8 @@ import {
   isSignInRetryRequest,
   isTransientModelError,
   SecretStoreUnavailableError,
-} from "@rakazo/adapter-kit";
-import type { CatalogReads, PiOAuthPersist } from "@rakazo/adapters";
+} from "@allora/adapter-kit";
+import type { CatalogReads, PiOAuthPersist } from "@allora/adapters";
 import {
   assertModelProviderAllowed,
   compatibleEndpointPreset,
@@ -24,17 +24,17 @@ import {
   storedOpenAiCompatibleProbeKey,
   subscriptionSignInChoice,
   UNAVAILABLE_MODEL_FOR_AUTH_MESSAGE,
-} from "@rakazo/adapters";
-import type { Actor, ModelCredential, ThinkingLevel } from "@rakazo/contracts";
+} from "@allora/adapters";
+import type { Actor, ModelCredential, ThinkingLevel } from "@allora/contracts";
 import {
   backupChoiceKey,
   ConnectionSetupError,
   canonicalPiProviderId,
   OPENAI_COMPATIBLE_PROVIDER_ID,
   usableModelId,
-} from "@rakazo/contracts";
-import { ClientError, clampCatalogThinkingLevel } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@allora/contracts";
+import { ClientError, clampCatalogThinkingLevel } from "@allora/core";
+import type { PrismaClient } from "@allora/db";
 import {
   appliedModelRole,
   defaultModelCredentialCandidates,
@@ -50,9 +50,9 @@ import {
   updateModelRole,
   withTransactionRetry,
   writeModelRole,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
-import { markExpectedFailure } from "@rakazo/logging/hono";
+} from "@allora/db";
+import { getLogger } from "@allora/logging";
+import { markExpectedFailure } from "@allora/logging/hono";
 import {
   assertCompatibleDefaultChange,
   disconnectedModelChoices,

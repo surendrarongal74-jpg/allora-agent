@@ -1,5 +1,5 @@
-import type { AdapterContext, JobPublisher } from "@rakazo/adapter-kit";
-import type { Actor, Group } from "@rakazo/contracts";
+import type { AdapterContext, JobPublisher } from "@allora/adapter-kit";
+import type { Actor, Group } from "@allora/contracts";
 import {
   BOT_INSTRUCTIONS_MAX_LENGTH,
   BotSectionName,
@@ -13,14 +13,14 @@ import {
   ThinkingLevelSchema,
   TimeZoneSchema,
   UpdateGroupInput,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   CARD_TITLE_ESCAPED_CHARACTERS,
   messagingProviderNamed,
   ONCE_ROUTINE_CRON,
   redactSecrets,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@allora/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@allora/db";
 import {
   commitBotUpdate,
   createGroupRepos,
@@ -30,8 +30,8 @@ import {
   isRecordNotFound,
   SpaceDeletionInProgressError,
   storedMessageBlocks,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/db";
+import { getLogger } from "@allora/logging";
 import type { FleetCardSummary } from "../approvals/approval-ask.js";
 import { approvalDetailLength, MAX_APPROVAL_SUMMARY_LENGTH } from "../approvals/approval-ask.js";
 import { attachedImageArtifactIds, resolveUpdateBotAvatar } from "../bots/bot-avatar.js";

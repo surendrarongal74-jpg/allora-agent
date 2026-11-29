@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { createDb, createThreadEvents, RunHistoryWriteError, runAsSystem } from "@rakazo/db";
+import { createDb, createThreadEvents, RunHistoryWriteError, runAsSystem } from "@allora/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { withRunLease } from "../assembly/run-messages.js";
 import type { ExecutorDeps } from "../executor/executor-deps.js";
@@ -20,7 +20,7 @@ postgres("tool effects under the run lease (PostgreSQL)", () => {
       const userId = `${id}-user`;
       const organizationId = `${id}-org`;
       await prisma.user.create({
-        data: { id: userId, name: "Effect tester", email: `${id}@rakazo.test` },
+        data: { id: userId, name: "Effect tester", email: `${id}@allora.test` },
       });
       await prisma.organization.create({
         data: { id: organizationId, name: "Effect tests", slug: id, createdAt: new Date() },

@@ -2,10 +2,10 @@
 
 [English](./README.md) | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md)
 
-[![GitHub stars](https://img.shields.io/github/stars/elie222/rakazo?labelColor=black&style=for-the-badge&color=2563EB)](https://github.com/elie222/rakazo/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/surendrarongal74-jpg/allora-agent?labelColor=black&style=for-the-badge&color=2563EB)](https://github.com/surendrarongal74-jpg/allora-agent/stargazers)
 [![Discord コミュニティに参加](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?labelColor=black&style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/RWwKa2Sn7h)
-[![App Store で iPhone 版をダウンロード](https://img.shields.io/badge/App%20Store-Download%20for%20iPhone-black?labelColor=black&style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/rakazo/id6801531099)
-[![Google Play で Android 版をダウンロード](https://img.shields.io/badge/Google%20Play-Get%20the%20app-black?labelColor=black&style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.rakazo.app)
+[![App Store で iPhone 版をダウンロード](https://img.shields.io/badge/App%20Store-Download%20for%20iPhone-black?labelColor=black&style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/allora/id6801531099)
+[![Google Play で Android 版をダウンロード](https://img.shields.io/badge/Google%20Play-Get%20the%20app-black?labelColor=black&style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.allora.app)
 
 ![ALLORA：本当に自分のものにできる AI チームメイト](./docs/readme-hero.png)
 
@@ -13,12 +13,12 @@ ALLORA は、Grok Bot のオープンソースかつセルフホスト可能な�
 
 メモリ、ルーティン、アプリ、コンピューターを持つ常駐型の AI チームメイト。自分のマシンで、自分のモデルを使って動かせます。
 
-[Web](https://app.rakazo.com)、[デスクトップ](https://rakazo.com/download/)、[iPhone](https://apps.apple.com/app/rakazo/id6801531099)、
-[Android](https://play.google.com/store/apps/details?id=com.rakazo.app) で利用できます。
+[Web](https://app.allora.example.com)、[デスクトップ](https://github.com/surendrarongal74-jpg/allora-agent/releases/latest)、[iPhone](https://apps.apple.com/app/allora/id6801531099)、
+[Android](https://play.google.com/store/apps/details?id=com.allora.app) で利用できます。
 
 Meta Muse、OpenAI Dots、Instinct、OpenClaw、Hermes Agent、Claude Duet の代替ツールでもあります。
 
-詳しくは [rakazo.com](https://rakazo.com) をご覧ください。
+詳しくは [allora.example.com](https://allora.example.com) をご覧ください。
 
 このドキュメントは[英語版 README](./README.md) の日本語訳です。リンク先のドキュメントは現在英語のみです。
 
@@ -104,8 +104,8 @@ Web、デスクトップ、iPhone、iPad、Android が同じサーバーにつ�
 Docker Engine、Compose プラグイン、curl、OpenSSL が必要です。リポジトリのクローンや Node のインストールは不要です。
 
 ```bash
-mkdir -p rakazo && cd rakazo &&
-curl -fsSLO https://raw.githubusercontent.com/elie222/rakazo/main/infra/compose/install-images.sh &&
+mkdir -p allora && cd allora &&
+curl -fsSLO https://raw.githubusercontent.com/surendrarongal74-jpg/allora-agent/main/infra/compose/install-images.sh &&
 bash install-images.sh
 ```
 
@@ -119,8 +119,8 @@ bash install-images.sh
 デフォルトのイメージタグは `edge`（main ブランチのビルド、`linux/amd64` と `linux/arm64`）です。詳細とタグは
 [セルフホストガイド](./docs/self-host.md#published-images-no-checkout)を参照してください。
 
-制限のあるネットワークでは、インストーラーのダウンロード元（`RAKAZO_DOWNLOAD_BASE`）を上書きする、
-既存の Compose ファイルをスキップする（`--local` / `RAKAZO_DOWNLOAD_SKIP_EXISTING`）、またはブートストラップ
+制限のあるネットワークでは、インストーラーのダウンロード元（`ALLORA_DOWNLOAD_BASE`）を上書きする、
+既存の Compose ファイルをスキップする（`--local` / `ALLORA_DOWNLOAD_SKIP_EXISTING`）、またはブートストラップ
 スクリプトの URL をミラーする方法があります。詳しくは
 [制限のあるネットワーク / ミラーからのダウンロード](./docs/self-host.md#restricted-networks--mirror-downloads)を参照してください。
 
@@ -133,7 +133,7 @@ bash install-images.sh
 
 ```bash
 bash install-images.sh --prepare-only
-# edit .env: SANDBOX_PROVIDER=boat (or e2b / daytona / createos) with its API key, RAKAZO_HOST=your.domain
+# edit .env: SANDBOX_PROVIDER=boat (or e2b / daytona / createos) with its API key, ALLORA_HOST=your.domain
 bash install-images.sh
 ```
 
@@ -141,7 +141,7 @@ bash install-images.sh
 [docs/self-host-production.md](./docs/self-host-production.md#public-single-vm-deployment) で説明しています。デスクトップアプリでは
 **Existing instance**（既存のインスタンス）を選び、`https://` のアドレスを入力します。
 
-または [Railway にデプロイ](https://railway.com/new/template/rakazo-template)することもできます。[Railway セットアップガイド](./infra/railway/README.md)を参照してください。
+または [Railway にデプロイ](https://railway.com/new/template/allora-template)することもできます。[Railway セットアップガイド](./infra/railway/README.md)を参照してください。
 
 ## ローカル開発（ソースから実行）
 
@@ -149,8 +149,8 @@ Node.js 24.x 系の 24.15.0 以降、または Node.js 26 以降と、
 pnpm 12、Docker が必要です。Node.js 25.x はサポートしていません。
 
 ```bash
-git clone https://github.com/elie222/rakazo.git
-cd rakazo
+git clone https://github.com/surendrarongal74-jpg/allora-agent.git
+cd allora
 cp .env.example .env
 ```
 
@@ -235,7 +235,7 @@ Electron アプリと Expo アプリは、Web アプリと同じ ALLORA API を�
 開発用スタックを起動した状態で、次のコマンドで Electron を起動します。
 
 ```bash
-pnpm --filter @rakazo/desktop dev
+pnpm --filter @allora/desktop dev
 ```
 
 初回起動時、デスクトップアプリは ALLORA をこのコンピューターで動かすか、既存のサーバーに接続するかを
@@ -267,11 +267,11 @@ chmod +x ALLORA-*.AppImage
 ```
 
 **This computer** の Docker 方式は `docker` CLI を探し、Podman は検出しません。`compose` コマンドに対応した別の
-Docker 互換 CLI を試すには、アプリを起動する前に `RAKAZO_DOCKER_BINARY` にそのパスを設定してください。
+Docker 互換 CLI を試すには、アプリを起動する前に `ALLORA_DOCKER_BINARY` にそのパスを設定してください。
 
 接続先を変えるには、アプリケーションメニューの **Change ALLORA Server…**（ALLORA サーバーを変更）を使います。保存せずに
-そのウィンドウを閉じると、以前のインスタンスに戻ります。開発の自動化では、`RAKAZO_WEB_URL` を設定すると
-保存済みのインスタンスを変えずにシェルの接続先を変更でき、`RAKAZO_FORCE_SETUP=1` を設定するとセットアップを
+そのウィンドウを閉じると、以前のインスタンスに戻ります。開発の自動化では、`ALLORA_WEB_URL` を設定すると
+保存済みのインスタンスを変えずにシェルの接続先を変更でき、`ALLORA_FORCE_SETUP=1` を設定するとセットアップを
 再実行できます。
 
 モバイルのビルドとリリースの手順は [docs/mobile-release.md](./docs/mobile-release.md) にあります。
@@ -319,22 +319,22 @@ pnpm test:e2e
 
 ## ALLORA と他製品の比較
 
-- [Grok Bot](https://rakazo.com/grok-bot-alternative/)
-- [Muse](https://rakazo.com/muse-alternative/)
-- [Dots](https://rakazo.com/dots-alternative/)
-- [Instinct](https://rakazo.com/instinct-alternative/)
-- [OpenClaw](https://rakazo.com/openclaw-alternative/)
-- [Hermes Agent](https://rakazo.com/hermes-alternative/)
-- [すべての比較](https://rakazo.com/alternatives/)
+- [Grok Bot](https://allora.example.com/grok-bot-alternative/)
+- [Muse](https://allora.example.com/muse-alternative/)
+- [Dots](https://allora.example.com/dots-alternative/)
+- [Instinct](https://allora.example.com/instinct-alternative/)
+- [OpenClaw](https://allora.example.com/openclaw-alternative/)
+- [Hermes Agent](https://allora.example.com/hermes-alternative/)
+- [すべての比較](https://allora.example.com/alternatives/)
 
 ## 謝辞
 
-- [Inbox Zero](https://getinboxzero.com/?utm_source=github&utm_medium=referral&utm_campaign=rakazo_readme)
-- [PromptLayer](https://promptlayer.com/?utm_source=github&utm_medium=referral&utm_campaign=rakazo_readme)
-- [ConnectorMap](https://connectormap.luinbytes.dev/?utm_source=github&utm_medium=referral&utm_campaign=rakazo_readme)
-- [CodeRabbit](https://www.coderabbit.ai/?utm_source=github&utm_medium=referral&utm_campaign=rakazo_readme)
-- [Greptile](https://www.greptile.com/?utm_source=github&utm_medium=referral&utm_campaign=rakazo_readme)
-- [Snyk](https://snyk.io/?utm_source=github&utm_medium=referral&utm_campaign=rakazo_readme)
+- [Inbox Zero](https://getinboxzero.com/?utm_source=github&utm_medium=referral&utm_campaign=allora_readme)
+- [PromptLayer](https://promptlayer.com/?utm_source=github&utm_medium=referral&utm_campaign=allora_readme)
+- [ConnectorMap](https://connectormap.luinbytes.dev/?utm_source=github&utm_medium=referral&utm_campaign=allora_readme)
+- [CodeRabbit](https://www.coderabbit.ai/?utm_source=github&utm_medium=referral&utm_campaign=allora_readme)
+- [Greptile](https://www.greptile.com/?utm_source=github&utm_medium=referral&utm_campaign=allora_readme)
+- [Snyk](https://snyk.io/?utm_source=github&utm_medium=referral&utm_campaign=allora_readme)
 
 ## 技術スタック
 

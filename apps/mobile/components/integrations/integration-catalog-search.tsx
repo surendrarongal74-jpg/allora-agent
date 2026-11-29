@@ -1,7 +1,7 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { CatalogMcpServer, SignInMcpServer } from "@rakazo/core";
-import { catalogMcpServers, publicMcpCatalogQuery } from "@rakazo/core";
+import type { CatalogMcpServer, SignInMcpServer } from "@allora/core";
+import { catalogMcpServers, publicMcpCatalogQuery } from "@allora/core";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { Text, View } from "react-native";

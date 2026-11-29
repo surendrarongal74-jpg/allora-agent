@@ -1,4 +1,4 @@
-import { flush } from "@rakazo/core/test-async";
+import { flush } from "@allora/core/test-async";
 import { describe, expect, it } from "vitest";
 import { createDownloadBudget } from "./download-budget.js";
 

@@ -1,8 +1,8 @@
 import type { MenuComponentRef } from "@expo/ui/community/menu";
 import { MenuView } from "@expo/ui/community/menu";
 import { useLingui } from "@lingui/react/macro";
-import type { Ticket, TicketStatus } from "@rakazo/contracts";
-import { TICKET_STATUSES } from "@rakazo/contracts";
+import type { Ticket, TicketStatus } from "@allora/contracts";
+import { TICKET_STATUSES } from "@allora/contracts";
 import { useEffect, useRef, useState } from "react";
 import {
   AccessibilityInfo,

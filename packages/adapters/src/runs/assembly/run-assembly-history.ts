@@ -1,6 +1,6 @@
-import { botMessageAllowsSilence, userTurnMessageForRun } from "@rakazo/core";
-import { isPartialReplyClientNonce, storedMessageBlocks } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import { botMessageAllowsSilence, userTurnMessageForRun } from "@allora/core";
+import { isPartialReplyClientNonce, storedMessageBlocks } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import { loadAgentMemoryContext } from "../../memory/memory-context.js";
 import { latestEndedDate } from "../../memory/memory-expiry.js";
 import { PARTIAL_REPLY_NOTE } from "../../messaging/automated-messages.prompt.js";

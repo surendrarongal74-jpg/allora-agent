@@ -3,11 +3,11 @@ import type {
   PaymentWalletCredential,
   PaymentWalletProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import { PaymentWalletDisconnected, SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import type { PaymentWalletStatus } from "@rakazo/contracts";
-import type { PaymentWallet, Prisma, PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/adapter-kit";
+import { PaymentWalletDisconnected, SecretStoreUnavailableError } from "@allora/adapter-kit";
+import type { PaymentWalletStatus } from "@allora/contracts";
+import type { PaymentWallet, Prisma, PrismaClient } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import { advisoryLock } from "../locks/advisory-lock.js";
 import { withRefreshLock } from "../locks/refresh-lock.js";
 import type { SecretCleanup, SecretCleanupDeps } from "../secrets/secret-cleanup.js";

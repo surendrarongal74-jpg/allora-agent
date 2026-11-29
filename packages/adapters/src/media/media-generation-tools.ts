@@ -3,12 +3,12 @@ import type {
   GeneratedMedia,
   MediaGenerationProvider,
   MediaVideoJob,
-} from "@rakazo/adapter-kit";
-import { MediaGenerationError } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { messageBlockForArtifact } from "@rakazo/core";
-import type { ExternalEffect, Prisma, PrismaClient } from "@rakazo/db";
-import { isUniqueViolation, readJsonColumn } from "@rakazo/db";
+} from "@allora/adapter-kit";
+import { MediaGenerationError } from "@allora/adapter-kit";
+import type { MessageBlock } from "@allora/contracts";
+import { messageBlockForArtifact } from "@allora/core";
+import type { ExternalEffect, Prisma, PrismaClient } from "@allora/db";
+import { isUniqueViolation, readJsonColumn } from "@allora/db";
 import { z } from "zod";
 import { mediaPromptSchema, validateGeneratedMedia } from "./media-generation-provider.js";
 import type { MediaSourceRecord } from "./media-sources.js";

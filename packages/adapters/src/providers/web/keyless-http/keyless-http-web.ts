@@ -6,7 +6,7 @@ import type {
   WebProvider,
   WebSearchHit,
   WebSearchRequest,
-} from "@rakazo/adapter-kit";
+} from "@allora/adapter-kit";
 import { JSDOM } from "jsdom";
 import { isToolImage } from "../../../media/tool-result-image.js";
 import {
@@ -71,7 +71,8 @@ export class KeylessHttpWebProvider implements WebProvider {
     this.fetchTimeoutMs = options.fetchTimeoutMs ?? 15_000;
     this.maxBufferBytes = options.maxBufferBytes ?? 5 * 1024 * 1024;
     this.userAgent =
-      options.userAgent ?? "ALLORA/0.1 (+https://github.com/elie222/rakazo; web tools)";
+      options.userAgent ??
+      "ALLORA/0.1 (+https://github.com/surendrarongal74-jpg/allora-agent; web tools)";
   }
 
   describe() {

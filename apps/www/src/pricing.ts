@@ -1,11 +1,11 @@
-import type { ByokTier } from "@rakazo/contracts";
+import type { ByokTier } from "@allora/contracts";
 import {
   BYOK_TIERS,
   byokTierPriceCents,
   MODEL_CREDIT_AMOUNTS,
   TRIAL_DAYS,
   TRIAL_SANDBOX_ALLOWANCE_CENTS,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import { APP_URL, SELF_HOST_GUIDE_PATH } from "./site";
 
 function dollars(cents: number) {
@@ -247,7 +247,7 @@ ${plan.price}${plan.note ? ` (${plan.note})` : ""}
 
 ${plan.features.map((feature) => `- ${feature}`).join("\n")}
 
-[${plan.action.label}](${new URL(plan.action.href, "https://rakazo.com").href})`;
+[${plan.action.label}](${new URL(plan.action.href, "https://allora.example.com").href})`;
 }
 
 export const PRICING_MARKDOWN = `# ALLORA pricing

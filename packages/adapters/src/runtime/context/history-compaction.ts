@@ -1,9 +1,9 @@
-import type { AgentRunRequest, AgentRuntime, JobPublisher } from "@rakazo/adapter-kit";
-import { historyCompactJob } from "@rakazo/adapter-kit";
-import { blocksToAgentHistoryText, botMessageContext } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { recordUsage, runAsTenant, storedMessageBlocks } from "@rakazo/db";
-import { getLogger, unwrapJobPayload } from "@rakazo/logging";
+import type { AgentRunRequest, AgentRuntime, JobPublisher } from "@allora/adapter-kit";
+import { historyCompactJob } from "@allora/adapter-kit";
+import { blocksToAgentHistoryText, botMessageContext } from "@allora/core";
+import type { PrismaClient } from "@allora/db";
+import { recordUsage, runAsTenant, storedMessageBlocks } from "@allora/db";
+import { getLogger, unwrapJobPayload } from "@allora/logging";
 import type {
   ConfiguredMemoryProvider,
   MemoryProviderResolver,

@@ -3,11 +3,11 @@ import type {
   AdapterContext,
   HttpPaymentAuthorization,
   PaymentWalletProvider,
-} from "@rakazo/adapter-kit";
-import { PaidRequestInput } from "@rakazo/contracts";
-import { stableJsonValue } from "@rakazo/core/node/approval-effect-key";
-import type { Purchase } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/adapter-kit";
+import { PaidRequestInput } from "@allora/contracts";
+import { stableJsonValue } from "@allora/core/node/approval-effect-key";
+import type { Purchase } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import { redactConnectorPayload } from "../integrations/connector-safety.js";
 import type { SecretCleanup } from "../secrets/secret-cleanup.js";
 import { cleanUpUnsavedSecret, purchaseRequestRecordId } from "../secrets/secret-cleanup.js";

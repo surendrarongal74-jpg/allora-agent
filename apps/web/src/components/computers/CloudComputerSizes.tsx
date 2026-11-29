@@ -1,13 +1,13 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { CloudComputers, ComputerSize } from "@rakazo/contracts";
+import type { CloudComputers, ComputerSize } from "@allora/contracts";
 import {
   applySavedCloudComputerSize,
   ComputerSizeSchema,
   computerSizeChoice,
-} from "@rakazo/contracts";
-import { writeSaved } from "@rakazo/core/query";
-import { computerName, computerSizeLabel } from "@rakazo/i18n/computer-usage";
-import { Button, OptionSelect } from "@rakazo/ui-web";
+} from "@allora/contracts";
+import { writeSaved } from "@allora/core/query";
+import { computerName, computerSizeLabel } from "@allora/i18n/computer-usage";
+import { Button, OptionSelect } from "@allora/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useSave, useSpaceQueries } from "../../lib/query/query";

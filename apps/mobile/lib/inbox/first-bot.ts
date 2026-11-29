@@ -1,4 +1,4 @@
-import { isRetryableError } from "@rakazo/core";
+import { isRetryableError } from "@allora/core";
 import type { MobileSpace } from "../api/mobile-types";
 
 type Navigation = {

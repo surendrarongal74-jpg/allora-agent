@@ -1,15 +1,15 @@
-import type { BackgroundJob, JobTransaction } from "@rakazo/adapter-kit";
+import type { BackgroundJob, JobTransaction } from "@allora/adapter-kit";
 import {
   messagingReplyJob,
   messagingReplyJobKey,
   teamChatAmbientJob,
   teamChatEngageJob,
   teamChatEngageJobKey,
-} from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { teamChatAmbientPrompt, teamChatPrompt } from "@rakazo/core";
-import type { Prisma, PrismaClient, SendUserMessageInput, SendUserMessageResult } from "@rakazo/db";
-import { SendClaimLostError, SpaceDeletionInProgressError } from "@rakazo/db";
+} from "@allora/adapter-kit";
+import type { MessageBlock } from "@allora/contracts";
+import { teamChatAmbientPrompt, teamChatPrompt } from "@allora/core";
+import type { Prisma, PrismaClient, SendUserMessageInput, SendUserMessageResult } from "@allora/db";
+import { SendClaimLostError, SpaceDeletionInProgressError } from "@allora/db";
 import { describe, expect, it, vi } from "vitest";
 import {
   inboundDeliveryClientNonce,

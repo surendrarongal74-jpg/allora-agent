@@ -1,6 +1,6 @@
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { disabledBuiltinToolSet } from "@rakazo/contracts";
+import type { AgentRunRequest } from "@allora/adapter-kit";
+import type { MessageBlock } from "@allora/contracts";
+import { disabledBuiltinToolSet } from "@allora/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   chatAppConnectNote,
@@ -10,9 +10,9 @@ import {
   messagingChannelPrivacyBlock,
   messagingDmSurfaceNote,
   nonOwnerChatPrivacyBlock,
-} from "@rakazo/core";
-import { mayBeChannelMessage, parseComputerMode } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/core";
+import { mayBeChannelMessage, parseComputerMode } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import { createApprovedEffectReplayQueue } from "../../approvals/approval-effect.js";
 import { appendOutsideText, taskPromptIsOutside } from "../../approvals/review-target-sources.js";
 import { loadGroupContext } from "../../bots/group-handoff.js";

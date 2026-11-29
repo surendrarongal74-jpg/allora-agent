@@ -1,23 +1,23 @@
 {
-  "name": "@rakazo/cli",
+  "name": "@allora/cli",
   "version": "0.1.0",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
   "description": "Hand work to your ALLORA bots from a terminal or script.",
   "bin": {
-    "rakazo": "./dist/rakazo.js"
+    "allora": "./dist/allora.js"
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "esbuild src/main.ts --bundle --platform=node --format=esm --target=node24 --banner:js='#!/usr/bin/env node' --outfile=dist/rakazo.js",
+    "build": "esbuild src/main.ts --bundle --platform=node --format=esm --target=node24 --banner:js='#!/usr/bin/env node' --outfile=dist/allora.js",
     "check": "tsrs --noEmit -p tsconfig.json",
     "test": "vitest run --root ../.. apps/cli/src"
   },
   "dependencies": {
-    "@rakazo/contracts": "workspace:*"
+    "@allora/contracts": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "24.19.2",

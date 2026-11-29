@@ -10,15 +10,15 @@ import type {
   UnreferencedMachine,
   UnreferencedMachineRecords,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
+} from "@allora/adapter-kit";
 import {
   SandboxFileTooLargeError,
   SandboxRateLimitError,
   WorkspaceTooLargeError,
-} from "@rakazo/adapter-kit";
-import { anySignal, cancelResponseBody, parseRetryAfter } from "@rakazo/core";
-import { COMPUTER_CACHE_ENV } from "@rakazo/core/node/desktop-runtime";
-import { boundedSandboxCommandTimeoutMs } from "@rakazo/core/node/sandbox-command";
+} from "@allora/adapter-kit";
+import { anySignal, cancelResponseBody, parseRetryAfter } from "@allora/core";
+import { COMPUTER_CACHE_ENV } from "@allora/core/node/desktop-runtime";
+import { boundedSandboxCommandTimeoutMs } from "@allora/core/node/sandbox-command";
 import type * as Railway from "railway";
 import type { ConnectOptions, Sandbox, SandboxStatus } from "railway";
 import WebSocket from "ws";
@@ -56,7 +56,7 @@ import {
 import { readBodyCapped } from "../../../web/web-ssrf.js";
 
 const DISPLAY_START = 1;
-const WORKSPACE = "/home/rakazo";
+const WORKSPACE = "/home/allora";
 const SCREEN_PORT = 6080;
 const RAILWAY_API = "https://backboard.railway.com/graphql/v2";
 const MAX_RESPONSE_BYTES = 16 * 1024 * 1024;
@@ -748,7 +748,7 @@ function railwayErrorCode(error: unknown) {
 
 const PREPARE_RAILWAY_DESKTOP = [
   "set -eu",
-  "exec 9>/tmp/rakazo-prepare.lock; flock -w 300 9",
+  "exec 9>/tmp/allora-prepare.lock; flock -w 300 9",
   PREPARE_LINUX_DESKTOP,
   INSTALL_LINUX_BROWSER,
   PREPARE_COMPUTER_PROXY,

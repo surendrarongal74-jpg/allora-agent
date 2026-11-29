@@ -7,14 +7,14 @@ import type {
   MessagingOutboundAttachment,
   MessagingOutboundStatus,
   MessagingSurface,
-} from "@rakazo/adapter-kit";
+} from "@allora/adapter-kit";
 import {
   messagingReplyJobKey,
   messagingSendJob,
   messagingSendJobKey,
   RetryJobLaterError,
-} from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
+} from "@allora/adapter-kit";
+import type { MessageBlock } from "@allora/contracts";
 import {
   BOT_MESSAGE_MAX_HOPS,
   botMessageHopExhausted,
@@ -23,8 +23,8 @@ import {
   nextBotMessageHop,
   pageLinksAsTitles,
   teamChatResponseText,
-} from "@rakazo/core";
-import type { DatabaseOutage, Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@allora/core";
+import type { DatabaseOutage, Prisma, PrismaClient, ThreadEvents } from "@allora/db";
 import {
   accountDeactivated,
   appendEventInTransaction,
@@ -42,8 +42,8 @@ import {
   SpaceDeletionInProgressError,
   storedMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/db";
+import { getLogger } from "@allora/logging";
 import { z } from "zod";
 import { loadRunOrigin } from "../runs/lifecycle/run-origin.js";
 import { isUserProgressClientNonce } from "../runs/lifecycle/user-progress.js";

@@ -1,0 +1,10 @@
+{
+  "platforms": ["android", "apple"],
+  "android": {
+    "modules": ["com.allora.notifications.AlloraNotificationsModule"]
+  },
+  "apple": {
+    "modules": ["AlloraNotificationsModule"],
+    "appDelegateSubscribers": ["AlloraCallsSubscriber"]
+  }
+}

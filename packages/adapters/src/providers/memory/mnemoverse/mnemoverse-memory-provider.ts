@@ -9,8 +9,8 @@ import type {
   SemanticMemoryResponse,
   SemanticMemoryResult,
   SemanticMemorySaveRequest,
-} from "@rakazo/adapter-kit";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/adapter-kit";
+import { getLogger } from "@allora/logging";
 import type { MnemoverseConnectionConfig } from "./mnemoverse-client.js";
 import {
   boundedLimit,
@@ -65,11 +65,11 @@ function domainName(prefix: string, id: string): string {
 }
 
 function isolatedDomain(botId: string): string {
-  return domainName("rakazo:bot:", botId);
+  return domainName("allora:bot:", botId);
 }
 
 function sharedDomain(spaceId: string): string {
-  return domainName("rakazo:space:", spaceId);
+  return domainName("allora:space:", spaceId);
 }
 
 /** Where a save goes: the Space's own domain when shared, the bot's otherwise. */

@@ -5,10 +5,10 @@ import {
   MAX_SKILL_FILES_BYTES,
   renameSkillInRoutines,
   signalRenamedRoutines,
-} from "@rakazo/adapters";
-import type { Actor, AgentSkill, AgentSkillSource } from "@rakazo/contracts";
-import { UpdateAgentSkillInput } from "@rakazo/contracts";
-import type { SkillSource } from "@rakazo/core";
+} from "@allora/adapters";
+import type { Actor, AgentSkill, AgentSkillSource } from "@allora/contracts";
+import { UpdateAgentSkillInput } from "@allora/contracts";
+import type { SkillSource } from "@allora/core";
 import {
   buildSkillMd,
   ClientError,
@@ -16,8 +16,8 @@ import {
   isSkillReadOnly,
   mergeBuiltinSkills,
   parseSkillMd,
-} from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@allora/core";
+import type { PrismaClient, ThreadEvents } from "@allora/db";
 import {
   AVAILABILITY_SELECT,
   assertNameFreeWhereAvailable,
@@ -31,7 +31,7 @@ import {
   spaceAvailability,
   TransactionConflictError,
   withTransactionRetry,
-} from "@rakazo/db";
+} from "@allora/db";
 import { z } from "zod";
 import { userAddedAvailability } from "../spaces/name-claims.js";
 

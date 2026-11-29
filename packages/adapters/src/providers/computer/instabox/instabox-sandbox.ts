@@ -1,9 +1,9 @@
 import { setTimeout as delay } from "node:timers/promises";
-import type { UnreferencedMachine, UnreferencedMachineRecords } from "@rakazo/adapter-kit";
-import { SandboxRateLimitError, SandboxSizeUnavailableError } from "@rakazo/adapter-kit";
-import type { ComputerSize } from "@rakazo/contracts";
-import { COMPUTER_SIZE_SPECS, ComputerSizeSchema } from "@rakazo/contracts";
-import { withAbort } from "@rakazo/core";
+import type { UnreferencedMachine, UnreferencedMachineRecords } from "@allora/adapter-kit";
+import { SandboxRateLimitError, SandboxSizeUnavailableError } from "@allora/adapter-kit";
+import type { ComputerSize } from "@allora/contracts";
+import { COMPUTER_SIZE_SPECS, ComputerSizeSchema } from "@allora/contracts";
+import { withAbort } from "@allora/core";
 import type {
   CommandResult,
   CommandStartOpts,

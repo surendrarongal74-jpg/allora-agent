@@ -1,5 +1,5 @@
 import { builtinModels } from "@earendil-works/pi-ai/providers/all";
-import { ConnectionSetupError } from "@rakazo/contracts";
+import { ConnectionSetupError } from "@allora/contracts";
 import { describe, expect, it } from "vitest";
 import { ANTIGRAVITY_CLI_PROVIDER_ID } from "../providers/agent-cli/antigravity/provider-id.js";
 import { OPENCODE_CLI_PROVIDER_ID } from "../providers/agent-cli/opencode/provider-id.js";
@@ -32,6 +32,7 @@ const outsideCatalog: readonly string[] = [
 /** How each provider answers a key it rejects, offline. */
 const rejections = {
   openrouter: () => new Response("{}", { status: 401 }),
+  groq: () => new Response("{}", { status: 401 }),
   deepseek: () => new Response("{}", { status: 403 }),
   google: () =>
     new Response(JSON.stringify({ error: { details: [{ reason: "API_KEY_INVALID" }] } }), {

@@ -1,6 +1,6 @@
-import type { ProductEvent } from "@rakazo/contracts";
-import { BOT_COLOR_LIST } from "@rakazo/contracts";
-import type { LogoAvatarActivity } from "@rakazo/core";
+import type { ProductEvent } from "@allora/contracts";
+import { BOT_COLOR_LIST } from "@allora/contracts";
+import type { LogoAvatarActivity } from "@allora/core";
 import {
   createLogoAvatarActivityStore,
   initialLogoAvatarSignals,
@@ -8,8 +8,8 @@ import {
   logoAvatarTraits,
   reduceLogoAvatarSignals,
   seededLogoAvatarColor,
-} from "@rakazo/core";
-import { BotAvatar, BotAvatarActivityProvider, Button, LogoAvatar } from "@rakazo/ui-web";
+} from "@allora/core";
+import { BotAvatar, BotAvatarActivityProvider, Button, LogoAvatar } from "@allora/ui-web";
 import { Fragment, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "../../src/styles.css";
@@ -17,7 +17,7 @@ import "../../src/styles.css";
 const params = new URLSearchParams(location.search);
 const theme = params.get("theme") === "light" ? "light" : "dark";
 document.documentElement.dataset.theme = theme;
-const officialMark = new URL("../../../www/public/brand/rakazo-mark.png", import.meta.url).href;
+const officialMark = new URL("../../../www/public/brand/allora-mark.png", import.meta.url).href;
 const team = [
   { id: "inbox-01", name: "Inbox", color: "orange" },
   { id: "scout-02", name: "Scout", color: "green" },
@@ -119,7 +119,7 @@ function Study() {
         <div className="flex items-center gap-4">
           <img src={officialMark} alt="Official ALLORA logo" className="size-14 rounded-xl" />
           <div>
-            <p className="mb-1 text-label text-muted-foreground">RAKAZO · LOGO AVATAR STUDY</p>
+            <p className="mb-1 text-label text-muted-foreground">ALLORA · LOGO AVATAR STUDY</p>
             <h1 className="text-heading2 font-semibold">Different colours. Their own rhythm.</h1>
           </div>
         </div>
@@ -355,8 +355,8 @@ function Study() {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <BotAvatar color={portrait} avatarSet="rakazo" size={38} />
-          <BotAvatar color="#8B5CF6::shape_3" avatarSet="rakazo" size={38} />
+          <BotAvatar color={portrait} avatarSet="allora" size={38} />
+          <BotAvatar color="#8B5CF6::shape_3" avatarSet="allora" size={38} />
           <span className="text-caption text-muted-foreground">
             Custom avatars
             <br />
@@ -555,7 +555,7 @@ function SeededFleet() {
                 <BotAvatar
                   color={bot.color}
                   identity={bot.id}
-                  avatarSet="rakazo"
+                  avatarSet="allora"
                   status="running"
                   size={32}
                 />
@@ -570,7 +570,7 @@ function SeededFleet() {
                 <BotAvatar
                   color={bot.color}
                   identity={bot.id}
-                  avatarSet="rakazo"
+                  avatarSet="allora"
                   activity={activity}
                   size={88}
                   className="mx-auto"
@@ -583,7 +583,7 @@ function SeededFleet() {
                       <BotAvatar
                         color={bot.color}
                         identity={bot.id}
-                        avatarSet="rakazo"
+                        avatarSet="allora"
                         activity={activity}
                         size={size}
                       />

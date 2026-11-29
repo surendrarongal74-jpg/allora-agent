@@ -1,5 +1,5 @@
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+import type { Deferred } from "@allora/core/test-async";
+import { deferred } from "@allora/core/test-async";
 import { describe, expect, it, vi } from "vitest";
 import {
   callRemoteMcpTool,

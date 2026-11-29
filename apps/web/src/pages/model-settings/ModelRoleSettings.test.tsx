@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { i18n } from "@lingui/core";
-import type { ModelCatalogEntry, ModelRoleView as Settings } from "@rakazo/contracts";
+import type { ModelCatalogEntry, ModelRoleView as Settings } from "@allora/contracts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ComponentProps, ReactNode } from "react";
 import { act } from "react";
@@ -563,7 +563,7 @@ it("saves credit and personal routes to the same model without mixing their iden
     primary: pin(chat),
     backups: [{ ...chat, creditOfferingId: "offering-example" }],
   });
-  expect(rows()).toEqual(["ChatOpenRouter", "ChatRakazo credits"]);
+  expect(rows()).toEqual(["ChatOpenRouter", "ChatALLORA credits"]);
   await click(
     container.querySelectorAll<HTMLButtonElement>('button[aria-label="Chat options"]')[1],
   );

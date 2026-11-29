@@ -29,7 +29,7 @@ import {
 import { hostname, tmpdir } from "node:os";
 import { basename, join, resolve, sep } from "node:path";
 import { getDefaultEnvironment } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { bestEffort } from "@rakazo/logging";
+import { bestEffort } from "@allora/logging";
 
 export const DEFAULT_MCP_INSTALL_TIMEOUT_MS = 180_000;
 const READY_MARKER = ".ready";
@@ -144,7 +144,7 @@ export function defaultMcpPackagesRoot(env: NodeJS.ProcessEnv = process.env): st
     accessSync(dataDir, constants.W_OK);
     return join(dataDir, "mcp-packages");
   } catch {
-    return join(tmpdir(), "rakazo-mcp-packages");
+    return join(tmpdir(), "allora-mcp-packages");
   }
 }
 

@@ -5,9 +5,9 @@ import type {
   IntegrationCatalogResult,
   IntegrationCatalogSurface,
   McpSourcePreset,
-} from "@rakazo/contracts";
-import { MCP_OAUTH_CLIENT_REQUIRED, mcpServerConnection } from "@rakazo/contracts";
-import type { connectedAppMarks } from "@rakazo/core";
+} from "@allora/contracts";
+import { MCP_OAUTH_CLIENT_REQUIRED, mcpServerConnection } from "@allora/contracts";
+import type { connectedAppMarks } from "@allora/core";
 import {
   addedMcpEndpoints,
   CONNECTION_CATALOG_PAGE_SIZE,
@@ -15,7 +15,7 @@ import {
   customMcpServerInput,
   installedPluginParts,
   managedAppFor,
-} from "@rakazo/core";
+} from "@allora/core";
 import {
   Button,
   Dialog,
@@ -29,7 +29,7 @@ import {
   DropdownMenuTrigger,
   Input,
   Spinner,
-} from "@rakazo/ui-web";
+} from "@allora/ui-web";
 import { ChevronDown, ChevronRight, LayoutTemplate, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { IntegrationSetup } from "../../components/integrations/IntegrationSetup";

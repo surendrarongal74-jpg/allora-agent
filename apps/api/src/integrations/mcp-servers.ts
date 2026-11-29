@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/server";
-import type { McpOAuthBroker, McpOAuthSummary, McpStdioPolicy } from "@rakazo/adapters";
+import type { McpOAuthBroker, McpOAuthSummary, McpStdioPolicy } from "@allora/adapters";
 import {
   assertNoMcpEndpointCredential,
   assertSafeRemoteUrl,
@@ -8,12 +8,12 @@ import {
   mcpStdioRefusal,
   recordMcpServerHealth,
   removeMcpServerInTransaction,
-} from "@rakazo/adapters";
-import type { Actor, McpServer, McpServerConfigInput } from "@rakazo/contracts";
-import { ConnectionSetupError, mcpOAuthEnvReferences } from "@rakazo/contracts";
-import type { McpServer as McpServerRow, Prisma } from "@rakazo/db";
-import { assertNameFreeWhereAvailable, itemSecretIn, spaceAvailability } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/adapters";
+import type { Actor, McpServer, McpServerConfigInput } from "@allora/contracts";
+import { ConnectionSetupError, mcpOAuthEnvReferences } from "@allora/contracts";
+import type { McpServer as McpServerRow, Prisma } from "@allora/db";
+import { assertNameFreeWhereAvailable, itemSecretIn, spaceAvailability } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import { isAdmin } from "../auth/admins.js";
 import type { RouterDeps } from "../router.js";
 import { computerContext } from "../routes/shared.js";

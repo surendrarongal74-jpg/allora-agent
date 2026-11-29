@@ -1,5 +1,5 @@
-import type { ConnectionCatalogItem, PluginMarketplaceEntry, PluginPart } from "@rakazo/contracts";
-import { PluginPartSchema } from "@rakazo/contracts";
+import type { ConnectionCatalogItem, PluginMarketplaceEntry, PluginPart } from "@allora/contracts";
+import { PluginPartSchema } from "@allora/contracts";
 import { catalogItemKey } from "./connection-catalog.js";
 
 export const PLUGIN_CATEGORIES = [

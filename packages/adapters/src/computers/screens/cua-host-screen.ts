@@ -4,7 +4,7 @@ import {
   getDefaultEnvironment,
   StdioClientTransport,
 } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { pollUntil } from "@rakazo/core/retry";
+import { pollUntil } from "@allora/core/retry";
 import type { HostScreen, HostScreenAction, HostScreenObservation } from "./host-screen.js";
 import {
   actThenObserve,
@@ -83,7 +83,7 @@ export function cuaDriverConnector(options: {
       },
       stderr: "ignore",
     });
-    const client = new Client({ name: "rakazo", version: "1" });
+    const client = new Client({ name: "allora", version: "1" });
     await client.connect(transport);
     return {
       async call(name, args, signal) {

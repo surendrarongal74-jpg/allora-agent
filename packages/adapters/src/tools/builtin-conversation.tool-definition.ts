@@ -1,4 +1,4 @@
-import type { ConnectorTool } from "@rakazo/adapter-kit";
+import type { ConnectorTool } from "@allora/adapter-kit";
 import {
   BOT_MEMORY_MAX_BYTES,
   BotSecretName,
@@ -8,7 +8,7 @@ import {
   MEMORY_INDEX_PATH,
   SecretAskPurpose,
   SecretHttpRequest,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import { z } from "zod";
 import { messageUserMaxLength } from "../runs/lifecycle/user-progress.js";
 import { allowPrivateHttpSecretOrigins } from "../secrets/bot-secrets.js";

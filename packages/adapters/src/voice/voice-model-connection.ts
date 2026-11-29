@@ -1,7 +1,7 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { VoiceAccountError } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { findModelCredential, findModelCredentialById } from "@rakazo/db";
+import type { SecretStore } from "@allora/adapter-kit";
+import { VoiceAccountError } from "@allora/adapter-kit";
+import type { PrismaClient } from "@allora/db";
+import { findModelCredential, findModelCredentialById } from "@allora/db";
 import {
   resolveStoredModelAuth,
   withModelCredentialLock,

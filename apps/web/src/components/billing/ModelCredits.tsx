@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { ORPCError } from "@orpc/client";
-import type { BillingStatus, ByokInterval, ByokTier, HeldCreditAmount } from "@rakazo/contracts";
+import type { BillingStatus, ByokInterval, ByokTier, HeldCreditAmount } from "@allora/contracts";
 import {
   byokTierChangeOffered,
   byokYearlySwitchSavings,
@@ -9,15 +9,15 @@ import {
   isCancelledTrial,
   MODEL_CREDIT_AMOUNTS,
   ModelCreditAmountSchema,
-} from "@rakazo/contracts";
-import { ownKeySubscriptionCents, subscribedTier, tierPriceCents } from "@rakazo/core";
+} from "@allora/contracts";
+import { ownKeySubscriptionCents, subscribedTier, tierPriceCents } from "@allora/core";
 import {
   billingDateLabel,
   formatBillingAmount,
   formatBillingDate,
   formatBillingPrice,
-} from "@rakazo/i18n/billing";
-import { tierComputerDescription, tierComputerSummary } from "@rakazo/i18n/computer-usage";
+} from "@allora/i18n/billing";
+import { tierComputerDescription, tierComputerSummary } from "@allora/i18n/computer-usage";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -39,7 +39,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@rakazo/ui-web";
+} from "@allora/ui-web";
 import { RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { analyticsSurface } from "../../lib/platform/desktop";

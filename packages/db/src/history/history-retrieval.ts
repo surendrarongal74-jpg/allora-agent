@@ -1,12 +1,12 @@
 import { createHash } from "node:crypto";
-import type { HistoryReadInput, HistorySearchInput } from "@rakazo/contracts";
-import { HISTORY_ATTACHMENTS_PER_RESPONSE, HistoryQueriesSchema } from "@rakazo/contracts";
+import type { HistoryReadInput, HistorySearchInput } from "@allora/contracts";
+import { HISTORY_ATTACHMENTS_PER_RESPONSE, HistoryQueriesSchema } from "@allora/contracts";
 import {
   attachmentComputerPath,
   originalLowercaseOffset,
   shortenedTextLength,
   textBoundary,
-} from "@rakazo/core";
+} from "@allora/core";
 import { LISTED_ARTIFACT } from "../artifacts/artifact-versions.js";
 import type { PrismaClient } from "../database/client.js";
 import { Prisma } from "../database/client.js";

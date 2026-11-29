@@ -1,0 +1,23 @@
+# Dev container for GitHub Codespaces: the workspace container plus PostgreSQL.
+# The database is reachable only inside the codespace, so its password is a fixed local value.
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/base:bookworm
+    volumes:
+      - ../..:/workspaces:cached
+    command: sleep infinity
+    # Shares the database's network, so PostgreSQL is on localhost:5432.
+    network_mode: service:db
+
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: allora
+      POSTGRES_PASSWORD: allora
+      POSTGRES_DB: allora
+    volumes:
+      - allora-codespace-pgdata:/var/lib/postgresql
+
+volumes:
+  allora-codespace-pgdata:

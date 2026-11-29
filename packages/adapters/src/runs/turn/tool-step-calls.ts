@@ -1,8 +1,8 @@
-import type { AgentRunRequest, AgentToolCompletion } from "@rakazo/adapter-kit";
-import type { ToolStepCall } from "@rakazo/contracts";
-import { storedImageMimeType } from "@rakazo/contracts";
-import { redactSecrets } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import type { AgentRunRequest, AgentToolCompletion } from "@allora/adapter-kit";
+import type { ToolStepCall } from "@allora/contracts";
+import { storedImageMimeType } from "@allora/contracts";
+import { redactSecrets } from "@allora/core";
+import { getLogger } from "@allora/logging";
 import { redactToolArgsForReview } from "../../approvals/auto-review.js";
 import { sanitizeConnectorError } from "../../integrations/connector-safety.js";
 import { PICTURE_READING_TOOLS } from "../../media/tool-result-image.js";

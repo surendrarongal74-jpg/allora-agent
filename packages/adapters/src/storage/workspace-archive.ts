@@ -5,8 +5,8 @@ import type {
   PortableFile,
   StreamedPortableFile,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
-import { WorkspaceTooLargeError } from "@rakazo/adapter-kit";
+} from "@allora/adapter-kit";
+import { WorkspaceTooLargeError } from "@allora/adapter-kit";
 import { normalizeWorkspacePath } from "../computers/screens/computer-support.js";
 
 const BLOCK = 512;

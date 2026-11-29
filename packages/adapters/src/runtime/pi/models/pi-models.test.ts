@@ -1,6 +1,6 @@
-import { ConnectionSetupError, MODEL_KEY_FORMAT_ERROR } from "@rakazo/contracts";
-import { expectLinearTime } from "@rakazo/contracts/test-timing";
-import { deferred } from "@rakazo/core/test-async";
+import { ConnectionSetupError, MODEL_KEY_FORMAT_ERROR } from "@allora/contracts";
+import { expectLinearTime } from "@allora/contracts/test-timing";
+import { deferred } from "@allora/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { COMPATIBLE_ENDPOINT_PRESETS } from "../../../models/endpoints/openai-compatible-url.js";
 import type { SpaceCatalogAuth } from "../../../models/model-selection.js";
@@ -412,8 +412,8 @@ describe("Pi model catalog", () => {
     expect(routing("cloudflare-ai-gateway")).toEqual(["accountId", "gatewayId"]);
     expect(routing("anthropic")).toBeUndefined();
 
-    const previous = process.env.RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC;
-    process.env.RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC = "0";
+    const previous = process.env.ALLORA_OPENAI_COMPAT_ALLOW_PUBLIC;
+    process.env.ALLORA_OPENAI_COMPAT_ALLOW_PUBLIC = "0";
     try {
       await expect(
         probeOpenAiCompatibleModels(
@@ -438,8 +438,8 @@ describe("Pi model catalog", () => {
         expect(requestedUrl).toContain(baseUrl);
       }
     } finally {
-      if (previous === undefined) delete process.env.RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC;
-      else process.env.RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC = previous;
+      if (previous === undefined) delete process.env.ALLORA_OPENAI_COMPAT_ALLOW_PUBLIC;
+      else process.env.ALLORA_OPENAI_COMPAT_ALLOW_PUBLIC = previous;
     }
   });
 
@@ -476,14 +476,14 @@ describe("Pi model catalog", () => {
 
   it("adds a configured OpenRouter model that is newer than the static catalog", async () => {
     vi.stubEnv("PI_DEFAULT_PROVIDER", " openrouter ");
-    vi.stubEnv("PI_DEFAULT_MODEL", " rakazo-test/unknown-future-model ");
+    vi.stubEnv("PI_DEFAULT_MODEL", " allora-test/unknown-future-model ");
     vi.resetModules();
 
     const { listPiCatalog: listConfiguredCatalog } = await import("./pi-models.js");
     expect(listConfiguredCatalog()[0]).toMatchObject({
       provider: "openrouter",
-      id: "rakazo-test/unknown-future-model",
-      label: "rakazo-test/unknown-future-model",
+      id: "allora-test/unknown-future-model",
+      label: "allora-test/unknown-future-model",
     });
   });
 

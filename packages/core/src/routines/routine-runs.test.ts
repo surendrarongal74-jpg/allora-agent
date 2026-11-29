@@ -1,4 +1,4 @@
-import type { RoutineRun } from "@rakazo/contracts";
+import type { RoutineRun } from "@allora/contracts";
 import { describe, expect, it } from "vitest";
 import {
   formatCompactDuration,

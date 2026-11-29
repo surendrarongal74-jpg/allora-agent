@@ -1,24 +1,24 @@
 import { useLingui } from "@lingui/react/macro";
-import { useCompatibleModelDiscovery } from "@rakazo/chat-ui/model-discovery";
+import { useCompatibleModelDiscovery } from "@allora/chat-ui/model-discovery";
 import type {
   ModelApiProtocol,
   ModelCredential,
   ModelHeaderRow,
   ThinkingLevel,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   compatibleEndpointPresets,
   matchCompatibleEndpointPreset,
   modelRoutingForm,
   OPENAI_COMPATIBLE_PROVIDER_ID,
-} from "@rakazo/contracts";
-import type { ConnectionFormFields } from "@rakazo/core";
+} from "@allora/contracts";
+import type { ConnectionFormFields } from "@allora/core";
 import {
   modelConnectionFormSecrets,
   sameCompatibleModelEndpoint,
   sanitizeModelConnectionError,
   savedCompatibleModelIds,
-} from "@rakazo/core";
+} from "@allora/core";
 import { useMemo, useRef, useState } from "react";
 import type { ModelCatalogEntry } from "../../lib/models/model-auth";
 import type { RpcClient } from "../../lib/query/rpc";

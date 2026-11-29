@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { i18n } from "@lingui/core";
-import { deferred, flush } from "@rakazo/core/test-async";
+import { deferred, flush } from "@allora/core/test-async";
 import { useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act } from "react";
@@ -22,7 +22,7 @@ vi.mock("../api/api", () => ({
   captureApiRequestContext: async (spaceId: string | null = "space-1") => ({
     apiBase: "https://app.example.test",
     sessionGeneration: 1,
-    headers: spaceId ? { "x-rakazo-space-id": spaceId } : {},
+    headers: spaceId ? { "x-allora-space-id": spaceId } : {},
   }),
 }));
 vi.mock("../api/session", () => ({ currentSessionGeneration: () => 1 }));

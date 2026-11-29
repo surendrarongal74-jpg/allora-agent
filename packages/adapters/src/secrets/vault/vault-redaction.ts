@@ -1,16 +1,16 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { BotSecretDestination, LoginField } from "@rakazo/contracts";
+import type { SecretStore } from "@allora/adapter-kit";
+import type { BotSecretDestination, LoginField } from "@allora/contracts";
 import {
   authenticatorKey,
   BotSecretAuth,
   decodeCardSecret,
   decodeLoginSecret,
   ONE_TIME_CODE_MIN_LENGTH,
-} from "@rakazo/contracts";
-import { mapConcurrent } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { ContentDecryptionError, ciphertextKeyId } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/contracts";
+import { mapConcurrent } from "@allora/core";
+import type { PrismaClient } from "@allora/db";
+import { ContentDecryptionError, ciphertextKeyId } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import { credentialHeader, percentEncoded } from "../bot-secret-destination.js";
 import type { BotSecretScope } from "./vault-access.js";
 import { VAULT_UNLOCK_CONCURRENCY, vaultFields, vaultRow } from "./vault-access.js";

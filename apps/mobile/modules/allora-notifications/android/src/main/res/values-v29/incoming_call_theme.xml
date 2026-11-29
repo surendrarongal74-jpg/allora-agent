@@ -1,0 +1,3 @@
+<resources>
+  <style name="AlloraIncomingCallTheme" parent="android:style/Theme.DeviceDefault.DayNight" />
+</resources>

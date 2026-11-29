@@ -1,12 +1,22 @@
 {
+  // Runs the ALLORA server (API, worker and web) with PostgreSQL in a GitHub Codespace.
+  // See docs/self-host-codespaces.md.
   "name": "ALLORA server",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "shutdownAction": "stopCompose",
   "hostRequirements": { "cpus": 2, "memory": "8gb" },
   "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/node:1": { "version": "24", "pnpmVersion": "none" },
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
   "forwardPorts": [5173],
-  "portsAttributes": { "5173": { "label": "ALLORA", "onAutoForward": "silent" } },
-  "postStartCommand": "bash scripts/codespace-start.sh > /tmp/allora-start.log 2>&1 &"
+  "portsAttributes": {
+    "5173": { "label": "ALLORA server", "onAutoForward": "notify" },
+    "3100": { "label": "ALLORA API (internal)", "onAutoForward": "ignore" },
+    "5432": { "label": "PostgreSQL (internal)", "onAutoForward": "ignore" }
+  },
+  "otherPortsAttributes": { "onAutoForward": "ignore" },
+  "postStartCommand": "nohup bash scripts/codespace-start.sh > /tmp/allora-server.log 2>&1 &"
 }

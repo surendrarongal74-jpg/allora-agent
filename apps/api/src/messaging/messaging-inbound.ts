@@ -3,14 +3,14 @@ import type {
   JobQueueOrder,
   MessagingInboundMessage,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
+} from "@allora/adapter-kit";
 import {
   MESSAGING_INBOUND_SETTLE_MAX_ATTACHMENTS,
   messagingInboundSettleJobKey,
   messagingInboundSettleQueue,
   teamChatEngageJobKey,
-} from "@rakazo/adapter-kit";
-import type { MessagingDelivery, OutboundLane } from "@rakazo/adapters";
+} from "@allora/adapter-kit";
+import type { MessagingDelivery, OutboundLane } from "@allora/adapters";
 import {
   filesNotReceivedReply,
   inboundArrivalTime,
@@ -22,10 +22,10 @@ import {
   sealSettleText,
   stoppedSince,
   wakeRun,
-} from "@rakazo/adapters";
-import type { MessageBlock } from "@rakazo/contracts";
-import { ATTACHMENT_MAX_COUNT, isAttachmentAudioMimeType } from "@rakazo/contracts";
-import type { MessagingCommand } from "@rakazo/core";
+} from "@allora/adapters";
+import type { MessageBlock } from "@allora/contracts";
+import { ATTACHMENT_MAX_COUNT, isAttachmentAudioMimeType } from "@allora/contracts";
+import type { MessagingCommand } from "@allora/core";
 import {
   abortableDelay,
   displayName,
@@ -34,14 +34,14 @@ import {
   parseMessagingCommand,
   promptTextForAttachments,
   sanitizeMessagingLabel,
-} from "@rakazo/core";
+} from "@allora/core";
 import type {
   MessagingIdentityRequest,
   Prisma,
   PrismaClient,
   ProvisionedMessagingIdentity,
   ThreadEvents,
-} from "@rakazo/db";
+} from "@allora/db";
 import {
   accountDeactivated,
   createThreadMessage,
@@ -51,8 +51,8 @@ import {
   SendClaimLostError,
   SpaceDeletionInProgressError,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@allora/db";
+import { bestEffort, getLogger } from "@allora/logging";
 import {
   cancelThreadRuns,
   finishThreadStop,

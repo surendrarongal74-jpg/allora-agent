@@ -1,8 +1,8 @@
 import { ORPCError } from "@orpc/server";
-import { commentTicket, createTicket, updateTicket } from "@rakazo/adapters";
-import { parseTicketRef } from "@rakazo/contracts";
-import { escapeSearchWildcards } from "@rakazo/core";
-import type { Board as BoardRow, Prisma, PrismaClient } from "@rakazo/db";
+import { commentTicket, createTicket, updateTicket } from "@allora/adapters";
+import { parseTicketRef } from "@allora/contracts";
+import { escapeSearchWildcards } from "@allora/core";
+import type { Board as BoardRow, Prisma, PrismaClient } from "@allora/db";
 import {
   ensureBoard,
   findTicket,
@@ -12,7 +12,7 @@ import {
   toBoardDto,
   toTicketCommentDto,
   toTicketDto,
-} from "@rakazo/db";
+} from "@allora/db";
 import type { RouterContext } from "./context.js";
 import { HEARTBEAT, withHeartbeats } from "./shared.js";
 

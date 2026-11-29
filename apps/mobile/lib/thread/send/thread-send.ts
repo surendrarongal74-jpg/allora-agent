@@ -1,14 +1,14 @@
 import { useLingui } from "@lingui/react/macro";
-import type { LoginFieldInput, MessageReaction } from "@rakazo/contracts";
-import { messageTextFits, THREAD_MESSAGE_TEXT_MAX_LENGTH } from "@rakazo/contracts";
-import type { SlashActionId } from "@rakazo/core";
+import type { LoginFieldInput, MessageReaction } from "@allora/contracts";
+import { messageTextFits, THREAD_MESSAGE_TEXT_MAX_LENGTH } from "@allora/contracts";
+import type { SlashActionId } from "@allora/core";
 import {
   applyThreadSendReceipt,
   attachmentsForThread,
   newClientId,
   pageReply,
   resolveComposerSendPlan,
-} from "@rakazo/core";
+} from "@allora/core";
 import { useNavigation, useRouter } from "expo-router";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";

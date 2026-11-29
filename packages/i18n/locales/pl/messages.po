@@ -6,7 +6,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 "Language: pl\n"
-"Project-Id-Version: rakazo-web\n"
+"Project-Id-Version: allora-web\n"
 "Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
@@ -9265,12 +9265,12 @@ msgid "ALLORA credits"
 msgstr "Środki ALLORA"
 
 #: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "ALLORA is free to self-host. If you'd like to support it, subscribers can email support@rakazo.com for help."
-msgstr "ALLORA można bezpłatnie hostować samodzielnie. Jeśli chcesz wesprzeć projekt, subskrybenci mogą pisać po pomoc na support@rakazo.com."
+msgid "ALLORA is free to self-host. If you'd like to support it, subscribers can email allorasupport@gmail.com for help."
+msgstr "ALLORA można bezpłatnie hostować samodzielnie. Jeśli chcesz wesprzeć projekt, subskrybenci mogą pisać po pomoc na allorasupport@gmail.com."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "rakazo-shared and IDs starting with bot- are reserved for ALLORA."
-msgstr "Nazwy rakazo-shared i identyfikatory zaczynające się od bot- są zastrzeżone dla ALLORA."
+msgid "allora-shared and IDs starting with bot- are reserved for ALLORA."
+msgstr "Nazwy allora-shared i identyfikatory zaczynające się od bot- są zastrzeżone dla ALLORA."
 
 #: apps/mobile/app/(settings)/account.tsx
 msgid "Rate ALLORA"

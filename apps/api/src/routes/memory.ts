@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/server";
-import { MemoryRevisionConflictError } from "@rakazo/adapter-kit";
+import { MemoryRevisionConflictError } from "@allora/adapter-kit";
 import {
   buildAgentMemoryPrompt,
   isScratchpadStatus,
@@ -8,10 +8,10 @@ import {
   mapScratchpadItem,
   memoryProviderDescriptors,
   readAgentMemory,
-} from "@rakazo/adapters";
-import { isDeletableMemoryDocument } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import { findSpaceMemoryConfig, IsolationError } from "@rakazo/db";
+} from "@allora/adapters";
+import { isDeletableMemoryDocument } from "@allora/contracts";
+import { ClientError } from "@allora/core";
+import { findSpaceMemoryConfig, IsolationError } from "@allora/db";
 import {
   disconnectMemoryProvider,
   persistMemoryProviderConfig,

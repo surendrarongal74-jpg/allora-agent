@@ -1,6 +1,6 @@
-import { storeBotWebhookKey } from "@rakazo/adapters";
-import { botInboundUrl } from "@rakazo/contracts";
-import { recordSecurityEvent } from "@rakazo/db";
+import { storeBotWebhookKey } from "@allora/adapters";
+import { botInboundUrl } from "@allora/contracts";
+import { recordSecurityEvent } from "@allora/db";
 import type { AdminCommand, AdminDbContext, AdminResult } from "./admin-command.js";
 import { AdminCommandError } from "./admin-command.js";
 

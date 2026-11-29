@@ -2,9 +2,9 @@ import type {
   CapabilityInstall,
   ConnectionCatalogItem,
   PluginMarketplaceEntry,
-} from "@rakazo/contracts";
-import { PluginPreviewSchema } from "@rakazo/contracts";
-import { installedPluginParts, matchesPluginQuery, pluginSite } from "@rakazo/core";
+} from "@allora/contracts";
+import { PluginPreviewSchema } from "@allora/contracts";
+import { installedPluginParts, matchesPluginQuery, pluginSite } from "@allora/core";
 
 /** What the plugin screen needs, from a catalog entry or a pasted GitHub URL. */
 export type PluginParams = {

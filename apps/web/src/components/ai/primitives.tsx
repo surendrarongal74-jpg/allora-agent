@@ -1,5 +1,5 @@
-import { useNow } from "@rakazo/chat-ui/hooks";
-import { cn } from "@rakazo/ui-web";
+import { useNow } from "@allora/chat-ui/hooks";
+import { cn } from "@allora/ui-web";
 import { useState } from "react";
 import "./beautiful-ui.css";
 

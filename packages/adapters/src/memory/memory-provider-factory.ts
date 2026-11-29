@@ -1,8 +1,8 @@
-import type { DurableMemoryScope, SecretStore, SemanticMemoryProvider } from "@rakazo/adapter-kit";
-import type { MemoryProviderDescriptor } from "@rakazo/contracts";
-import { settingsFieldProblem, visibleSettingsFields } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { DurableMemoryScope, SecretStore, SemanticMemoryProvider } from "@allora/adapter-kit";
+import type { MemoryProviderDescriptor } from "@allora/contracts";
+import { settingsFieldProblem, visibleSettingsFields } from "@allora/core";
+import type { PrismaClient } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import type { MemoryProviderDefinition } from "./memory-provider-descriptor.js";
 import { knownMemoryProvider, memoryProviders } from "./memory-providers.js";
 

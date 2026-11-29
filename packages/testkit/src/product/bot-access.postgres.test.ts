@@ -1,7 +1,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import type { createApp } from "@rakazo/api/app";
+import type { createApp } from "@allora/api/app";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { discardBotIntroRun } from "../discard-bot-intro.js";
 import { sessionCookieHeader } from "../index.js";
@@ -73,8 +73,8 @@ describe.skipIf(!databaseUrl)("bot access with an API key, through the composed 
     });
 
   beforeAll(async () => {
-    dataDir = await mkdtemp(path.join(tmpdir(), "rakazo-bot-access-"));
-    const { createApp } = await import("@rakazo/api/app");
+    dataDir = await mkdtemp(path.join(tmpdir(), "allora-bot-access-"));
+    const { createApp } = await import("@allora/api/app");
     handles = await createApp({
       databaseUrl: databaseUrl!,
       dataDir,
@@ -127,7 +127,7 @@ describe.skipIf(!databaseUrl)("bot access with an API key, through the composed 
       object: "chat.completion",
       choices: [{ message: { role: "assistant" }, finish_reason: "stop" }],
     });
-    const taskId = completion.headers.get("x-rakazo-task-id")!;
+    const taskId = completion.headers.get("x-allora-task-id")!;
     expect(await (await api(`/tasks/${taskId}`)).json()).toMatchObject({ status: "completed" });
   });
 

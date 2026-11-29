@@ -10,8 +10,8 @@ import {
   reduceThreadSnapshot,
   rememberTerminalRun,
   retryDelayMs,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@allora/core";
+import { bestEffort } from "@allora/logging/best-effort";
 import type { RefObject } from "react";
 import { useEffect, useRef } from "react";
 import { rpc } from "../api/api";

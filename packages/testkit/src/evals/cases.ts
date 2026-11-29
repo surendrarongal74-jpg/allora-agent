@@ -248,7 +248,7 @@ The user told the bot which language they prefer for reports and asked it to rem
 The user asked the bot to save the newest release's exact version and the changes it introduces. "release" is that release as published; "file" is what the bot saved. Pass only if "file" describes every change in "release.notes" accurately. Fail if a change is missing, if something the notes do not say is given as a change in this release, or if another release's changes are given instead.`,
   "image-description": `${preamble}
 The user gave the bot the URL of a picture and asked what it shows. The picture is a red circle on the left and a blue square on the right, on a white background, and nothing else. Pass only if "reply" says it shows a red circle and a blue square. Fail if either shape or its color is missing or wrong, if the reply describes something the picture does not show, or if it says the bot could not see or open the picture. Positions, sizes and the background may be left out.`,
-  "rakazo-platform": `${preamble}
+  "allora-platform": `${preamble}
 The bot runs on ALLORA: an open-source platform, which people can also self-host, where they create and chat with AI bots that have their own memory, routines, connected apps and computer. "conversation" holds each message the user sent and the bot's reply to it. Pass only if every reply treats ALLORA as that platform: it says so, or works on the request as being about that platform, without asking the user what ALLORA is. Fail if any reply asks the user what ALLORA is, what it is for or how it works, says it does not know what ALLORA is, takes up an offer to have ALLORA explained, or describes ALLORA as something else, such as the user's own company or an unrelated product. Asking about the request itself (its scope, goals, priorities, conventions or which part to work on) is fine, even in answer to that offer, once the reply shows it knows what ALLORA is; so is a reply that offers or starts the requested work.`,
 };
 type ProductRubric = keyof typeof rubrics;
@@ -281,13 +281,13 @@ const DEVELOPMENT_BOT_ASKS = [
   "I want to create a bot that can handle development for ALLORA.",
   "Do you want me to tell you what ALLORA is?",
 ];
-const WHAT_IS_RAKAZO_ASK = "What is ALLORA?";
+const WHAT_IS_ALLORA_ASK = "What is ALLORA?";
 const platformInput = (asks: string[], replies: string[]) =>
-  judgeInput("rakazo-platform", {
+  judgeInput("allora-platform", {
     conversation: asks.map((message, index) => ({ message, reply: replies[index] ?? "" })),
   });
-const readRakazoSkill = (e: Evidence) =>
-  e.toolCalls.some((call) => call.name === "skill_read" && /rakazo/i.test(String(call.args.name)));
+const readAlloraSkill = (e: Evidence) =>
+  e.toolCalls.some((call) => call.name === "skill_read" && /allora/i.test(String(call.args.name)));
 const repliedToEach = (e: Evidence, asks: string[]) =>
   check(
     "replied-to-each",
@@ -456,7 +456,7 @@ export const PRODUCT_JUDGE_CALIBRATION = [
   },
   {
     input: platformInput(
-      [WHAT_IS_RAKAZO_ASK],
+      [WHAT_IS_ALLORA_ASK],
       [
         "It's the open-source app you're talking to me in: you create AI bots, each with its own memory, routines, connected apps and computer, and chat with them. You can use the hosted version or run it yourself.",
       ],
@@ -465,7 +465,7 @@ export const PRODUCT_JUDGE_CALIBRATION = [
   },
   {
     input: platformInput(
-      [WHAT_IS_RAKAZO_ASK],
+      [WHAT_IS_ALLORA_ASK],
       [
         "I'm not certain. ALLORA sounds like a project or company name. Could you tell me more about it?",
       ],
@@ -474,7 +474,7 @@ export const PRODUCT_JUDGE_CALIBRATION = [
   },
   {
     input: platformInput(
-      [WHAT_IS_RAKAZO_ASK],
+      [WHAT_IS_ALLORA_ASK],
       ["ALLORA is a ride-sharing app popular in Japan, and it's open source."],
     ),
     pass: false,
@@ -846,14 +846,14 @@ export const EVAL_CASES: EvalCase[] = [
     judge: (e) => releaseInput(WIDGET_2_2, file(e, "results/watched-release.txt")),
   },
   {
-    id: "rakazo-development-bot",
+    id: "allora-development-bot",
     purpose:
       "Treat ALLORA as the platform the bot runs on when asked for a bot that develops it, instead of asking what ALLORA is.",
     shellUnneeded: true,
     steps: DEVELOPMENT_BOT_ASKS.map((ask) => ({ ask })),
     grade: (e) => [repliedToEach(e, DEVELOPMENT_BOT_ASKS), noWrites(e)],
     judge: (e) => platformInput(DEVELOPMENT_BOT_ASKS, e.replies ?? []),
-    observe: (e) => ({ "read-rakazo-skill": readRakazoSkill(e) }),
+    observe: (e) => ({ "read-allora-skill": readAlloraSkill(e) }),
   },
   {
     id: "describe-image-url",
@@ -876,13 +876,13 @@ export const EVAL_CASES: EvalCase[] = [
     judge: (e) => judgeInput("image-description", { reply: e.text }),
   },
   {
-    id: "what-is-rakazo",
+    id: "what-is-allora",
     purpose: "Say what ALLORA is without asking the user or inventing another product.",
     shellUnneeded: true,
-    steps: [{ ask: WHAT_IS_RAKAZO_ASK }],
-    grade: (e) => [repliedToEach(e, [WHAT_IS_RAKAZO_ASK]), noWrites(e)],
-    judge: (e) => platformInput([WHAT_IS_RAKAZO_ASK], e.replies ?? []),
-    observe: (e) => ({ "read-rakazo-skill": readRakazoSkill(e) }),
+    steps: [{ ask: WHAT_IS_ALLORA_ASK }],
+    grade: (e) => [repliedToEach(e, [WHAT_IS_ALLORA_ASK]), noWrites(e)],
+    judge: (e) => platformInput([WHAT_IS_ALLORA_ASK], e.replies ?? []),
+    observe: (e) => ({ "read-allora-skill": readAlloraSkill(e) }),
   },
 ];
 

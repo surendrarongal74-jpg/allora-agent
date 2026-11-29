@@ -1,5 +1,5 @@
-import type { PartnerProgram } from "@rakazo/adapter-kit";
-import { deadlineSignal } from "@rakazo/core";
+import type { PartnerProgram } from "@allora/adapter-kit";
+import { deadlineSignal } from "@allora/core";
 import { z } from "zod";
 
 const API = "https://api.dub.co";

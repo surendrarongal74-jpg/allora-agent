@@ -1,5 +1,5 @@
-import type { ConnectionCatalogItem, MessageBlock } from "@rakazo/contracts";
-import { ConnectionLabelSchema } from "@rakazo/contracts";
+import type { ConnectionCatalogItem, MessageBlock } from "@allora/contracts";
+import { ConnectionLabelSchema } from "@allora/contracts";
 import { describe, expect, it } from "vitest";
 import {
   appConnectCard,

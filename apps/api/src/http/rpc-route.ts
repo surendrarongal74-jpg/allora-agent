@@ -1,7 +1,7 @@
 import { onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
-import { databaseOutage } from "@rakazo/db";
-import { enrichLogContext } from "@rakazo/logging";
+import { databaseOutage } from "@allora/db";
+import { enrichLogContext } from "@allora/logging";
 import type { Hono } from "hono";
 import type { requestSessions } from "../auth/request-session.js";
 import { isTrustedOrigin } from "../auth/trusted-origins.js";
@@ -51,7 +51,7 @@ export function mountRpcRoute(
         actor,
         sessionId: session?.sessionId,
         nativeSessionId:
-          c.req.header("origin") === "rakazo://" &&
+          c.req.header("origin") === "allora://" &&
           c.req.header("authorization")?.startsWith("Bearer ")
             ? session?.sessionId
             : undefined,

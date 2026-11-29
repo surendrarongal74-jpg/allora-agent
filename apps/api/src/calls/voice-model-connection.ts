@@ -5,11 +5,11 @@ import {
   modelProviderAllowlist,
   parseModelConnectionVoiceSecret,
   voiceCatalogEntry,
-} from "@rakazo/adapters";
-import type { Actor, VoiceCatalogEntry } from "@rakazo/contracts";
-import { connectionDisplayName } from "@rakazo/contracts";
-import { modelCredentialProviderFilter, newestModelCredentialOrder } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/adapters";
+import type { Actor, VoiceCatalogEntry } from "@allora/contracts";
+import { connectionDisplayName } from "@allora/contracts";
+import { modelCredentialProviderFilter, newestModelCredentialOrder } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import type { VoiceDeps } from "./voice.js";
 
 /**

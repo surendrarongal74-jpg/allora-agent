@@ -2,7 +2,7 @@
   "expo": {
     "name": "ALLORA",
     "slug": "allora",
-    "scheme": "rakazo",
+    "scheme": "allora",
     "version": "1.0.21",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
@@ -72,7 +72,7 @@
         {
           "ios": {
             "enabled": true,
-            "appGroupId": "group.com.rakazo.app",
+            "appGroupId": "group.com.allora.app",
             "activationRule": {
               "supportsText": true,
               "supportsWebUrlWithMaxCount": 1,
@@ -128,7 +128,7 @@
       "zh-Hant": "./locales/zh-Hant.json"
     },
     "ios": {
-      "bundleIdentifier": "com.rakazo.app",
+      "bundleIdentifier": "com.allora.app",
       "buildNumber": "1",
       "supportsTablet": true,
       "icon": "../../packages/ui-tokens/assets/ALLORA.icon",
@@ -142,14 +142,8 @@
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
         },
-        "UIBackgroundModes": [
-          "voip",
-          "audio",
-          "remote-notification"
-        ],
-        "NSUserActivityTypes": [
-          "INSendMessageIntent"
-        ]
+        "UIBackgroundModes": ["voip", "audio", "remote-notification"],
+        "NSUserActivityTypes": ["INSendMessageIntent"]
       },
       "entitlements": {
         "com.apple.developer.usernotifications.time-sensitive": true,
@@ -157,9 +151,7 @@
       }
     },
     "android": {
-      "blockedPermissions": [
-        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"
-      ],
+      "blockedPermissions": ["android.permission.READ_MEDIA_VISUAL_USER_SELECTED"],
       "package": "com.allora.agent",
       "versionCode": 10,
       "softwareKeyboardLayoutMode": "resize",
@@ -182,39 +174,33 @@
             "ios": {
               "appExtensions": [
                 {
-                  "targetName": "RakazoWatch",
-                  "bundleIdentifier": "com.rakazo.app.watchkitapp",
+                  "targetName": "AlloraWatch",
+                  "bundleIdentifier": "com.allora.app.watchkitapp",
                   "entitlements": {
-                    "com.apple.security.application-groups": [
-                      "group.com.rakazo.app"
-                    ]
+                    "com.apple.security.application-groups": ["group.com.allora.app"]
                   }
                 },
                 {
-                  "targetName": "RakazoWatchComplications",
-                  "bundleIdentifier": "com.rakazo.app.watchkitapp.complications",
+                  "targetName": "AlloraWatchComplications",
+                  "bundleIdentifier": "com.allora.app.watchkitapp.complications",
                   "entitlements": {
-                    "com.apple.security.application-groups": [
-                      "group.com.rakazo.app"
-                    ]
+                    "com.apple.security.application-groups": ["group.com.allora.app"]
                   }
                 },
                 {
-                  "targetName": "RakazoWidgets",
-                  "bundleIdentifier": "com.rakazo.app.widgets"
+                  "targetName": "AlloraWidgets",
+                  "bundleIdentifier": "com.allora.app.widgets"
                 },
                 {
                   "targetName": "expo-sharing-extension",
-                  "bundleIdentifier": "com.rakazo.app.expo-sharing-extension",
+                  "bundleIdentifier": "com.allora.app.expo-sharing-extension",
                   "entitlements": {
-                    "com.apple.security.application-groups": [
-                      "group.com.rakazo.app"
-                    ]
+                    "com.apple.security.application-groups": ["group.com.allora.app"]
                   }
                 },
                 {
                   "targetName": "AgentNotifications",
-                  "bundleIdentifier": "com.rakazo.app.notifications",
+                  "bundleIdentifier": "com.allora.app.notifications",
                   "entitlements": {
                     "com.apple.developer.usernotifications.communication": true
                   }

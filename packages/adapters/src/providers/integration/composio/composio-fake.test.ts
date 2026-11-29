@@ -1,7 +1,7 @@
 import type { ConnectedAccountStatus } from "@composio/core";
-import type { AdapterContext, ConnectorEvent } from "@rakazo/adapter-kit";
-import { ConnectorAuthUnavailableError } from "@rakazo/adapter-kit";
-import { CONNECTOR_AUTH_UNAVAILABLE } from "@rakazo/contracts";
+import type { AdapterContext, ConnectorEvent } from "@allora/adapter-kit";
+import { ConnectorAuthUnavailableError } from "@allora/adapter-kit";
+import { CONNECTOR_AUTH_UNAVAILABLE } from "@allora/contracts";
 import { describe, expect, it } from "vitest";
 import { createConnectorStack } from "../../../integrations/connector-registry.js";
 import { ComposioConnector } from "./composio-connector.js";
@@ -254,7 +254,7 @@ describe("ComposioConnector over the fake Composio client", () => {
     const events = await run(
       connector,
       "GITHUB_LIST_RELEASES",
-      { owner: "elie222", repo: "rakazo" },
+      { owner: "elie222", repo: "allora" },
       ctx,
     );
     expect(events).toEqual([
@@ -276,7 +276,7 @@ describe("ComposioConnector over the fake Composio client", () => {
     const ctx = context([connection("GMAIL", await connect(connector, "GMAIL"))]);
 
     await expect(
-      run(connector, "GITHUB_LIST_RELEASES", { owner: "elie222", repo: "rakazo" }, ctx),
+      run(connector, "GITHUB_LIST_RELEASES", { owner: "elie222", repo: "allora" }, ctx),
     ).resolves.toEqual([
       {
         type: "error",

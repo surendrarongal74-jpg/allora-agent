@@ -1,4 +1,4 @@
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@allora/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   bootComputerOnce,
@@ -255,39 +255,39 @@ describe("screen frame reports", () => {
   });
 
   it("accepts only known states and bounds the detail", () => {
-    expect(screenFrameMessage({ rakazoScreen: "connected" })).toEqual({
-      rakazoScreen: "connected",
+    expect(screenFrameMessage({ alloraScreen: "connected" })).toEqual({
+      alloraScreen: "connected",
     });
-    expect(screenFrameMessage({ rakazoScreen: "failed", detail: "  Failed to connect  " })).toEqual(
-      { rakazoScreen: "failed", detail: "Failed to connect" },
+    expect(screenFrameMessage({ alloraScreen: "failed", detail: "  Failed to connect  " })).toEqual(
+      { alloraScreen: "failed", detail: "Failed to connect" },
     );
     expect(
-      screenFrameMessage({ rakazoScreen: "failed", detail: "x".repeat(300) })?.detail,
+      screenFrameMessage({ alloraScreen: "failed", detail: "x".repeat(300) })?.detail,
     ).toHaveLength(200);
-    expect(screenFrameMessage({ rakazoScreen: "failed", detail: 5 })).toEqual({
-      rakazoScreen: "failed",
+    expect(screenFrameMessage({ alloraScreen: "failed", detail: 5 })).toEqual({
+      alloraScreen: "failed",
     });
-    expect(screenFrameMessage({ rakazoScreen: "exploded" })).toBeNull();
+    expect(screenFrameMessage({ alloraScreen: "exploded" })).toBeNull();
     expect(screenFrameMessage("connected")).toBeNull();
     expect(screenFrameMessage(null)).toBeNull();
   });
 
   it("counts only reports past loading as a started page", () => {
-    expect(screenFrameStarted({ rakazoScreen: "loading" })).toBe(false);
-    expect(screenFrameStarted({ rakazoScreen: "connecting" })).toBe(true);
-    expect(screenFrameStarted({ rakazoScreen: "connected" })).toBe(true);
-    expect(screenFrameStarted({ rakazoScreen: "failed" })).toBe(true);
+    expect(screenFrameStarted({ alloraScreen: "loading" })).toBe(false);
+    expect(screenFrameStarted({ alloraScreen: "connecting" })).toBe(true);
+    expect(screenFrameStarted({ alloraScreen: "connected" })).toBe(true);
+    expect(screenFrameStarted({ alloraScreen: "failed" })).toBe(true);
   });
 
   it("turns failures into the error to show and keeps progress silent", () => {
-    expect(screenFrameError({ rakazoScreen: "loading" }, "fallback")).toBeNull();
-    expect(screenFrameError({ rakazoScreen: "connecting" }, "fallback")).toBeNull();
-    expect(screenFrameError({ rakazoScreen: "connected" }, "fallback")).toBeNull();
-    expect(screenFrameError({ rakazoScreen: "failed", detail: "Refused" }, "fallback")).toBe(
+    expect(screenFrameError({ alloraScreen: "loading" }, "fallback")).toBeNull();
+    expect(screenFrameError({ alloraScreen: "connecting" }, "fallback")).toBeNull();
+    expect(screenFrameError({ alloraScreen: "connected" }, "fallback")).toBeNull();
+    expect(screenFrameError({ alloraScreen: "failed", detail: "Refused" }, "fallback")).toBe(
       "fallback",
     );
-    expect(screenFrameError({ rakazoScreen: "failed" }, "fallback")).toBe("fallback");
-    expect(screenFrameError({ rakazoScreen: "disconnected" }, "fallback")).toBe(
+    expect(screenFrameError({ alloraScreen: "failed" }, "fallback")).toBe("fallback");
+    expect(screenFrameError({ alloraScreen: "disconnected" }, "fallback")).toBe(
       "The screen connection closed.",
     );
   });
@@ -541,7 +541,7 @@ describe("giving a reconnected screen the keyboard back", () => {
 describe("screen frame detail emoji limit", () => {
   it("does not cut an emoji in half at the detail limit", () => {
     expect(
-      screenFrameMessage({ rakazoScreen: "failed", detail: `${"a".repeat(199)}😀 tail` })?.detail,
+      screenFrameMessage({ alloraScreen: "failed", detail: `${"a".repeat(199)}😀 tail` })?.detail,
     ).toBe("a".repeat(199));
   });
 });

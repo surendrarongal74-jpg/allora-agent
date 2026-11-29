@@ -1,7 +1,7 @@
-import type { AgentToolExecutionResult, AgentToolResultContent } from "@rakazo/adapter-kit";
-import type { AttachmentImageMimeType } from "@rakazo/contracts";
-import { ATTACHMENT_MAX_BYTES } from "@rakazo/contracts";
-import { getLogger } from "@rakazo/logging";
+import type { AgentToolExecutionResult, AgentToolResultContent } from "@allora/adapter-kit";
+import type { AttachmentImageMimeType } from "@allora/contracts";
+import { ATTACHMENT_MAX_BYTES } from "@allora/contracts";
+import { getLogger } from "@allora/logging";
 import { detectImageMimeType } from "./image-mime-type.js";
 import { IMAGE_MODEL_CANNOT_SEE, IMAGE_UNREADABLE } from "./tool-result-image.prompt.js";
 

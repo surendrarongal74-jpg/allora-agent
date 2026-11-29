@@ -1,19 +1,19 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
+import { useTimeout } from "@allora/chat-ui/hooks";
 import type {
   MessagingAgentConnection,
   MessagingChannelMembership,
   MessagingInstallationsStatus,
   MessagingStatus,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   abortableDelay,
   createMessagingLinkGuard,
   isRetryableError,
   messagingChatApps,
   messagingRequests,
-} from "@rakazo/core";
-import { fetchFresh, writeSaved } from "@rakazo/core/query";
+} from "@allora/core";
+import { fetchFresh, writeSaved } from "@allora/core/query";
 import {
   Button,
   DropdownMenu,
@@ -27,7 +27,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
   SectionHeading,
-} from "@rakazo/ui-web";
+} from "@allora/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CheckIcon, EllipsisIcon, PlusIcon } from "lucide-react";
 import type { ReactNode } from "react";
@@ -327,7 +327,7 @@ export function MessagingSettingsPanel() {
   }
 
   function installSlack() {
-    const popup = window.open("about:blank", "rakazo-slack-install");
+    const popup = window.open("about:blank", "allora-slack-install");
     if (popup) popup.opener = null;
     void act(async () => {
       try {

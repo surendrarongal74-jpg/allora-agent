@@ -1,5 +1,5 @@
-import type { ProviderSettingsField } from "@rakazo/contracts";
-import { trimEndChars } from "@rakazo/contracts";
+import type { ProviderSettingsField } from "@allora/contracts";
+import { trimEndChars } from "@allora/contracts";
 
 type Values = Record<string, string>;
 

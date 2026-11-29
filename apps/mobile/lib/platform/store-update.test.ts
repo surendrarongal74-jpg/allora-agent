@@ -12,8 +12,8 @@ vi.mock("expo-application", () => ({
   },
 }));
 vi.mock("react-native", () => ({ Linking: { openURL: state.openURL }, Platform: { OS: "ios" } }));
-vi.mock("@rakazo/contracts", () => ({
-  IOS_APP_STORE_URL: "https://apps.apple.com/app/rakazo/id6801531099",
+vi.mock("@allora/contracts", () => ({
+  IOS_APP_STORE_URL: "https://apps.apple.com/app/allora/id6801531099",
 }));
 vi.mock("@tanstack/react-query", () => ({ useQuery: vi.fn() }));
 vi.mock("../query/query", () => ({ queryClient: { getQueryData: state.getQueryData } }));
@@ -76,11 +76,11 @@ it("does not fall back to ALLORA for an unlisted custom bundle", () => {
 });
 
 it("keeps the official listing as a fallback for the original bundle", () => {
-  state.bundleId = "com.rakazo.app";
+  state.bundleId = "com.allora.app";
   state.openURL.mockClear();
   openStoreListing();
   expect(state.openURL).toHaveBeenCalledExactlyOnceWith(
-    "https://apps.apple.com/app/rakazo/id6801531099",
+    "https://apps.apple.com/app/allora/id6801531099",
   );
 });
 

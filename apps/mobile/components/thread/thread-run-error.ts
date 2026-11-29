@@ -1,5 +1,5 @@
-import { computerHoursOut } from "@rakazo/contracts";
-import { canRetryRun } from "@rakazo/core";
+import { computerHoursOut } from "@allora/contracts";
+import { canRetryRun } from "@allora/core";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";

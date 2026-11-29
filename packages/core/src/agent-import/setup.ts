@@ -1,4 +1,4 @@
-import type { AgentImportSetupItem, AgentImportSetupState, MessageBlock } from "@rakazo/contracts";
+import type { AgentImportSetupItem, AgentImportSetupState, MessageBlock } from "@allora/contracts";
 
 /**
  * Needs ALLORA cannot check from its own data: what a skill declares, and a program or local

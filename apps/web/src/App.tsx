@@ -1,10 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { LinkFavicons } from "@rakazo/chat-ui/web";
-import { LinkFaviconsContext, RemoteImagesContext } from "@rakazo/chat-ui/web";
-import { mobileMcpOAuthReturnUrl } from "@rakazo/contracts";
-import { analyticsScreen } from "@rakazo/core";
-import { Button } from "@rakazo/ui-web";
+import { useTimeout } from "@allora/chat-ui/hooks";
+import type { LinkFavicons } from "@allora/chat-ui/web";
+import { LinkFaviconsContext, RemoteImagesContext } from "@allora/chat-ui/web";
+import { mobileMcpOAuthReturnUrl } from "@allora/contracts";
+import { analyticsScreen } from "@allora/core";
+import { Button } from "@allora/ui-web";
 import {
   Suspense,
   useEffect,
@@ -189,7 +189,7 @@ function SessionApp() {
     return <SessionUnavailable refetch={session.refetch} />;
   }
   if (gate === "loading" && !nextHoldingAnonymous) {
-    return <PageLoading data-rakazo-app-state="session-pending" />;
+    return <PageLoading data-allora-app-state="session-pending" />;
   }
 
   const user = session.data?.user;
@@ -197,7 +197,7 @@ function SessionApp() {
     <QueryUserProvider value={user?.id ?? null}>
       <AiDataConsentPrompt key={user?.id ?? "anonymous"} />
       <MarkdownLinkPrompt>
-        <div className="h-full" data-rakazo-app-state="ready">
+        <div className="h-full" data-allora-app-state="ready">
           <Suspense fallback={<PageLoading />}>
             <Routes>
               <Route
@@ -422,7 +422,7 @@ function AppFailed() {
   return (
     <div
       className="grid h-full place-items-center bg-background px-6 text-center"
-      data-rakazo-app-state="failed"
+      data-allora-app-state="failed"
     >
       <div className="flex flex-col items-center">
         <p className="text-body text-muted-foreground/80">

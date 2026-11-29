@@ -1,10 +1,10 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
+import type { SecretStore } from "@allora/adapter-kit";
 import type {
   CardSecretValue,
   LoginSecretValue,
   VaultPolicy,
   VaultPreview,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   BotSecretAuth,
   cardExpiry,
@@ -13,10 +13,10 @@ import {
   decodeCardSecret,
   decodeContactSecret,
   decodeLoginSecret,
-} from "@rakazo/contracts";
-import { mapConcurrent } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/contracts";
+import { mapConcurrent } from "@allora/core";
+import type { PrismaClient } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import {
   botSecretToolView,
   canonicalSecretValue,

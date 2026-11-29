@@ -1,5 +1,5 @@
-import { AI_CONSENT_REQUIRED } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+import { AI_CONSENT_REQUIRED } from "@allora/contracts";
+import { ClientError } from "@allora/core";
 import { aiConsentStatus } from "../account/ai-consent.js";
 import {
   addPageComment,

@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { VoiceChatGroup } from "@rakazo/core";
-import { speechFromBlocks, voiceChatDuration, voiceChatSummary } from "@rakazo/core";
-import { typeScale } from "@rakazo/ui-tokens";
+import type { VoiceChatGroup } from "@allora/core";
+import { speechFromBlocks, voiceChatDuration, voiceChatSummary } from "@allora/core";
+import { typeScale } from "@allora/ui-tokens";
 import { Fragment, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { MobileMessage } from "../../lib/api/mobile-types";

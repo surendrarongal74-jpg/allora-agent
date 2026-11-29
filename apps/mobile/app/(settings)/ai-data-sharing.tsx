@@ -1,8 +1,8 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { AiRecipient } from "@rakazo/contracts";
-import { AI_PRIVACY_URL } from "@rakazo/contracts";
-import { writeSaved } from "@rakazo/core/query";
+import type { AiRecipient } from "@allora/contracts";
+import { AI_PRIVACY_URL } from "@allora/contracts";
+import { writeSaved } from "@allora/core/query";
 import { useIsFocused } from "expo-router";
 import { useEffect } from "react";
 import { ActivityIndicator, Alert, ScrollView, StyleSheet } from "react-native";

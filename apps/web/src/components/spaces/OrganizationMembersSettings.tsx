@@ -3,8 +3,8 @@ import type {
   OrganizationInvitation,
   OrganizationMember,
   OrganizationMembers,
-} from "@rakazo/contracts";
-import { accountDisplay } from "@rakazo/core";
+} from "@allora/contracts";
+import { accountDisplay } from "@allora/core";
 import {
   Badge,
   Button,
@@ -16,7 +16,7 @@ import {
   DropdownMenuTrigger,
   Input,
   toast,
-} from "@rakazo/ui-web";
+} from "@allora/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { MoreHorizontal } from "lucide-react";
 import { useState } from "react";

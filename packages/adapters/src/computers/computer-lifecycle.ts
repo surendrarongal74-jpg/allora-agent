@@ -5,7 +5,7 @@ import type {
   ComputerRef,
   JobPublisher,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
+} from "@allora/adapter-kit";
 import {
   computerControlExpireJobKey,
   machineCleanupJobKey,
@@ -14,9 +14,9 @@ import {
   SandboxSizeUnavailableError,
   SandboxUnavailableError,
   SandboxUnresponsiveError,
-} from "@rakazo/adapter-kit";
-import type { ComputerSize, ComputerUpdate } from "@rakazo/contracts";
-import { COMPUTER_RECOVERY_REQUIRED_ERROR } from "@rakazo/contracts";
+} from "@allora/adapter-kit";
+import type { ComputerSize, ComputerUpdate } from "@allora/contracts";
+import { COMPUTER_RECOVERY_REQUIRED_ERROR } from "@allora/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   abortableDelay,
@@ -25,9 +25,9 @@ import {
   isRetryableError,
   PERSON_RUN_TRIGGERS,
   pollUntil,
-} from "@rakazo/core";
-import { parseScreenLeaseId, screenLeaseId } from "@rakazo/core/node/screen-lease";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@allora/core";
+import { parseScreenLeaseId, screenLeaseId } from "@allora/core/node/screen-lease";
+import type { Prisma, PrismaClient, ThreadEvents } from "@allora/db";
 import {
   expireComputerExecutionLeases,
   isUniqueViolation,
@@ -37,8 +37,8 @@ import {
   recordComputerRunStart,
   spaceTakesWork,
   withTransactionRetry,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@allora/db";
+import { bestEffort, getLogger } from "@allora/logging";
 import { resolveAgentHomePath } from "../storage/home.js";
 import { ObjectAgentHomeStore } from "../storage/home-object-store.js";
 import {

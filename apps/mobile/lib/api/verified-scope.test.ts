@@ -1,4 +1,4 @@
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@allora/core/test-async";
 import { beforeEach, expect, it, vi } from "vitest";
 import { isVerifiedScopeCurrent, verifiedScope } from "./verified-scope";
 

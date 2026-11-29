@@ -5,11 +5,11 @@ import {
   OPENAI_COMPATIBLE_PROVIDER_ID,
   providerDisplayName,
   savedCompatibleEndpointMatches,
-} from "@rakazo/contracts";
-import { isFirstModelConnection, popularModelProvidersFirst } from "@rakazo/core";
-import { fetchFresh } from "@rakazo/core/query";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@allora/contracts";
+import { isFirstModelConnection, popularModelProvidersFirst } from "@allora/core";
+import { fetchFresh } from "@allora/core/query";
+import { localizeModelEntry } from "@allora/i18n/model-provider";
+import { bestEffort } from "@allora/logging/best-effort";
 import { isCancelledError, useQuery } from "@tanstack/react-query";
 import type { Href } from "expo-router";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";

@@ -6,14 +6,14 @@ import type {
   MeetingJoinRequest,
   MeetingObservation,
   MeetingProvider,
-} from "@rakazo/adapter-kit";
-import { MeetingJoinRejected } from "@rakazo/adapter-kit";
-import type { Actor } from "@rakazo/contracts";
-import { MeetingPlatformSchema, MeetingStatusSchema } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
-import { LeaseHeldError, runAsSystem, runAsSystemInTransaction, withLease } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@allora/adapter-kit";
+import { MeetingJoinRejected } from "@allora/adapter-kit";
+import type { Actor } from "@allora/contracts";
+import { MeetingPlatformSchema, MeetingStatusSchema } from "@allora/contracts";
+import { ClientError } from "@allora/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@allora/db";
+import { LeaseHeldError, runAsSystem, runAsSystemInTransaction, withLease } from "@allora/db";
+import { bestEffort } from "@allora/logging";
 import { parseMeetingUrl } from "./meeting-link.js";
 import { meetingTranscriptArtifact, readMeetingTurns } from "./meeting-transcript.js";
 

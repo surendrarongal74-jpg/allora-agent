@@ -1,6 +1,6 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import type { Prisma } from "@rakazo/db";
-import { appendEventInTransaction, changeMessageBlocks } from "@rakazo/db";
+import type { MessageBlock } from "@allora/contracts";
+import type { Prisma } from "@allora/db";
+import { appendEventInTransaction, changeMessageBlocks } from "@allora/db";
 
 type OwnerScope = { spaceId: string; userId: string };
 type ApprovalBlock = Extract<MessageBlock, { kind: "mcp_approval" }>;

@@ -49,11 +49,11 @@ later.
 For [Hindsight](https://github.com/vectorize-io/hindsight) 1.0 or later, the key is optional when
 the server has no authentication. Hindsight needs its own LLM provider to extract facts. ALLORA
 creates a bank per bot and, for the Shared scope, one per Space. Bank names use the reserved
-`rakazo-` prefix and fixed-length hashes of the identifiers so legacy identifiers cannot collide.
+`allora-` prefix and fixed-length hashes of the identifiers so legacy identifiers cannot collide.
 It does not configure banks, so set extraction missions in Hindsight if you want them. ALLORA sends each finished turn (unless **Learn from conversations** is off) and the
 facts bots save; banks under **Recall from banks** are only read. A bank under **Recall from banks**
 must be on the same Hindsight server or Cloud account; an app that runs Hindsight embedded on its
-own machine keeps its banks there. All names starting with `rakazo-` are reserved and cannot be
+own machine keeps its banks there. All names starting with `allora-` are reserved and cannot be
 listed there, including banks created by another app using that prefix.
 
 ## MCP servers
@@ -82,7 +82,7 @@ Stdio MCP servers can use OAuth too. They do not authorize themselves (the MCP s
 read credentials from the environment), so ALLORA runs the flow for them. They are off unless
 the API and worker have `MCP_STDIO_ENABLED=true` and the command is listed in
 `MCP_STDIO_ALLOWED_COMMANDS`. A stdio server runs inside the API and worker with their access,
-so only admins (verified accounts listed in `RAKAZO_ADMIN_EMAILS`) can add or edit one, in
+so only admins (verified accounts listed in `ALLORA_ADMIN_EMAILS`) can add or edit one, in
 **Settings** or through an agent import; with no admins listed, nobody can. Bots never add stdio servers. Everyone can still add remote servers, and a
 stdio server an admin added keeps working for everyone it is available to. When adding the
 server, enter the OAuth client, its

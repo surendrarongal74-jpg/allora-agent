@@ -6,12 +6,12 @@ import type {
   MessagingSurface,
   SandboxProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import type { MessagingDelivery, MessagingInstallations, TeamChat } from "@rakazo/adapters";
-import { applyMessagingOutboundStatus, createMessagingTeamChatHistory } from "@rakazo/adapters";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { provisionMessagingIdentity, runAsSystem } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/adapter-kit";
+import type { MessagingDelivery, MessagingInstallations, TeamChat } from "@allora/adapters";
+import { applyMessagingOutboundStatus, createMessagingTeamChatHistory } from "@allora/adapters";
+import type { PrismaClient, ThreadEvents } from "@allora/db";
+import { provisionMessagingIdentity, runAsSystem } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import type { Hono } from "hono";
 import { transcribeInboundVoice } from "../calls/voice.js";
 import { storeInboundAttachment } from "../content/artifacts.js";

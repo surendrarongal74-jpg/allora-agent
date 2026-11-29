@@ -6,7 +6,7 @@ import type {
   VoiceInfo,
   VoiceModelInfo,
   VoiceStatus,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   DEFAULT_COMPATIBLE_STT_MODEL,
   DEFAULT_COMPATIBLE_TTS_MODEL,
@@ -14,9 +14,9 @@ import {
   OPENAI_COMPATIBLE_PROVIDER_ID,
   savedVoiceTranscriptionVocabulary,
   voiceConnectionForm,
-} from "@rakazo/contracts";
-import { fetchFresh } from "@rakazo/core/query";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@allora/contracts";
+import { fetchFresh } from "@allora/core/query";
+import { bestEffort } from "@allora/logging/best-effort";
 import {
   Button,
   Dialog,
@@ -30,7 +30,7 @@ import {
   OptionSelect,
   Spinner,
   SwitchField,
-} from "@rakazo/ui-web";
+} from "@allora/ui-web";
 import { useQueryClient } from "@tanstack/react-query";
 import { XIcon } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
