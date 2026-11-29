@@ -778,7 +778,7 @@ function Home({ embedded, onSelectSpace, onShareSelect }: InboxPaneProps & { emb
       </View>
     );
   }
-  if (!hasSession) return <Redirect href={returningUser ? explicitSignInRoute : "/sign-in"} />;
+  if (!hasSession) return <Redirect href={returningUser ? explicitSignInRoute : "/welcome"} />;
   // With nothing to show, the failure takes the screen; over saved chats it stays one line.
   // Headings of empty saved Spaces are not chats, so they do not hide the failure.
   const showLoadFailure = Boolean(loadFailure) && inboxHasNoChats(listData);

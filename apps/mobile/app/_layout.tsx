@@ -137,6 +137,7 @@ const DIVIDER_GRAB_WIDTH = 24;
 // Screens that take the whole window even when it is wide enough for the chat list beside them.
 const FULL_WINDOW_ROUTES = new Set([
   "/sign-in",
+  "/welcome",
   "/server",
   "/image",
   "/computer",
@@ -377,6 +378,12 @@ function LayoutContent() {
     };
   }, [resolved]);
 
+  // Never leave the launch image up for long, even if a startup step stalls.
+  useEffect(() => {
+    const timer = setTimeout(() => void SplashScreen.hideAsync().catch(() => undefined), 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
   useEffect(() => {
     if (appearanceReady && ready)
       void SplashScreen.hideAsync()
@@ -499,6 +506,7 @@ function LayoutContent() {
                       />
                       <Stack.Screen name="share" options={{ headerShown: false }} />
                       <Stack.Screen name="sign-in" options={{ headerShown: false }} />
+                      <Stack.Screen name="welcome" options={{ headerShown: false, animation: "fade" }} />
                       <Stack.Screen
                         name="paywall"
                         options={{

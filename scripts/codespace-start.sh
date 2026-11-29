@@ -23,6 +23,11 @@ setenv API_URL "$ORIGIN"
 setenv RAKAZO_HOST "$HOST"
 setenv RAKAZO_ALLOWED_HOSTS "$HOST,localhost,127.0.0.1"
 setenv RAKAZO_COMPUTER_MEMORY "2g"
+# Continue with Google: set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET as Codespaces secrets.
+# The Google OAuth client's redirect URI is $ORIGIN/api/auth/callback/google.
+for key in GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET; do
+  if [ -n "${!key:-}" ]; then setenv "$key" "${!key}"; fi
+done
 bash install-images.sh
 gh codespace ports visibility 5173:public -c "$CODESPACE_NAME" || true
 echo "ALLORA server URL: $ORIGIN"
