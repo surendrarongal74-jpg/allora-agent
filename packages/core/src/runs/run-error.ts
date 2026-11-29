@@ -9,7 +9,7 @@ import {
   isComputerAllowanceUsed,
   providerQuotaResetAt,
 } from "@rakazo/contracts";
-import { parseFreeModelLimitError } from "../models/free-model-limits.js";
+import { formatResetsIn, parseFreeUsageLimitError } from "../models/free-usage-budget.js";
 import { stuckWorkStatusMessages } from "./stuck-work.js";
 
 export const MISSING_TOOL_FINAL_RESPONSE_ERROR =
@@ -282,18 +282,12 @@ export function normalizeRunError(
       kind: "model",
     };
   }
-  const freeLimit = parseFreeModelLimitError(trimmed);
+  const freeLimit = parseFreeUsageLimitError(trimmed);
   if (freeLimit) {
-    const time = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }).format(
-      freeLimit.resetsAt,
-    );
     return {
-      summary: translate(
-        freeLimit.kind === "daily"
-          ? "Daily free limit reached. Resets at {time}."
-          : "Too many messages at once. Try again at {time}.",
-        { time },
-      ),
+      summary: translate("You've used today's free usage. It resets in {time}.", {
+        time: formatResetsIn(freeLimit.resetsAt, new Date(now)),
+      }),
       details,
       recovery: "connection",
       resetAt: freeLimit.resetsAt.getTime(),

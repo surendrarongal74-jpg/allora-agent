@@ -43,7 +43,7 @@ vi.mock("../../lib/query/query", async (importOriginal) => ({
     freeModelUsage: {
       queryOptions: () => ({
         queryKey: ["free-model-usage"],
-        queryFn: async () => ({ limited: false, requests: { used: 0, limit: 1 } }),
+        queryFn: async () => ({ limited: false }),
       }),
     },
     models: {

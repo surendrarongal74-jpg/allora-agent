@@ -3,48 +3,55 @@ import { Progress, SectionHeading } from "@rakazo/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { useSpaceQueries } from "../../lib/query/query";
 
-/** Today's use of the free built-in model against its limits; hidden when there are none. */
+/** Hours (or minutes, under one hour) until the free budget starts over. */
+export function resetsInLabel(
+  resetsAt: string,
+  now = Date.now(),
+): { value: number; unit: "h" | "min" } {
+  const minutes = Math.max(1, Math.ceil((new Date(resetsAt).getTime() - now) / 60_000));
+  return minutes < 60
+    ? { value: minutes, unit: "min" }
+    : { value: Math.round(minutes / 60), unit: "h" };
+}
+
+/** The share of today's free AI budget left, shared by chat, images and videos. */
 export function FreeModelUsageMeter() {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const queries = useSpaceQueries();
   const { data } = useQuery({ ...queries.freeModelUsage.queryOptions(), staleTime: 30_000 });
   if (!data?.limited) return null;
-  const count = new Intl.NumberFormat(i18n.locale);
-  const resets = data.resetsAt
-    ? new Date(data.resetsAt).toLocaleTimeString(i18n.locale, {
-        hour: "numeric",
-        minute: "2-digit",
-      })
-    : null;
-  const meters = [
-    { label: t`Messages`, ...data.requests },
-    ...(data.tokens ? [{ label: t`Tokens`, ...data.tokens }] : []),
-  ];
+  const left = data.percentLeft;
+  const resets = resetsInLabel(data.resetsAt);
+  const resetsIn = resets.unit === "h" ? t`${resets.value} h` : t`${resets.value} min`;
   return (
     <section
       data-testid="free-model-usage"
       className="space-y-3 rounded-xl border border-border p-4"
     >
       <SectionHeading>
-        <Trans>Free model today</Trans>
+        <Trans>Free AI today</Trans>
       </SectionHeading>
-      {meters.map((meter) => (
-        <Progress
-          key={meter.label}
-          value={Math.min(100, (meter.used / meter.limit) * 100)}
-          aria-label={meter.label}
-        >
-          <div className="flex w-full justify-between text-body-sm">
-            <span className="text-muted-foreground">{meter.label}</span>
-            <span className="tabular-nums text-foreground">
-              {count.format(meter.used)} / {count.format(meter.limit)}
-            </span>
-          </div>
-        </Progress>
-      ))}
+      <Progress value={100 - left} aria-label={t`Daily usage used`}>
+        <div className="flex w-full justify-between text-body-sm">
+          <span className="text-muted-foreground">
+            <Trans>Chat, images and videos</Trans>
+          </span>
+          <span className="tabular-nums text-foreground">
+            <Trans>{left}% left</Trans>
+          </span>
+        </div>
+      </Progress>
       <p className="text-body-sm text-muted-foreground">
-        {resets ? <Trans>Resets at {resets}. </Trans> : null}
-        <Trans>Your own model keys are not limited.</Trans>
+        {data.exhausted ? (
+          <Trans>Today's free usage is used up. It resets in {resetsIn}.</Trans>
+        ) : (
+          <Trans>
+            {left}% of daily usage left, resets in {resetsIn}.
+          </Trans>
+        )}{" "}
+        <Trans>
+          Images and videos use more than messages. Your own model keys are not limited.
+        </Trans>
       </p>
     </section>
   );

@@ -5,55 +5,48 @@ import { StyleSheet, Text, View } from "react-native";
 import { mobileTokens } from "../../lib/appearance/appearance";
 import { native, useThemedStyles } from "../../lib/native/native";
 import { accountRpcQuery, queryClient } from "../../lib/query/query";
+import { resetsIn } from "../../lib/usage/free-usage";
 
-/** Today's use of the free built-in model against its limits; hidden when there are none. */
+/** The share of today's free AI budget left, shared by chat, images and videos. */
 export function FreeModelUsage() {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const styles = useThemedStyles(createStyles);
   const { data } = useQuery(
     { ...accountRpcQuery("freeModelUsage"), staleTime: 30_000 },
     queryClient,
   );
   if (!data?.limited) return null;
-  const count = new Intl.NumberFormat(i18n.locale);
-  const resets = data.resetsAt
-    ? new Date(data.resetsAt).toLocaleTimeString(i18n.locale, {
-        hour: "numeric",
-        minute: "2-digit",
-      })
-    : null;
-  const meters = [
-    { label: t`Messages`, ...data.requests },
-    ...(data.tokens ? [{ label: t`Tokens`, ...data.tokens }] : []),
-  ];
+  const left = data.percentLeft;
+  const reset = resetsIn(data.resetsAt);
+  const when = reset.unit === "h" ? t`${reset.value} h` : t`${reset.value} min`;
+  const used = 100 - left;
   return (
-    <View style={styles.card} accessibilityLabel={t`Free model today`}>
-      <Text style={styles.title} accessibilityRole="header">{t`Free model today`}</Text>
-      {meters.map((meter) => {
-        const share = Math.min(1, meter.used / meter.limit);
-        return (
-          <View key={meter.label} style={styles.meter}>
-            <View style={styles.row}>
-              <Text style={styles.label}>{meter.label}</Text>
-              <Text style={styles.value}>
-                {count.format(meter.used)} / {count.format(meter.limit)}
-              </Text>
-            </View>
-            <View
-              style={styles.track}
-              accessibilityRole="progressbar"
-              accessibilityValue={{ min: 0, max: meter.limit, now: meter.used }}
-            >
-              <View
-                style={[styles.fill, { width: `${share * 100}%` }, share >= 1 ? styles.full : null]}
-              />
-            </View>
-          </View>
-        );
-      })}
+    <View style={styles.card} accessibilityLabel={t`Free AI today`}>
+      <Text style={styles.title} accessibilityRole="header">{t`Free AI today`}</Text>
+      <View style={styles.meter}>
+        <View style={styles.row}>
+          <Text style={styles.label}>{t`Chat, images and videos`}</Text>
+          <Text style={styles.value}>{t`${left}% left`}</Text>
+        </View>
+        <View
+          style={styles.track}
+          accessibilityRole="progressbar"
+          accessibilityValue={{ min: 0, max: 100, now: used }}
+        >
+          <View
+            style={[
+              styles.fill,
+              { width: `${used}%` },
+              data.exhausted ? styles.full : data.low ? styles.low : null,
+            ]}
+          />
+        </View>
+      </View>
       <Text style={styles.note}>
-        {resets ? `${t`Resets at ${resets}.`} ` : ""}
-        {t`Your own model keys are not limited.`}
+        {data.exhausted
+          ? t`Today's free usage is used up. It resets in ${when}.`
+          : t`${left}% of daily usage left, resets in ${when}.`}{" "}
+        {t`Images and videos use more than messages. Your own model keys are not limited.`}
       </Text>
     </View>
   );
@@ -70,7 +63,52 @@ function createStyles() {
     value: { ...typeScale.secondary, color: native.label, fontVariant: ["tabular-nums"] },
     track: { height: 6, borderRadius: 3, backgroundColor: native.fill, overflow: "hidden" },
     fill: { height: 6, borderRadius: 3, backgroundColor: tokens.primary },
+    low: { backgroundColor: tokens.warning },
     full: { backgroundColor: tokens.destructive },
     note: { ...typeScale.footnote, color: native.secondaryLabel },
+  });
+}
+
+/**
+ * A quiet line above the chat input when today's free usage is low or used up, so the limit
+ * never comes as a surprise. Hidden when there is plenty left or no budget is set.
+ */
+export function FreeUsageChatNotice() {
+  const { t } = useLingui();
+  const styles = useThemedStyles(createNoticeStyles);
+  const { data } = useQuery(
+    { ...accountRpcQuery("freeModelUsage"), staleTime: 60_000, refetchInterval: 120_000 },
+    queryClient,
+  );
+  if (!data?.limited || !(data.low || data.exhausted)) return null;
+  const reset = resetsIn(data.resetsAt);
+  const when = reset.unit === "h" ? t`${reset.value} h` : t`${reset.value} min`;
+  return (
+    <View
+      style={styles.notice}
+      accessibilityRole={data.exhausted ? "alert" : "text"}
+      accessibilityLiveRegion="polite"
+    >
+      <Text style={styles.text}>
+        {data.exhausted
+          ? t`You've used today's free usage. It resets in ${when}.`
+          : t`${data.percentLeft}% of daily usage left · resets in ${when}`}
+      </Text>
+    </View>
+  );
+}
+
+function createNoticeStyles() {
+  const tokens = mobileTokens();
+  return StyleSheet.create({
+    notice: {
+      alignSelf: "center",
+      marginBottom: 8,
+      paddingHorizontal: 12,
+      paddingVertical: 6,
+      borderRadius: 999,
+      backgroundColor: native.fill,
+    },
+    text: { ...typeScale.footnote, color: tokens.warning, textAlign: "center" },
   });
 }

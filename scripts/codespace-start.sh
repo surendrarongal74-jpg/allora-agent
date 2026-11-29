@@ -37,7 +37,12 @@ setenv RAKAZO_LOCAL_MODELS_URL "http://free-llm:4000/v1"
 setdefault RAKAZO_LOCAL_CONTEXT_WINDOW 65536
 setdefault RAKAZO_LOCAL_MAX_TOKENS 8192
 setdefault RAKAZO_LOCAL_MODELS_NAME "ALLORA Free"
-setdefault RAKAZO_FREE_MODEL_LIMITS 1
+setdefault RAKAZO_FREE_USAGE_LIMITS 1
+# Free image generation with no key (Pollinations.ai). A Pollinations key in
+# MEDIA_GENERATION_API_KEY adds video; without one, agents say video is not available yet.
+if ! grep -q "^MEDIA_GENERATION_PROVIDER=..*" .env || grep -q "^MEDIA_GENERATION_PROVIDER=disabled$" .env; then
+  setenv MEDIA_GENERATION_PROVIDER pollinations
+fi
 
 # The free model router image is built here, not pulled from a registry.
 docker compose --env-file .env -f docker-compose.images.yml -f docker-compose.override.yml build free-llm || true

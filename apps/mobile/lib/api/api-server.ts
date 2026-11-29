@@ -25,7 +25,7 @@ import {
 import type { EndpointResult } from "./endpoint";
 import { defaultApiBase, normalizeApiBase } from "./endpoint";
 import { loadSavedServers, recordSavedServer } from "./saved-servers";
-import { API_BASE_STORAGE_KEY as ENDPOINT_KEY } from "./server-config";
+import { API_BASE_STORAGE_KEY as ENDPOINT_KEY, isRetiredAlloraServer } from "./server-config";
 import { loadServerHeaders, saveServerHeaders, serverHeaders } from "./server-headers";
 import {
   clearSessionToken,
@@ -54,7 +54,7 @@ export async function loadApiBase() {
   let apiBase = defaultApiBase();
   try {
     const stored = await SecureStore.getItemAsync(ENDPOINT_KEY);
-    if (stored) {
+    if (stored && !isRetiredAlloraServer(stored)) {
       const parsed = normalizeApiBase(stored);
       if (parsed.ok) {
         apiBase = parsed.url;

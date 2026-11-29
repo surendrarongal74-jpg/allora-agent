@@ -137,9 +137,12 @@ The only admins are verified accounts the operator lists in `RAKAZO_ADMIN_EMAILS
 Operators configure the server through environment variables and manage updates, logs, and shared credentials through deployment tooling.
 Desktop host access is a separate local capability that requires native confirmation, is restricted to the app-managed local instance, and can be revoked locally.
 
-## Free built-in model
+## Free built-in AI
 
-Status: operator configuration. A deployment can run a free model router beside the server and make it the deployment model, so a new account can chat without adding a key; the Codespace start script sets this up.
-People can still connect their own providers and keys, and calls on their own connections are never counted against the free model's limits.
-An operator can turn on per-person limits for the deployment model: model calls and tokens in any rolling 24 hours, and a short burst cap. The server enforces them before each model call.
-When a limit is reached the run ends with one short line saying when it resets, in the reader's local time, and Usage settings on web and Models settings on mobile show today's use against the limits with the reset time.
+Status: operator configuration. A deployment can run a free model router beside the server and make it the deployment model, so a new account can chat and code without adding a key; the Codespace start script sets this up.
+It can also make images with no key through Pollinations.ai's free keyless image host, which allows about one image every 45 seconds per server address, so the server queues requests and waits out the host's limit. Video needs a Pollinations key on the server; without one, bots have no video tool and say in one line that video is not available on the free AI yet, offering an image or an animated scene instead.
+People can still connect their own providers and keys, and nothing on their own connections is counted against the free budget.
+An operator can turn on one shared daily budget per person, counted in credits: chat and coding tokens, free images and free videos all spend the same credits, and an image or video costs more than a message. Every number is an environment variable with a default, and the day resets at one UTC hour for everyone.
+The server checks the budget before each free model call and each free image or video. When it is used up the run ends with one short line saying how long until it resets; an image or video that does not fit what is left is refused and the bot says so.
+People see their day as "% of daily usage left, resets in X h": in Usage settings on web and Models settings on mobile, and as a small note above the mobile chat input once 10% or less is left or the day is used up.
+Bots build websites to a high bar (a planned design system, real copy, accessible, responsive, fast, with working links and forms) and fill them with real generated images saved into the project, never broken or placeholder links.

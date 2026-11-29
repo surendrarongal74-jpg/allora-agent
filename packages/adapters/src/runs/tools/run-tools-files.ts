@@ -2,11 +2,13 @@ import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
 import type { MessageBlock } from "@rakazo/contracts";
 import { ATTACHMENT_MAX_BYTES } from "@rakazo/contracts";
 import {
+  freeUsageBudget,
   inferAttachmentMimeType,
   isBackgroundRunTrigger,
   messageBlockForArtifact,
 } from "@rakazo/core";
 import type { Artifact, Prisma } from "@rakazo/db";
+import { recordFreeMediaUse } from "@rakazo/db";
 import { getLogger } from "@rakazo/logging";
 import { resolveBotWorkspacePath } from "../../computers/screens/computer-support.js";
 import {
@@ -19,6 +21,7 @@ import type { MediaSource, ResolvedMediaSource } from "../../media/media-sources
 import { mediaVideoProviderForSource, readMediaJobSource } from "../../media/media-sources.js";
 import { hostedMediaPrice } from "../../media/media-usage.js";
 import { mediaDelivery, scheduleMediaPoll } from "../../media/media-video-poll.js";
+import { freeMediaRefusal } from "../../models/free-model-allowance.js";
 import { attachWorkspaceFileToThread } from "../../storage/thread-artifacts.js";
 import type { RunWorkspace } from "../../tools/workspace-file-tools.js";
 import {
@@ -125,6 +128,16 @@ export async function callMediaTool(ctx: RunContext, call: ToolCall, recoverOnly
   }
   if (!source) return { error: MEDIA_UNAVAILABLE };
   const mediaGeneration = source.provider;
+  const hostedPrice = hostedMediaPrice(deps.prisma, source, run.spaceId);
+  // The deployment's own media spends the person's free daily budget, as chat does.
+  const hosted = source.record.kind === "hosted";
+  const price = hosted
+    ? async (kind: "image" | "video") => {
+        const refusal = await freeMediaRefusal(deps.prisma, run.userId, kind);
+        if (refusal) return { error: refusal };
+        return hostedPrice ? hostedPrice(kind) : { charge: null };
+      }
+    : hostedPrice;
   const result = await generateMediaFromTool({
     name,
     args,
@@ -136,13 +149,14 @@ export async function callMediaTool(ctx: RunContext, call: ToolCall, recoverOnly
     context,
     run,
     threadGeneration: thread.historyCompactionGeneration,
-    price: hostedMediaPrice(deps.prisma, source, run.spaceId),
+    price,
     ...mediaDelivery({ ...deps, artifacts: deps.artifacts }, run, {
       providerId: mediaGeneration.id,
       groupId: await artifactGroupId(ctx),
       operationId: executionId,
     }),
   });
+  if (hosted && result) await recordHostedMediaUse(ctx, name, mediaGeneration.id, result);
   // The run may end before the video does, so a background poll posts it when it is ready.
   if (
     result &&
@@ -153,6 +167,37 @@ export async function callMediaTool(ctx: RunContext, call: ToolCall, recoverOnly
   )
     await scheduleMediaPoll(deps.jobs, result.jobId);
   return result;
+}
+
+/**
+ * Counts a free image once it is made, and a free video once its job is accepted, against the
+ * person's daily budget. Each generation is recorded once, however often it is checked.
+ */
+async function recordHostedMediaUse(
+  ctx: RunContext,
+  name: "generate_image" | "generate_video",
+  provider: string,
+  result: object,
+) {
+  const video = name === "generate_video";
+  const status = "status" in result ? result.status : undefined;
+  const generationId = video
+    ? "jobId" in result && typeof result.jobId === "string" && status !== "failed"
+      ? result.jobId
+      : undefined
+    : status === "completed" && "artifactId" in result && typeof result.artifactId === "string"
+      ? result.artifactId
+      : undefined;
+  if (!generationId || !freeUsageBudget(process.env)) return;
+  try {
+    await recordFreeMediaUse(ctx.deps.prisma, ctx.run, {
+      kind: video ? "video" : "image",
+      provider,
+      generationId,
+    });
+  } catch (error) {
+    getLogger().warn("media.free_usage_record_failed", { "run.id": ctx.run.id, error });
+  }
 }
 
 async function generateMedia(ctx: RunContext, call: ToolCall) {

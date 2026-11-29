@@ -24,7 +24,7 @@ jobs:
     env:
       CI: "1"
       # The server a fresh install signs up on. Set the repo variable ALLORA_SERVER_URL to change it.
-      EXPO_PUBLIC_DEFAULT_SERVER_URL: ${{ vars.ALLORA_SERVER_URL || 'https://didactic-space-goggles-7775gxr7xqqhp97w-5173.app.github.dev' }}
+      EXPO_PUBLIC_DEFAULT_SERVER_URL: ${{ vars.ALLORA_SERVER_URL || 'https://legendary-space-disco-jjw6gwg9547v3p96g-5173.app.github.dev' }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
