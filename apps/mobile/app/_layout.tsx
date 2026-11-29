@@ -40,6 +40,7 @@ import { floatingHeaderOptions, glassHeaderOptions } from "../components/native/
 import { NativeSymbol } from "../components/native/native-symbol";
 import { chatRouteHeader } from "../components/thread/header/chat-route-header";
 import { AppErrorBoundary } from "../components/ui/app-error-boundary";
+import { WelcomeIntro } from "../components/ui/welcome-intro";
 import {
   currentApiBase,
   rpc,
@@ -59,6 +60,7 @@ import {
   sessionOnlyInMemory,
   subscribeSessionGeneration,
 } from "../lib/api/session";
+import { applyAppFont } from "../lib/appearance/app-font";
 import { loadAppearancePreference, mobileTokens } from "../lib/appearance/appearance";
 import { useReduceMotion } from "../lib/appearance/motion";
 import { capTextScaling } from "../lib/appearance/text-scale";
@@ -119,6 +121,7 @@ import { InboxPane } from "./index";
 
 // Before anything renders: text grows with the iOS text size only up to a fixed maximum.
 capTextScaling();
+applyAppFont();
 configureForegroundNotifications();
 registerSessionDiskCache(clearSavedChats);
 registerSessionDiskCache(clearQueries);
@@ -705,6 +708,7 @@ function LayoutContent() {
         ) : (
           <View style={{ flex: 1, backgroundColor: String(native.page) }} />
         )}
+        <WelcomeIntro started={appearanceReady && ready} />
       </KeyboardProvider>
     </GestureHandlerRootView>
   );

@@ -9,6 +9,7 @@ import {
   isComputerAllowanceUsed,
   providerQuotaResetAt,
 } from "@rakazo/contracts";
+import { parseFreeModelLimitError } from "../models/free-model-limits.js";
 import { stuckWorkStatusMessages } from "./stuck-work.js";
 
 export const MISSING_TOOL_FINAL_RESPONSE_ERROR =
@@ -279,6 +280,23 @@ export function normalizeRunError(
       details,
       recovery: "model",
       kind: "model",
+    };
+  }
+  const freeLimit = parseFreeModelLimitError(trimmed);
+  if (freeLimit) {
+    const time = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }).format(
+      freeLimit.resetsAt,
+    );
+    return {
+      summary: translate(
+        freeLimit.kind === "daily"
+          ? "Daily free limit reached. Resets at {time}."
+          : "Too many messages at once. Try again at {time}.",
+        { time },
+      ),
+      details,
+      recovery: "connection",
+      resetAt: freeLimit.resetsAt.getTime(),
     };
   }
   // "429: {...}", "429 {...}", or the model runtime's "<provider> API error (429): {...}".

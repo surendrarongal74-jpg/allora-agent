@@ -1,10 +1,12 @@
 import type { Actor, Bot } from "@rakazo/contracts";
 import { BOT_COLOR_LIST, FIRST_BOT_SPAWN_KEY } from "@rakazo/contracts";
+import { BOT_TEMPLATES } from "@rakazo/core";
 import type { PrismaClient } from "@rakazo/db";
 import { runAsSystem } from "@rakazo/db";
 import { bestEffort } from "@rakazo/logging";
 
 const FIRST_BOT_NAME = "Chief";
+const CHIEF_TEMPLATE = BOT_TEMPLATES.find((template) => template.id === "chief");
 /** Also the key earlier web clients created it with, so their Chief is found, never duplicated. */
 
 type BotCreate = {
@@ -64,8 +66,9 @@ async function createFirstBot(deps: FirstBotDeps, actor: Actor): Promise<string 
   if (await hasChatHistory(deps.prisma, actor)) return null;
   const bot = await deps.createBot(actor, {
     name: FIRST_BOT_NAME,
-    description: "",
-    instructions: "",
+    // The starter bot is the Chief template, so a new account never ends up with two Chiefs.
+    description: CHIEF_TEMPLATE?.description ?? "",
+    instructions: CHIEF_TEMPLATE?.instructions ?? "",
     notifyOnFinish: true,
     color: BOT_COLOR_LIST.find((color) => color.id === "orange")?.hex,
     spawnKey: FIRST_BOT_SPAWN_KEY,

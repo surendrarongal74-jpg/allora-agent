@@ -40,6 +40,12 @@ const catalog = vi.hoisted(() => ({
 vi.mock("../../lib/query/query", async (importOriginal) => ({
   ...(await importOriginal<typeof QueryModule>()),
   useSpaceQueries: () => ({
+    freeModelUsage: {
+      queryOptions: () => ({
+        queryKey: ["free-model-usage"],
+        queryFn: async () => ({ limited: false, requests: { used: 0, limit: 1 } }),
+      }),
+    },
     models: {
       list: {
         queryOptions: () => ({

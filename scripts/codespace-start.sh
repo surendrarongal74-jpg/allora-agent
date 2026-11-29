@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # Starts the ALLORA server stack inside a GitHub Codespace and makes port 5173 public.
+# The stack includes the built-in free model, so a new account can chat without adding a key.
+# Set ALLORA_BUILD_FROM_SOURCE=0 in the Codespace to keep the prebuilt upstream app image
+# instead of building this checkout's server code.
 set -euo pipefail
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 for i in $(seq 1 60); do docker info >/dev/null 2>&1 && break; sleep 2; done
 DIR="$HOME/allora-server"
 mkdir -p "$DIR" && cd "$DIR"
@@ -11,12 +15,44 @@ if [ ! -f install-images.sh ]; then
 fi
 if [ ! -f .env ]; then bash install-images.sh --prepare-only; fi
 setenv() { if grep -q "^$1=" .env; then sed -i "s|^$1=.*|$1=$2|" .env; else echo "$1=$2" >> .env; fi; }
+# Keeps a value the operator already set; fills one that is missing or empty.
+setdefault() { grep -q "^$1=..*" .env || setenv "$1" "$2"; }
 setenv BETTER_AUTH_URL "$ORIGIN"
 setenv WEB_ORIGIN "$ORIGIN"
 setenv API_URL "$ORIGIN"
 setenv RAKAZO_HOST "$HOST"
 setenv RAKAZO_ALLOWED_HOSTS "$HOST,localhost,127.0.0.1"
 setenv RAKAZO_COMPUTER_MEMORY "2g"
-bash install-images.sh
+
+# Built-in free model: the router runs beside the stack and is the default model for everyone
+# without a model of their own (an admin can still pick another in Settings). Provider keys
+# (FREE_MODEL_*_API_KEY) are optional.
+cp "$REPO/infra/compose/docker-compose.free-model.yml" docker-compose.override.yml
+setdefault RAKAZO_LOCAL_MODELS_API_KEY "fllm-$(openssl rand -hex 24)"
+setenv PI_DEFAULT_PROVIDER local
+setenv PI_DEFAULT_MODEL "auto:coding"
+setenv PI_DEFAULT_CREDENTIALS host
+setenv RAKAZO_LOCAL_MODELS "auto:coding"
+setenv RAKAZO_LOCAL_MODELS_URL "http://free-llm:4000/v1"
+setdefault RAKAZO_LOCAL_CONTEXT_WINDOW 65536
+setdefault RAKAZO_LOCAL_MAX_TOKENS 8192
+setdefault RAKAZO_LOCAL_MODELS_NAME "ALLORA Free"
+setdefault RAKAZO_FREE_MODEL_LIMITS 1
+
+# Once the app image is built here, it is not on a registry to pull.
+if grep -q "^RAKAZO_IMAGE=allora/app$" .env; then bash install-images.sh --pull-never; else bash install-images.sh; fi
+
+# Run this checkout's server code (prompts, limits, usage) instead of the upstream image. If the
+# build fails, the upstream stack started above keeps running.
+if [ "${ALLORA_BUILD_FROM_SOURCE:-1}" = "1" ]; then
+  if docker build -f "$REPO/infra/compose/Dockerfile" -t allora/app:local "$REPO"; then
+    setenv RAKAZO_IMAGE allora/app
+    setenv RAKAZO_IMAGE_TAG local
+    docker compose --env-file .env -f docker-compose.images.yml -f docker-compose.override.yml \
+      up -d --pull never
+  else
+    echo "Building ALLORA from source failed; the prebuilt server keeps running." >&2
+  fi
+fi
 gh codespace ports visibility 5173:public -c "$CODESPACE_NAME" || true
 echo "ALLORA server URL: $ORIGIN"

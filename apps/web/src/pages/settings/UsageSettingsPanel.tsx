@@ -23,6 +23,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import type { RefObject } from "react";
 import { useEffect, useMemo, useState } from "react";
 import { useSpaceQueries } from "../../lib/query/query";
+import { FreeModelUsageMeter } from "./FreeModelUsageMeter";
 import { usageModelKey, usageModelLabels } from "./usage-model-labels";
 
 export function UsageSettingsPanel({ panelRef }: { panelRef?: RefObject<HTMLDivElement | null> }) {
@@ -118,6 +119,7 @@ export function UsageSettingsPanel({ panelRef }: { panelRef?: RefObject<HTMLDivE
       data-testid="usage-settings"
       className="space-y-4 outline-none"
     >
+      <FreeModelUsageMeter />
       <div className="flex flex-wrap items-end gap-3">
         <Field className="min-w-[180px] flex-1">
           <FieldLabel>

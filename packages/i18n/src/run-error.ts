@@ -224,6 +224,18 @@ export const translateRunError: RunErrorTranslator = (message, values) => {
         message: "Something went wrong. Try again.",
         values,
       });
+    case "Daily free limit reached. Resets at {time}.":
+      return i18n._({
+        id: "Daily free limit reached. Resets at {time}.",
+        message: "Daily free limit reached. Resets at {time}.",
+        values,
+      });
+    case "Too many messages at once. Try again at {time}.":
+      return i18n._({
+        id: "Too many messages at once. Try again at {time}.",
+        message: "Too many messages at once. Try again at {time}.",
+        values,
+      });
     default:
       return message;
   }

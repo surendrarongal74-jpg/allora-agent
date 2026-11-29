@@ -45,7 +45,7 @@ Approvals and results return to that conversation; delegation never grants acces
 
 ## Chief
 
-Status: a bot template with built-in instructions; the bot-creation limit is enforced on the server, and the per-job team size is a default the user can change in chat. The bot a new account starts with is also named Chief but begins as a general bot; it gains this behavior only if the user gives it these instructions.
+Status: a bot template with built-in instructions; the bot-creation limit is enforced on the server, and the per-job team size is a default the user can change in chat. The bot a new account starts with is this Chief, created with the template's instructions, so an account never holds two Chiefs.
 
 Chief is the bot for big jobs, such as building an app or a website, running a campaign or a long research project, which need more than one kind of work and a result someone has checked.
 It is created from the bot templates in every app like any other template, and it uses the same bot tools any bot has, so a team it builds is made of ordinary bots the user can open, talk to and keep.
@@ -136,3 +136,10 @@ Signup order, email address, and workspace ownership do not grant deployment pri
 The only admins are verified accounts the operator lists in `RAKAZO_ADMIN_EMAILS`; nothing in the app can add one, and they can only review plugin submissions, add stdio MCP servers, and give capped credits or free own-key months, never change the server or read other accounts.
 Operators configure the server through environment variables and manage updates, logs, and shared credentials through deployment tooling.
 Desktop host access is a separate local capability that requires native confirmation, is restricted to the app-managed local instance, and can be revoked locally.
+
+## Free built-in model
+
+Status: operator configuration. A deployment can run a free model router beside the server and make it the deployment model, so a new account can chat without adding a key; the Codespace start script sets this up.
+People can still connect their own providers and keys, and calls on their own connections are never counted against the free model's limits.
+An operator can turn on per-person limits for the deployment model: model calls and tokens in any rolling 24 hours, and a short burst cap. The server enforces them before each model call.
+When a limit is reached the run ends with one short line saying when it resets, in the reader's local time, and Usage settings on web and Models settings on mobile show today's use against the limits with the reset time.
