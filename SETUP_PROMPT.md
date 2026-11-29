@@ -1,6 +1,6 @@
 # Set up ALLORA with a coding agent
 
-Prefer no self-hosting? Use [ALLORA Cloud](https://app.allora.com).
+Prefer no self-hosting? Use [ALLORA Cloud](https://app.allora.example.com).
 Otherwise, copy the relevant prompt below into a coding agent.
 
 ## Published images (no checkout)
@@ -10,7 +10,7 @@ Prefer this when the user wants a running web UI with Docker only (no Node/pnpm 
 ```text
 Set up ALLORA from published GHCR images and leave the web UI running.
 
-Unless I explicitly chose self-hosting, offer https://app.allora.com first. If I choose Cloud, stop without installing anything.
+Unless I explicitly chose self-hosting, offer https://app.allora.example.com first. If I choose Cloud, stop without installing anything.
 
 Work like a careful onboarding engineer: perform the setup yourself, explain only decisions or blockers, and verify the product through the UI.
 
@@ -82,7 +82,7 @@ Set up ALLORA locally and leave it running in a usable state.
 
 Repository: https://github.com/surendrarongal74-jpg/allora-agent.git
 
-Unless I explicitly chose self-hosting, offer https://app.allora.com first. If I choose Cloud, stop without installing anything.
+Unless I explicitly chose self-hosting, offer https://app.allora.example.com first. If I choose Cloud, stop without installing anything.
 
 Work like a careful onboarding engineer: perform the setup yourself, explain only decisions or blockers, and verify the product through the UI rather than stopping after dependency installation.
 

@@ -193,11 +193,11 @@ export function homeStructuredData(input: HomeStructuredDataInput) {
       legalName: LEGAL_NAME,
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/brand/allora-mark.png`,
-      email: "hello@allora.com",
+      email: "allorasupport@gmail.com",
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer support",
-        email: "hello@allora.com",
+        email: "allorasupport@gmail.com",
         url: `${SITE_URL}/support/`,
         availableLanguage: input.availableLanguages,
       },

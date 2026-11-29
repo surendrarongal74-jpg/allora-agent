@@ -13,12 +13,12 @@ ALLORA 是 Grok Bot 的开源、自托管替代方案。
 
 长期在线的 AI 队友，各自拥有记忆、例行任务、应用和计算机。在自己的机器上运行，使用自己的模型。
 
-可在[网页](https://app.allora.com)、[桌面端](https://github.com/surendrarongal74-jpg/allora-agent/releases/latest)、[iPhone](https://apps.apple.com/app/allora/id6801531099) 和
+可在[网页](https://app.allora.example.com)、[桌面端](https://github.com/surendrarongal74-jpg/allora-agent/releases/latest)、[iPhone](https://apps.apple.com/app/allora/id6801531099) 和
 [Android](https://play.google.com/store/apps/details?id=com.allora.app) 上使用。
 
 它也是 Meta Muse、OpenAI Dots、Instinct、OpenClaw、Hermes Agent 和 Claude Duet 的替代方案。
 
-详情见 [allora.com](https://allora.example.com)。
+详情见 [allora.example.com](https://allora.example.com)。
 
 本文是 [英文 README](./README.md) 的简体中文译文。[自托管指南](./docs/zh-CN/self-host.md)已提供中文。
 

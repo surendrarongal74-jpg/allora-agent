@@ -9265,8 +9265,8 @@ msgid "ALLORA credits"
 msgstr "קרדיטים של ALLORA"
 
 #: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "ALLORA is free to self-host. If you'd like to support it, subscribers can email support@allora.com for help."
-msgstr "ALLORA זמין לאירוח עצמי בחינם. אם ברצונך לתמוך בו, מנויים יכולים לפנות לעזרה בכתובת support@allora.com."
+msgid "ALLORA is free to self-host. If you'd like to support it, subscribers can email allorasupport@gmail.com for help."
+msgstr "ALLORA זמין לאירוח עצמי בחינם. אם ברצונך לתמוך בו, מנויים יכולים לפנות לעזרה בכתובת allorasupport@gmail.com."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "allora-shared and IDs starting with bot- are reserved for ALLORA."

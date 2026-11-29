@@ -5,7 +5,7 @@ everything on your own computer.
 
 ## Install
 
-Download it from [allora.com](https://allora.example.com). The Linux AppImage needs FUSE 2.
+Download it from [allora.example.com](https://allora.example.com). The Linux AppImage needs FUSE 2.
 
 ## Choose a server
 

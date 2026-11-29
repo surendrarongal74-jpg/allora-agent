@@ -132,6 +132,6 @@ capability config, fixtures, logs, or snapshots; use the encrypted secret store 
 
 | Address                                           | Use for                                               |
 | ------------------------------------------------- | ----------------------------------------------------- |
-| [security@allora.com](mailto:security@allora.com) | Vulnerabilities only — see [SECURITY.md](SECURITY.md) |
-| [support@allora.com](mailto:support@allora.com)   | User and support questions                            |
-| [elie@allora.com](mailto:elie@allora.com)         | Maintainer                                            |
+| [allorasupport@gmail.com](mailto:allorasupport@gmail.com) | Vulnerabilities only — see [SECURITY.md](SECURITY.md) |
+| [allorasupport@gmail.com](mailto:allorasupport@gmail.com)   | User and support questions                            |
+| [allorasupport@gmail.com](mailto:allorasupport@gmail.com)         | Maintainer                                            |

@@ -2,10 +2,10 @@ blank_issues_enabled: true
 contact_links:
   - name: Security vulnerabilities
     url: https://github.com/surendrarongal74-jpg/allora-agent/blob/main/SECURITY.md
-    about: Report security issues to security@allora.com — do not open a public issue.
+    about: Report security issues to allorasupport@gmail.com — do not open a public issue.
   - name: User support
-    url: mailto:support@allora.com
+    url: mailto:allorasupport@gmail.com
     about: Questions about using ALLORA or self-hosting help.
   - name: Maintainer
-    url: mailto:elie@allora.com
+    url: mailto:allorasupport@gmail.com
     about: Reach the maintainer directly.

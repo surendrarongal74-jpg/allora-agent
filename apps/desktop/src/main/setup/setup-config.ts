@@ -7,7 +7,7 @@ import { t } from "../i18n.js";
 /** Managed desktop origin; development keeps its usual web/API ports. */
 export const DEFAULT_LOCAL_WEB_URL = "http://127.0.0.1:45173";
 /** Hosted ALLORA; setup saves it as an `existing` server so it opens like any other. */
-export const ALLORA_CLOUD_URL = "https://app.allora.com";
+export const ALLORA_CLOUD_URL = "https://app.allora.example.com";
 export const PROBE_RESPONSE_LIMIT_BYTES = 64 * 1024;
 
 export const SETUP_FILE_NAME = "setup.json";

@@ -13,12 +13,12 @@ ALLORA は、Grok Bot のオープンソースかつセルフホスト可能な�
 
 メモリ、ルーティン、アプリ、コンピューターを持つ常駐型の AI チームメイト。自分のマシンで、自分のモデルを使って動かせます。
 
-[Web](https://app.allora.com)、[デスクトップ](https://github.com/surendrarongal74-jpg/allora-agent/releases/latest)、[iPhone](https://apps.apple.com/app/allora/id6801531099)、
+[Web](https://app.allora.example.com)、[デスクトップ](https://github.com/surendrarongal74-jpg/allora-agent/releases/latest)、[iPhone](https://apps.apple.com/app/allora/id6801531099)、
 [Android](https://play.google.com/store/apps/details?id=com.allora.app) で利用できます。
 
 Meta Muse、OpenAI Dots、Instinct、OpenClaw、Hermes Agent、Claude Duet の代替ツールでもあります。
 
-詳しくは [allora.com](https://allora.example.com) をご覧ください。
+詳しくは [allora.example.com](https://allora.example.com) をご覧ください。
 
 このドキュメントは[英語版 README](./README.md) の日本語訳です。リンク先のドキュメントは現在英語のみです。
 
