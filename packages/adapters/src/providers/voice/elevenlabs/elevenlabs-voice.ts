@@ -8,8 +8,8 @@ import type {
   VoiceSynthesizeRequest,
   VoiceTranscribeRequest,
   VoiceVerifyResult,
-} from "@rakazo/adapter-kit";
-import { deadlineSignal } from "@rakazo/core";
+} from "@allora/adapter-kit";
+import { deadlineSignal } from "@allora/core";
 import {
   readVoiceAudio,
   readVoiceJson,

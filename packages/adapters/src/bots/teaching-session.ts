@@ -4,23 +4,23 @@ import type {
   ControlLeaseRef,
   JobPublisher,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
-import { skillTeachingExpireJobKey } from "@rakazo/adapter-kit";
-import type { Actor, MessageBlock, TaughtSkill } from "@rakazo/contracts";
-import type { SkillPlaybook, TeachRecordingEvent, TeachSnapshot } from "@rakazo/core";
+} from "@allora/adapter-kit";
+import { skillTeachingExpireJobKey } from "@allora/adapter-kit";
+import type { Actor, MessageBlock, TaughtSkill } from "@allora/contracts";
+import type { SkillPlaybook, TeachRecordingEvent, TeachSnapshot } from "@allora/core";
 import {
   buildPlaybookFromRecording,
   computerInputForDomKey,
   sanitizeTeachRecordingEvent,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@allora/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@allora/db";
 import {
   appendEventInTransaction,
   createThreadMessageInTransaction,
   draftTeachingRecordingInTransaction,
   IsolationError,
   storedMessageBlocks,
-} from "@rakazo/db";
+} from "@allora/db";
 import { scheduleComputerSleep } from "../computers/computer-idle.js";
 import { wakeableComputerRef } from "../computers/computer-wake.js";
 import { releaseComputerControlLease } from "../computers/screens/computer-control.js";

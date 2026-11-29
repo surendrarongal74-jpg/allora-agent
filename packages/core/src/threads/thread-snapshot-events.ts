@@ -1,5 +1,5 @@
-import type { Run, RunStatus, RunTrigger, ThreadMessage } from "@rakazo/contracts";
-import { RUN_TRIGGERS } from "@rakazo/contracts";
+import type { Run, RunStatus, RunTrigger, ThreadMessage } from "@allora/contracts";
+import { RUN_TRIGGERS } from "@allora/contracts";
 import {
   isRunTerminalEvent,
   progressMessageId,

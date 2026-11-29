@@ -105,13 +105,13 @@ export function injectNovncStorageShim(
   // VideoDecoder.flush() never returns, so the page never starts. Screens never use H.264.
   try { delete window.VideoDecoder; } catch {}
   // The app cannot look into this sandboxed frame, so tell it how the screen is doing.
-  const report = (rakazoScreen, detail) => {
+  const report = (alloraScreen, detail) => {
     try {
-      window.parent.postMessage(detail ? { rakazoScreen, detail } : { rakazoScreen }, "*");
+      window.parent.postMessage(detail ? { alloraScreen, detail } : { alloraScreen }, "*");
     } catch {}
     // The mobile app's WebView hears only the state word: no URL and none of the page's text.
     try {
-      window.ReactNativeWebView?.postMessage(JSON.stringify({ rakazoScreen }));
+      window.ReactNativeWebView?.postMessage(JSON.stringify({ alloraScreen }));
     } catch {}
   };
   // A reconnected screen takes the keyboard back when the app asks; nothing else is accepted.
@@ -122,7 +122,7 @@ export function injectNovncStorageShim(
       !data ||
       typeof data !== "object" ||
       Object.keys(data).length !== 1 ||
-      data.rakazoScreenFocus !== true
+      data.alloraScreenFocus !== true
     )
       return;
     const canvas = canvasOf();
@@ -130,7 +130,7 @@ export function injectNovncStorageShim(
       canvas?.focus();
     } catch {}
   });
-  // The mobile app types through window.rakazoComputerKeyboard and treats its presence as "ready".
+  // The mobile app types through window.alloraComputerKeyboard and treats its presence as "ready".
   // ALLORA's own embed page installs that bridge itself, in the same run that builds the canvas; a
   // stock noVNC page has none, so the app's keys would wait for it forever. This one hands keys to
   // noVNC's canvas, where its keyboard handler sends them. noVNC builds the canvas before it
@@ -141,7 +141,7 @@ export function injectNovncStorageShim(
   const KEYS = { Escape: "Escape", Tab: "Tab", Return: "Enter", Backspace: "Backspace", ArrowLeft: "ArrowLeft", ArrowUp: "ArrowUp", ArrowRight: "ArrowRight", ArrowDown: "ArrowDown" };
   const installKeys = (connected, classed) => {
     if (!connected && classed) return;
-    if (${viewOnly} || window.__rakazoNativeKeys !== true || window.rakazoComputerKeyboard || !canvasOf()) return;
+    if (${viewOnly} || window.__alloraNativeKeys !== true || window.alloraComputerKeyboard || !canvasOf()) return;
     const tap = (key, code, control) => {
       const canvas = canvasOf();
       if (!canvas) return;
@@ -156,7 +156,7 @@ export function injectNovncStorageShim(
       const key = KEYS[name];
       if (key) tap(key, key, control);
     };
-    window.rakazoComputerKeyboard = {
+    window.alloraComputerKeyboard = {
       run(command) {
         if (!command || typeof command !== "object") return;
         const control = command.control === true;
@@ -182,7 +182,7 @@ export function injectNovncStorageShim(
   const sync = () => {
     const root = document.documentElement;
     const status = document.getElementById("noVNC_status");
-    const failure = root.getAttribute("data-rakazo-screen-error");
+    const failure = root.getAttribute("data-allora-screen-error");
     const statusError =
       status && status.classList.contains("noVNC_open") && status.classList.contains("noVNC_status_error");
     const connecting =
@@ -211,7 +211,7 @@ export function injectNovncStorageShim(
     sync();
     new MutationObserver(sync).observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["class", "data-rakazo-screen-error"],
+      attributeFilter: ["class", "data-allora-screen-error"],
       childList: true,
       subtree: true,
     });

@@ -1,6 +1,6 @@
-import type { EffectiveApprovalTarget, SettingsScope } from "@rakazo/contracts";
-import { APPROVAL_RULES_CHANGED } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+import type { EffectiveApprovalTarget, SettingsScope } from "@allora/contracts";
+import { APPROVAL_RULES_CHANGED } from "@allora/contracts";
+import { ClientError } from "@allora/core";
 import type { PrismaClient } from "../database/client.js";
 import { Prisma } from "../database/client.js";
 import { lockSpaceSettings, settingsTarget } from "../spaces/space-settings.js";

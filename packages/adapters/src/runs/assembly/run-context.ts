@@ -9,23 +9,23 @@ import type {
   SandboxProvider,
   SemanticMemoryProvider,
   WebProvider,
-} from "@rakazo/adapter-kit";
+} from "@allora/adapter-kit";
 import type {
   AttachmentImageMimeType,
   ComputerMode,
   MessageBlock,
   ReplyMode,
   ToolStepCall,
-} from "@rakazo/contracts";
-import type { ToolStepOutcome } from "@rakazo/core";
-import { createStreamingRedactor, toolResultTaintsRun } from "@rakazo/core";
+} from "@allora/contracts";
+import type { ToolStepOutcome } from "@allora/core";
+import { createStreamingRedactor, toolResultTaintsRun } from "@allora/core";
 import {
   isToolEffectIdempotencyKey,
   toolEffectIdempotencyKey,
-} from "@rakazo/core/node/approval-effect-key";
-import type { Bot, Computer, effectiveMemoryScope, Run, Task, Thread } from "@rakazo/db";
-import { dropRunTurnCheckpoint, saveRunTurnCheckpoint } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/core/node/approval-effect-key";
+import type { Bot, Computer, effectiveMemoryScope, Run, Task, Thread } from "@allora/db";
+import { dropRunTurnCheckpoint, saveRunTurnCheckpoint } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import type {
   ApprovalPausedToolResult,
   ApprovedEffectReplayQueue,

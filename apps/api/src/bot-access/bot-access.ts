@@ -1,19 +1,19 @@
 import { randomUUID } from "node:crypto";
 import { createRouterClient, ORPCError, onError } from "@orpc/server";
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import { taskCallbackJob } from "@rakazo/adapter-kit";
+import type { JobPublisher } from "@allora/adapter-kit";
+import { taskCallbackJob } from "@allora/adapter-kit";
 import {
   apiKeyStillGrants,
   assertCallbackUrl,
   readPublicTask,
   taskCallbackSecret,
-} from "@rakazo/adapters";
-import type { Auth } from "@rakazo/auth";
-import type { Actor, PublicBot, PublicTask } from "@rakazo/contracts";
-import { taskSettled } from "@rakazo/contracts";
-import { ClientError, deadlineSignal } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { runAsSystem, runAsTenant } from "@rakazo/db";
+} from "@allora/adapters";
+import type { Auth } from "@allora/auth";
+import type { Actor, PublicBot, PublicTask } from "@allora/contracts";
+import { taskSettled } from "@allora/contracts";
+import { ClientError, deadlineSignal } from "@allora/core";
+import type { PrismaClient } from "@allora/db";
+import { runAsSystem, runAsTenant } from "@allora/db";
 import { clientErrorStatus } from "../client-error-status.js";
 import type { createRouter } from "../router.js";
 import { handleRpcError } from "../rpc-errors.js";

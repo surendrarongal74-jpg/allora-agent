@@ -1,6 +1,6 @@
-import type { ConnectorTool } from "@rakazo/adapter-kit";
-import { BOT_MEMORY_MAX_BYTES } from "@rakazo/contracts";
-import { byteLength } from "@rakazo/core";
+import type { ConnectorTool } from "@allora/adapter-kit";
+import { BOT_MEMORY_MAX_BYTES } from "@allora/contracts";
+import { byteLength } from "@allora/core";
 import type { z } from "zod";
 import type { RememberInputSchema } from "../tools/builtin-conversation.tool-definition.js";
 import { withoutSavedDate } from "./memory-expiry.js";

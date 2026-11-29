@@ -10,10 +10,10 @@ import type {
   MemorySnapshot,
   MemoryStore,
   PortableFile,
-} from "@rakazo/adapter-kit";
-import { MemoryRevisionConflictError } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { Prisma, withTransactionRetry } from "@rakazo/db";
+} from "@allora/adapter-kit";
+import { MemoryRevisionConflictError } from "@allora/adapter-kit";
+import type { PrismaClient } from "@allora/db";
+import { Prisma, withTransactionRetry } from "@allora/db";
 
 /** Memory is the Space's: every member's runs read and write the same documents. */
 export class MarkdownMemoryStore implements MemoryStore {

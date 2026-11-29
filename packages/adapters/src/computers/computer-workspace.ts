@@ -10,13 +10,13 @@ import type {
   StreamedPortableFile,
   WorkspaceDirectoryRequest,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
-import { WorkspaceTooLargeError } from "@rakazo/adapter-kit";
-import type { ComputerMode } from "@rakazo/contracts";
-import { browserProfilePathForScreen } from "@rakazo/core/node/desktop-runtime";
-import { parseScreenLeaseId } from "@rakazo/core/node/screen-lease";
-import type { PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/adapter-kit";
+import { WorkspaceTooLargeError } from "@allora/adapter-kit";
+import type { ComputerMode } from "@allora/contracts";
+import { browserProfilePathForScreen } from "@allora/core/node/desktop-runtime";
+import { parseScreenLeaseId } from "@allora/core/node/screen-lease";
+import type { PrismaClient } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import { createStagingDirectory, LocalAgentHomeStore } from "../storage/home.js";
 import {
   shouldSkipPortableWorkspaceFile,

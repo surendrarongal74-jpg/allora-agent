@@ -1,8 +1,8 @@
-import type { Auth } from "@rakazo/auth";
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { IsolationError, requireMembership } from "@rakazo/db";
-import { enrichLogContext } from "@rakazo/logging";
+import type { Auth } from "@allora/auth";
+import type { Actor } from "@allora/contracts";
+import type { PrismaClient } from "@allora/db";
+import { IsolationError, requireMembership } from "@allora/db";
+import { enrichLogContext } from "@allora/logging";
 import type { MiddlewareHandler } from "hono";
 
 /**
@@ -57,7 +57,7 @@ export function requestSessions({ auth, prisma }: { auth: Auth; prisma: PrismaCl
       requireMembership(
         prisma,
         session.user,
-        request.headers.get("x-rakazo-space-id"),
+        request.headers.get("x-allora-space-id"),
         session.session,
       ),
     );

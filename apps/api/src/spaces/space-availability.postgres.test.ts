@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { skillCreateFromTool } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { createDb, itemSecretIn, runAsSystem, runAsTenant } from "@rakazo/db";
+import { skillCreateFromTool } from "@allora/adapters";
+import type { Actor } from "@allora/contracts";
+import type { PrismaClient } from "@allora/db";
+import { createDb, itemSecretIn, runAsSystem, runAsTenant } from "@allora/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createAgentSkillsService } from "../bots/agent-skills.js";
 import {
@@ -28,7 +28,7 @@ describe.skipIf(!enabled)("items available across a user's spaces (PostgreSQL)",
   const actorIn = (spaceId: string, userId = owner): Actor => ({
     spaceId,
     userId,
-    email: `${userId}@rakazo.test`,
+    email: `${userId}@allora.test`,
     isDeploymentOwner: false,
   });
   const skills = () => createAgentSkillsService(prisma);
@@ -66,7 +66,7 @@ describe.skipIf(!enabled)("items available across a user's spaces (PostgreSQL)",
       });
       for (const userId of [owner, teammate]) {
         await prisma.user.create({
-          data: { id: userId, name: userId, email: `${userId}@rakazo.test`, emailVerified: false },
+          data: { id: userId, name: userId, email: `${userId}@allora.test`, emailVerified: false },
         });
         await prisma.member.create({
           data: { id: `${userId}-m`, organizationId, userId, role: "owner", createdAt: new Date() },

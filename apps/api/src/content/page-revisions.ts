@@ -1,12 +1,12 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
+import type { JobPublisher } from "@allora/adapter-kit";
 import {
   pageRevisionAuthorized,
   pageRevisionJob,
   pageRevisionRequestSelect,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@allora/adapters";
+import type { Actor } from "@allora/contracts";
+import { ClientError } from "@allora/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@allora/db";
 import {
   canPageRequestRevision,
   IsolationError,
@@ -15,7 +15,7 @@ import {
   pageVersionImages,
   signalPage,
   verifiedPageAccount,
-} from "@rakazo/db";
+} from "@allora/db";
 import type { RouterDeps } from "../router.js";
 import { readPageReview, StalePageReviewError, writePageReview } from "./page-collaboration.js";
 

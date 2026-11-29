@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
+import { useTimeout } from "@allora/chat-ui/hooks";
 import type {
   AnalyticsModelSignInStep,
   ModelCredential,
@@ -7,8 +7,8 @@ import type {
   ModelSignInCancelReason,
   SettingsScope,
   ThinkingLevel,
-} from "@rakazo/contracts";
-import { cancelModelOAuthAttempt, finishModelOAuthAttempt } from "@rakazo/core";
+} from "@allora/contracts";
+import { cancelModelOAuthAttempt, finishModelOAuthAttempt } from "@allora/core";
 import { useEffect, useRef, useState } from "react";
 import {
   analyticsSurface,

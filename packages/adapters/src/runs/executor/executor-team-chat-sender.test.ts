@@ -1,4 +1,4 @@
-import type { AgentRunRequest, MemoryReadRequest } from "@rakazo/adapter-kit";
+import type { AgentRunRequest, MemoryReadRequest } from "@allora/adapter-kit";
 import { describe, expect, it, vi } from "vitest";
 import type * as ComputerLifecycleModule from "../../computers/computer-lifecycle.js";
 import { createRunExecutor } from "./executor.js";

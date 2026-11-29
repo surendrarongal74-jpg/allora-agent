@@ -1,13 +1,13 @@
-import type { ConnectorProvider, JobPublisher, SecretStore } from "@rakazo/adapter-kit";
-import { routineJobKey, routineWakeupJob } from "@rakazo/adapter-kit";
-import type { ChatPreferencesPatch, RoutineWatch } from "@rakazo/contracts";
+import type { ConnectorProvider, JobPublisher, SecretStore } from "@allora/adapter-kit";
+import { routineJobKey, routineWakeupJob } from "@allora/adapter-kit";
+import type { ChatPreferencesPatch, RoutineWatch } from "@allora/contracts";
 import {
   ROUTINE_NAME_MAX_LENGTH,
   ROUTINE_WATCH_MIN_MINUTES,
   RoutineEmailSendersSchema,
   RoutineWatchSchema,
   TimeZoneSchema,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   cronFromPreset,
   isOneShotRoutineCron,
@@ -18,10 +18,10 @@ import {
   unevenInterval,
   wallClock,
   zonedDateTime,
-} from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { Prisma, runAsSystemInTransaction } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/core";
+import type { PrismaClient, ThreadEvents } from "@allora/db";
+import { Prisma, runAsSystemInTransaction } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import {
   newRoutineEnd,
   routineEndError,

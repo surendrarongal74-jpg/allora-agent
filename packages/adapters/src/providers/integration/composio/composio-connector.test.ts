@@ -1,6 +1,6 @@
 import type { ToolkitConnectionState } from "@composio/core";
-import type { AdapterContext, ConnectorEvent, ConnectorTool } from "@rakazo/adapter-kit";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+import type { AdapterContext, ConnectorEvent, ConnectorTool } from "@allora/adapter-kit";
+import { createLogger, createTestSink, installLogger } from "@allora/logging";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { collectPages, filterCatalog } from "../../../integrations/connector-catalog.js";
 import { ConnectorRegistry } from "../../../integrations/connector-registry.js";
@@ -335,7 +335,7 @@ describe("composio tool mapping", () => {
     } as never;
     const connector = new ConnectorRegistry([destination, failing]);
     const sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-api", sinks: [sink] }));
+    installLogger(createLogger({ service: "allora-api", sinks: [sink] }));
 
     try {
       await expect(connector.discoverTools({ userId: "u" } as AdapterContext)).resolves.toEqual([
@@ -349,7 +349,7 @@ describe("composio tool mapping", () => {
       expect(logged).toContain("[redacted]");
       expect(logged).not.toContain("ak_secretvaluehere");
     } finally {
-      installLogger(createLogger({ service: "rakazo-api", level: "off", sinks: [] }));
+      installLogger(createLogger({ service: "allora-api", level: "off", sinks: [] }));
     }
   });
 
@@ -926,7 +926,7 @@ describe("composio tool mapping", () => {
         sessionPreset: config.sessionPreset,
       })),
     ).toEqual([
-      { userId: "__rakazo_catalog__", toolkits: undefined, sessionPreset: undefined },
+      { userId: "__allora_catalog__", toolkits: undefined, sessionPreset: undefined },
       { userId: "user-1", toolkits: ["GITHUB"], sessionPreset: undefined },
     ]);
 

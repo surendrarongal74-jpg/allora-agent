@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { SecretNotFoundError, SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import type { BotSecretDestination, SettingsScope, VaultPolicy } from "@rakazo/contracts";
+import type { SecretStore } from "@allora/adapter-kit";
+import { SecretNotFoundError, SecretStoreUnavailableError } from "@allora/adapter-kit";
+import type { BotSecretDestination, SettingsScope, VaultPolicy } from "@allora/contracts";
 import {
   BotSecretAuth,
   commandVariableName,
@@ -13,15 +13,15 @@ import {
   loginCommandName,
   VAULT_ITEM_LIMIT,
   vaultLoginKey,
-} from "@rakazo/contracts";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+} from "@allora/contracts";
+import type { Prisma, PrismaClient } from "@allora/db";
 import {
   ContentDecryptionError,
   ciphertextKeyId,
   settingsTarget,
   TransactionConflictError,
   withTransactionRetry,
-} from "@rakazo/db";
+} from "@allora/db";
 import {
   botSecretToolView,
   canonicalSecretValue,

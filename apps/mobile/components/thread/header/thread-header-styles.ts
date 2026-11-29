@@ -1,4 +1,4 @@
-import { typeScale } from "@rakazo/ui-tokens";
+import { typeScale } from "@allora/ui-tokens";
 import { StyleSheet } from "react-native";
 import { mobileTokens } from "../../../lib/appearance/appearance";
 import { HEADER_CONTROL_SIZE } from "../../../lib/native/native-controls";

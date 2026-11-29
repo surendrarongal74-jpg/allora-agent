@@ -1,15 +1,15 @@
-import type { MessageBlock, ToolHistory } from "@rakazo/contracts";
-import { ToolHistorySchema, truncateReplyQuote } from "@rakazo/contracts";
-import type { AgentHistorySegment } from "@rakazo/core";
+import type { MessageBlock, ToolHistory } from "@allora/contracts";
+import { ToolHistorySchema, truncateReplyQuote } from "@allora/contracts";
+import type { AgentHistorySegment } from "@allora/core";
 import {
   blocksToAgentHistorySegments,
   blocksToAgentHistoryText,
   messageReaction,
   withToolHistory,
-} from "@rakazo/core";
-import { isPageCardMessage } from "@rakazo/core/message-quote";
-import type { PrismaClient } from "@rakazo/db";
-import { storedMessageBlocks } from "@rakazo/db";
+} from "@allora/core";
+import { isPageCardMessage } from "@allora/core/message-quote";
+import type { PrismaClient } from "@allora/db";
+import { storedMessageBlocks } from "@allora/db";
 import { replyTargetNote } from "../../runtime/context/history-replay.prompt.js";
 
 type QuotedMessage = {

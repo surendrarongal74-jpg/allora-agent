@@ -1,6 +1,6 @@
-import type { MessageBlock, PublicTask, TaskStatus } from "@rakazo/contracts";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { storedMessageBlocks } from "@rakazo/db";
+import type { MessageBlock, PublicTask, TaskStatus } from "@allora/contracts";
+import type { Prisma, PrismaClient } from "@allora/db";
+import { storedMessageBlocks } from "@allora/db";
 
 const RUN_TASK_STATUS: Record<string, TaskStatus> = {
   queued: "working",

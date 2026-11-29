@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { RPCHandler } from "@orpc/server/fetch";
-import type { AgentRunRequest, JobPublisher } from "@rakazo/adapter-kit";
-import { computerControlExpireJobKey, runJobKey } from "@rakazo/adapter-kit";
+import type { AgentRunRequest, JobPublisher } from "@allora/adapter-kit";
+import { computerControlExpireJobKey, runJobKey } from "@allora/adapter-kit";
 import {
   acquireComputerExecutionLease,
   ComputerBusyError,
@@ -16,14 +16,14 @@ import {
   ScriptedAgentRuntime,
   screenLeaseIdForRun,
   updateFleetGroup,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
+} from "@allora/adapters";
+import type { Actor } from "@allora/contracts";
 import {
   stuckWorkStatusMessage,
   TAKEOVER_COMPUTER_PENDING_STATE,
   TAKEOVER_WAIT_EXPIRE_AFTER_MS,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+} from "@allora/core";
+import type { Prisma, PrismaClient } from "@allora/db";
 import {
   asSystem,
   createDb,
@@ -32,8 +32,8 @@ import {
   expireStuckRun,
   runAsSystem,
   runAsTenant,
-} from "@rakazo/db";
-import { MarkdownMemoryStore } from "@rakazo/memory";
+} from "@allora/db";
+import { MarkdownMemoryStore } from "@allora/memory";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router.js";

@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { AccountSecurity } from "@rakazo/contracts";
-import { identityConfirmationProviders } from "@rakazo/contracts";
+import type { AccountSecurity } from "@allora/contracts";
+import { identityConfirmationProviders } from "@allora/contracts";
 import { useRef, useState } from "react";
 import {
   Modal,

@@ -1,13 +1,13 @@
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { ATTACHMENT_MAX_BYTES } from "@rakazo/contracts";
+import { SecretStoreUnavailableError } from "@allora/adapter-kit";
+import type { MessageBlock } from "@allora/contracts";
+import { ATTACHMENT_MAX_BYTES } from "@allora/contracts";
 import {
   inferAttachmentMimeType,
   isBackgroundRunTrigger,
   messageBlockForArtifact,
-} from "@rakazo/core";
-import type { Artifact, Prisma } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/core";
+import type { Artifact, Prisma } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import { resolveBotWorkspacePath } from "../../computers/screens/computer-support.js";
 import {
   generateMediaFromTool,

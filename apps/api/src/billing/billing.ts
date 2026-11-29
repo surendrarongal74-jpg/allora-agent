@@ -10,13 +10,13 @@ import type {
   ProductAnalytics,
   RealtimeFanout,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
+} from "@allora/adapter-kit";
 import {
   BillingCheckoutCompletedError,
   BillingCustomerNotFoundError,
   BillingNoMonthlyCreditsError,
   BillingPaymentNotCompletedError,
-} from "@rakazo/adapter-kit";
+} from "@allora/adapter-kit";
 import {
   holdsBillingSubscription,
   mediaBalance,
@@ -25,7 +25,7 @@ import {
   sandboxDisplayedHourMicros,
   sandboxHoursLeft,
   sandboxKindCapabilities,
-} from "@rakazo/adapters";
+} from "@allora/adapters";
 import type {
   Actor,
   BillingStatus,
@@ -33,16 +33,16 @@ import type {
   ByokTier,
   CloudComputers,
   ComputerSize,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   BYOK_TIERS,
   byokTierPriceCents,
   INVITED_TRIAL_WEEKS,
   SANDBOX_SIZE_HOURLY_COST_MICROS,
   TRIAL_DAYS,
-} from "@rakazo/contracts";
-import { ClientError, retry } from "@rakazo/core";
-import type { BillingAccount, PrismaClient } from "@rakazo/db";
+} from "@allora/contracts";
+import { ClientError, retry } from "@allora/core";
+import type { BillingAccount, PrismaClient } from "@allora/db";
 import {
   activeFreeByokTier,
   billingAccountForOrganization,
@@ -69,8 +69,8 @@ import {
   syncBillingSnapshot,
   syncCreditPurchases,
   unexpiredCreditAccount,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@allora/db";
+import { bestEffort, getLogger } from "@allora/logging";
 import { applyAccessGrants, grantCreditCode } from "../auth/access-grants.js";
 import type { ScheduleLifecycleEmail } from "../email/lifecycle-email.js";
 import {

@@ -1,13 +1,13 @@
 import { t } from "@lingui/core/macro";
-import type { KeptTimezone } from "@rakazo/core";
-import { deviceTimezoneStep, parseKeptTimezone, timeZonePlace } from "@rakazo/core";
+import type { KeptTimezone } from "@allora/core";
+import { deviceTimezoneStep, parseKeptTimezone, timeZonePlace } from "@allora/core";
 import * as SecureStore from "expo-secure-store";
 import { Alert } from "react-native";
 import { rpc } from "../api/api";
 import { errorText } from "../api/user-error";
 import { deviceTimeZone } from "../routines/routine";
 
-const keptKey = (userId: string) => `rakazo.timezone-kept.${userId}`;
+const keptKey = (userId: string) => `allora.timezone-kept.${userId}`;
 
 /** Each account's Keep on this device, once read this launch. */
 const kept = new Map<string, KeptTimezone | null>();

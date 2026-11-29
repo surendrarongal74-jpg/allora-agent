@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import type { BotAvatarSet } from "@rakazo/contracts";
-import { DEFAULT_BOT_AVATAR_COLOR } from "@rakazo/ui-web";
+import type { BotAvatarSet } from "@allora/contracts";
+import { DEFAULT_BOT_AVATAR_COLOR } from "@allora/ui-web";
 import type { ReactNode } from "react";
 import { act, useState } from "react";
 import type { Root } from "react-dom/client";
@@ -77,17 +77,17 @@ describe("selectable bot icon sets", () => {
     await render("#10B981");
     await click("Customize bot avatar");
     expect(button("Original").getAttribute("aria-selected")).toBe("true");
-    expect(document.querySelector(".rakazo-organic-avatar")).not.toBeNull();
+    expect(document.querySelector(".allora-organic-avatar")).not.toBeNull();
     expect(changed).not.toHaveBeenCalled();
     await click("ALLORA");
-    expect(changed).toHaveBeenLastCalledWith("#10B981", "rakazo");
-    expect(document.querySelector(".rakazo-logo-avatar")).not.toBeNull();
-    await render("#10B981", "rakazo", "reload");
+    expect(changed).toHaveBeenLastCalledWith("#10B981", "allora");
+    expect(document.querySelector(".allora-logo-avatar")).not.toBeNull();
+    await render("#10B981", "allora", "reload");
     await click("Customize bot avatar");
     expect(button("ALLORA").getAttribute("aria-selected")).toBe("true");
     await click("Original");
     expect(changed).toHaveBeenLastCalledWith("#10B981", "organic");
-    expect(document.querySelector(".rakazo-organic-avatar")).not.toBeNull();
+    expect(document.querySelector(".allora-organic-avatar")).not.toBeNull();
     expect(button("wedge")).toBeDefined();
   });
 
@@ -99,7 +99,7 @@ describe("selectable bot icon sets", () => {
     expect(changed).not.toHaveBeenCalled();
     expect(document.querySelector(`img[src="${photo}"]`)).not.toBeNull();
     await click("ALLORA");
-    expect(changed).toHaveBeenLastCalledWith(DEFAULT_BOT_AVATAR_COLOR, "rakazo");
+    expect(changed).toHaveBeenLastCalledWith(DEFAULT_BOT_AVATAR_COLOR, "allora");
     expect(document.querySelector(`img[src="${photo}"]`)).toBeNull();
   });
 
@@ -111,6 +111,6 @@ describe("selectable bot icon sets", () => {
     expect(changed).toHaveBeenLastCalledWith("#00C972::shape_2", undefined);
     expect(button("Original").getAttribute("aria-selected")).toBe("true");
     await click("ALLORA");
-    expect(changed).toHaveBeenLastCalledWith("#00C972", "rakazo");
+    expect(changed).toHaveBeenLastCalledWith("#00C972", "allora");
   });
 });

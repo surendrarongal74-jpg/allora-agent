@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        For **security vulnerabilities**, email [security@rakazo.com](mailto:security@rakazo.com) — do not use this form. See [SECURITY.md](https://github.com/elie222/rakazo/blob/main/SECURITY.md).
+        For **security vulnerabilities**, email [security@allora.com](mailto:security@allora.com) — do not use this form. See [SECURITY.md](https://github.com/surendrarongal74-jpg/allora-agent/blob/main/SECURITY.md).
 
   - type: textarea
     id: description

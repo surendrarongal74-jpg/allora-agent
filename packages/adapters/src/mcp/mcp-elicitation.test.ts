@@ -2,9 +2,9 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import type { ElicitRequest } from "@modelcontextprotocol/sdk/types.js";
 import { ElicitResultSchema } from "@modelcontextprotocol/sdk/types.js";
-import type { ToolAsk } from "@rakazo/adapter-kit";
-import type { ToolQuestion, ToolQuestionAnswer } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import type { ToolAsk } from "@allora/adapter-kit";
+import type { ToolQuestion, ToolQuestionAnswer } from "@allora/contracts";
+import { deferred } from "@allora/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   McpCallClock,

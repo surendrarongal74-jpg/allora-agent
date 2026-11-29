@@ -5,15 +5,15 @@ import type {
   PaidService,
   PaidServiceCallResult,
   PaidServiceProvider,
-} from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
+} from "@allora/adapter-kit";
+import type { PrismaClient } from "@allora/db";
 import {
   organizationForMember,
   recordModelCreditReceipt,
   recordUsage,
   reserveModelCredits,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/db";
+import { getLogger } from "@allora/logging";
 import { z } from "zod";
 
 /** Hosted calls are billed at the provider's cost plus this share. */

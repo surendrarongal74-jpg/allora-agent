@@ -7,8 +7,8 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import type { CallToolResult, ListToolsResult } from "@modelcontextprotocol/sdk/types.js";
 import { ToolListChangedNotificationSchema } from "@modelcontextprotocol/sdk/types.js";
-import { isLocalhostOrLoopbackIp, MCP_APP_READ_TIMEOUT_MS } from "@rakazo/contracts";
-import { cancelResponseBody } from "@rakazo/core";
+import { isLocalhostOrLoopbackIp, MCP_APP_READ_TIMEOUT_MS } from "@allora/contracts";
+import { cancelResponseBody } from "@allora/core";
 import { Agent } from "undici";
 import { combineSignals } from "../integrations/connector-safety.js";
 import { dispatcherFetch, isNodeFetch } from "../network/undici-fetch.js";
@@ -399,7 +399,7 @@ export class McpSession {
 
   private newClient(): Client {
     const client = createMcpClient(
-      { name: this.clientOptions.name ?? "rakazo", version: this.clientOptions.version ?? "0.1.0" },
+      { name: this.clientOptions.name ?? "allora", version: this.clientOptions.version ?? "0.1.0" },
       this.clientOptions.capabilities ?? {
         capabilities: mcpClientCapabilities(this.clientOptions.elicitation === true),
       },

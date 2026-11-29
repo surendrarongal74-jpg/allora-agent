@@ -1,5 +1,5 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import type { ActionApprovalRule } from "@rakazo/core";
+import type { MessageBlock } from "@allora/contracts";
+import type { ActionApprovalRule } from "@allora/core";
 import {
   BACKGROUND_HELPER_TRIGGER,
   connectorKindFromToolName,
@@ -7,15 +7,15 @@ import {
   inboundRoutinePrompts,
   SITE_SENDING_TOOLS,
   siteAlwaysAllowed,
-} from "@rakazo/core";
-import { sitesInText, urlSite } from "@rakazo/core/egress";
+} from "@allora/core";
+import { sitesInText, urlSite } from "@allora/core/egress";
 import {
   findAutoReviewPreference,
   listApprovalRules,
   readMessageBlocks,
   storedBatchActions,
   storedMessageBlocks,
-} from "@rakazo/db";
+} from "@allora/db";
 import {
   boundDirectApprovalDetails,
   catalogApprovalDetails,

@@ -7,7 +7,7 @@ import type {
   MessageReaction,
   ThreadMessage,
   ThreadSnapshot,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   attachmentMaxBytes,
   attachmentMaxCount,
@@ -15,8 +15,8 @@ import {
   isAttachmentImageMimeType,
   messageTextFits,
   THREAD_MESSAGE_TEXT_MAX_LENGTH,
-} from "@rakazo/contracts";
-import type { ComposerMention } from "@rakazo/core";
+} from "@allora/contracts";
+import type { ComposerMention } from "@allora/core";
 import {
   applyThreadSendReceipt,
   attachmentsForThread,
@@ -26,7 +26,7 @@ import {
   isImageInputConfirmation,
   newClientId,
   resolveComposerSendPlan,
-} from "@rakazo/core";
+} from "@allora/core";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { readSeenRunErrorIds, rememberSeenRunErrorId } from "../../../lib/chat/run-error-storage";

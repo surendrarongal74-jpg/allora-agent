@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import {
   MOBILE_MCP_OAUTH_CALLBACK_URL,
   MOBILE_MEETING_CALENDAR_CALLBACK_URL,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import { describe, expect, it, vi } from "vitest";
 import { redirectSystemPath } from "../../app/+native-intent";
 import { receiveIncomingShare } from "../composer/incoming-share";
@@ -66,7 +66,7 @@ describe("settings sheet", () => {
 
 describe("settings links", () => {
   it.each([true, false])("opens the share target for cold/warm arrivals (%s)", (initial) => {
-    expect(redirectSystemPath({ path: "rakazo://expo-sharing", initial })).toBe("/share");
+    expect(redirectSystemPath({ path: "allora://expo-sharing", initial })).toBe("/share");
   });
   it.each([MOBILE_MCP_OAUTH_CALLBACK_URL, MOBILE_MEETING_CALENDAR_CALLBACK_URL])(
     "keeps the current screen when a browser sign-in returns to %s",
@@ -82,7 +82,7 @@ describe("settings links", () => {
     },
   );
   it("still clears old shares when an MCP sign-in link starts the app", () => {
-    redirectSystemPath({ path: "rakazo://mcp-oauth?code=c&state=mobile-1", initial: true });
+    redirectSystemPath({ path: "allora://mcp-oauth?code=c&state=mobile-1", initial: true });
 
     expect(receiveIncomingShare).toHaveBeenCalledWith(false, true);
   });
@@ -95,41 +95,41 @@ describe("settings links", () => {
   });
 
   it("reads the page from any link form", () => {
-    expect(isSettingsLink("rakazo:///models")).toBe(true);
+    expect(isSettingsLink("allora:///models")).toBe(true);
     // Picker sessions only exist after an in-sheet push, never from a link.
-    expect(isSettingsLink("rakazo:///model-picker")).toBe(false);
-    expect(isSettingsLink("rakazo:///model-connection")).toBe(false);
-    expect(isSettingsLink("rakazo://voice")).toBe(true);
-    expect(isSettingsLink("rakazo:///account?focus=usage")).toBe(true);
-    expect(isSettingsLink("rakazo://integrations/")).toBe(true);
+    expect(isSettingsLink("allora:///model-picker")).toBe(false);
+    expect(isSettingsLink("allora:///model-connection")).toBe(false);
+    expect(isSettingsLink("allora://voice")).toBe(true);
+    expect(isSettingsLink("allora:///account?focus=usage")).toBe(true);
+    expect(isSettingsLink("allora://integrations/")).toBe(true);
     expect(isSettingsLink("/change-password")).toBe(true);
-    expect(isSettingsLink("rakazo:///thread?botId=bot-1")).toBe(false);
-    expect(isSettingsLink("rakazo://group-thread?groupId=group-1")).toBe(false);
+    expect(isSettingsLink("allora:///thread?botId=bot-1")).toBe(false);
+    expect(isSettingsLink("allora://group-thread?groupId=group-1")).toBe(false);
     expect(isSettingsLink("/new")).toBe(false);
     expect(isSettingsLink("/artifacts")).toBe(false);
-    expect(isSettingsLink("rakazo:///artifacts")).toBe(false);
-    expect(isSettingsLink("rakazo://")).toBe(false);
-    expect(isSettingsLink("rakazo:///accounts")).toBe(false);
+    expect(isSettingsLink("allora:///artifacts")).toBe(false);
+    expect(isSettingsLink("allora://")).toBe(false);
+    expect(isSettingsLink("allora:///accounts")).toBe(false);
   });
 
   it("closes the sheet before a link to another screen, and keeps settings links in it", () => {
     const close = vi.fn();
     const unregister = registerSettingsSheet(close);
 
-    expect(redirectSystemPath({ path: "rakazo:///voice", initial: false })).toBe("rakazo:///voice");
-    expect(redirectSystemPath({ path: "rakazo:///account?focus=usage", initial: false })).toBe(
-      "rakazo:///account?focus=usage",
+    expect(redirectSystemPath({ path: "allora:///voice", initial: false })).toBe("allora:///voice");
+    expect(redirectSystemPath({ path: "allora:///account?focus=usage", initial: false })).toBe(
+      "allora:///account?focus=usage",
     );
     expect(close).not.toHaveBeenCalled();
 
-    expect(redirectSystemPath({ path: "rakazo:///thread?botId=bot-1", initial: false })).toBe(
-      "rakazo:///thread?botId=bot-1",
+    expect(redirectSystemPath({ path: "allora:///thread?botId=bot-1", initial: false })).toBe(
+      "allora:///thread?botId=bot-1",
     );
     expect(close).toHaveBeenCalledTimes(1);
-    expect(redirectSystemPath({ path: "rakazo://expo-sharing", initial: true })).toBe("/share");
+    expect(redirectSystemPath({ path: "allora://expo-sharing", initial: true })).toBe("/share");
     expect(close).toHaveBeenCalledTimes(2);
-    expect(redirectSystemPath({ path: "rakazo:///artifacts", initial: false })).toBe(
-      "rakazo:///artifacts",
+    expect(redirectSystemPath({ path: "allora:///artifacts", initial: false })).toBe(
+      "allora:///artifacts",
     );
     expect(close).toHaveBeenCalledTimes(3);
     unregister();
@@ -139,8 +139,8 @@ describe("settings links", () => {
 it("keeps Settings return markers out of incoming links", () => {
   expect(
     redirectSystemPath({
-      path: "rakazo:///space-members?spaceId=space-1&fromSettings=%2Fspaces#members",
+      path: "allora:///space-members?spaceId=space-1&fromSettings=%2Fspaces#members",
       initial: false,
     }),
-  ).toBe("rakazo:///space-members?spaceId=space-1#members");
+  ).toBe("allora:///space-members?spaceId=space-1#members");
 });

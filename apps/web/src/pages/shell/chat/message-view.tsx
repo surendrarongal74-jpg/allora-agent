@@ -1,6 +1,6 @@
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { ChatMarkdown, LinkifiedText, withBlockMentions } from "@rakazo/chat-ui/web";
+import { ChatMarkdown, LinkifiedText, withBlockMentions } from "@allora/chat-ui/web";
 import type {
   BotAvatarSet,
   ComputerReleaseReason,
@@ -8,11 +8,11 @@ import type {
   MessageBlock,
   MessageReaction,
   ThreadMessage,
-} from "@rakazo/contracts";
-import { consecutiveImageRun } from "@rakazo/contracts";
-import type { ChildBotBlock, PeerExchange } from "@rakazo/core";
-import { isPeerReceiptBlocks, isToolActivityBlock, otherAuthor } from "@rakazo/core";
-import { BotAvatar, cn, resolvePersonaColorDef } from "@rakazo/ui-web";
+} from "@allora/contracts";
+import { consecutiveImageRun } from "@allora/contracts";
+import type { ChildBotBlock, PeerExchange } from "@allora/core";
+import { isPeerReceiptBlocks, isToolActivityBlock, otherAuthor } from "@allora/core";
+import { BotAvatar, cn, resolvePersonaColorDef } from "@allora/ui-web";
 import { UserRound } from "lucide-react";
 import { memo, useCallback, useMemo } from "react";
 import { CollaborationMarker } from "../../../components/ai/CollaborationMarker";

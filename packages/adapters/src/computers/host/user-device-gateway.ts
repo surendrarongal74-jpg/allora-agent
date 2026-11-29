@@ -2,11 +2,11 @@ import { createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } from
 import type { IncomingMessage } from "node:http";
 import { networkInterfaces } from "node:os";
 import type { Duplex } from "node:stream";
-import type { UserDeviceSummary } from "@rakazo/contracts";
-import { USER_DEVICE_CONNECT_PATH } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { recordSecurityEvent, runAsSystem } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { UserDeviceSummary } from "@allora/contracts";
+import { USER_DEVICE_CONNECT_PATH } from "@allora/contracts";
+import type { PrismaClient } from "@allora/db";
+import { recordSecurityEvent, runAsSystem } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import { WebSocketServer } from "ws";
 import { z } from "zod";
 import type { HostComputerFrame, HostComputerRequest } from "./host-computer-protocol.js";
@@ -61,7 +61,7 @@ export function userDeviceBearer(header: string | null | undefined): string | nu
 
 /** API and worker share ENCRYPTION_KEY; forwarding uses a key derived from it for this purpose only. */
 export function userDeviceForwardSecret(encryptionKey: string): string {
-  return createHmac("sha256", encryptionKey).update("rakazo:user-device-forward:v1").digest("hex");
+  return createHmac("sha256", encryptionKey).update("allora:user-device-forward:v1").digest("hex");
 }
 
 export function validUserDeviceForwardSecret(expected: string, header: string | null | undefined) {

@@ -1,13 +1,13 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
+import type { AdapterContext } from "@allora/adapter-kit";
 import {
   destroyBot,
   forgetPageShareSecrets,
   removeAgentHome,
   removeDeletedBotsFromLegacyTeamHome,
   toComputerRef,
-} from "@rakazo/adapters";
-import { requestDeadline } from "@rakazo/core";
-import type { HeldLease, Prisma, ThreadEvents } from "@rakazo/db";
+} from "@allora/adapters";
+import { requestDeadline } from "@allora/core";
+import type { HeldLease, Prisma, ThreadEvents } from "@allora/db";
 import {
   assertLeaseHeld,
   assertNoOwnedOrganizationWithMembers,
@@ -33,8 +33,8 @@ import {
   setOrganizationDeletionLease,
   withLease,
   withTransactionRetry,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/db";
+import { getLogger } from "@allora/logging";
 import type { BillingService } from "../billing/billing.js";
 import type { SpaceDeletionDeps } from "../spaces/space-deletion.js";
 import { disconnectMeetingCalendarsForDeletion } from "../spaces/space-deletion.js";

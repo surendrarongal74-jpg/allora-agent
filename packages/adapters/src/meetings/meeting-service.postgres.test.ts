@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { createAdapterContext } from "@rakazo/adapter-kit";
-import { createDb, createThreadEvents, runAsSystem, runAsTenant } from "@rakazo/db";
+import { createAdapterContext } from "@allora/adapter-kit";
+import { createDb, createThreadEvents, runAsSystem, runAsTenant } from "@allora/db";
 import { describe, expect, it, vi } from "vitest";
 import { MeetingEmulator } from "../providers/meeting/emulator/meeting-emulator.js";
 import { GraphileJobPublisher } from "../runs/wakeups/wakeup.js";

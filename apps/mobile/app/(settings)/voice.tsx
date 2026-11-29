@@ -5,7 +5,7 @@ import type {
   VoiceInfo,
   VoiceModelInfo,
   VoiceStatus,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   DEFAULT_COMPATIBLE_STT_MODEL,
   DEFAULT_COMPATIBLE_TTS_MODEL,
@@ -13,9 +13,9 @@ import {
   OPENAI_COMPATIBLE_PROVIDER_ID,
   savedVoiceTranscriptionVocabulary,
   voiceConnectionForm,
-} from "@rakazo/contracts";
-import { fetchFresh, writeSaved } from "@rakazo/core/query";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@allora/contracts";
+import { fetchFresh, writeSaved } from "@allora/core/query";
+import { bestEffort } from "@allora/logging/best-effort";
 import { isCancelledError } from "@tanstack/react-query";
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";

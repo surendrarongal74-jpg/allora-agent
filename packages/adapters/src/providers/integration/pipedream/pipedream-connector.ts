@@ -6,10 +6,10 @@ import type {
   ConnectorEvent,
   ConnectorTool,
   ManagedConnectorProvider,
-} from "@rakazo/adapter-kit";
-import { readResponseWithin } from "@rakazo/core";
-import { isVitestRuntime } from "@rakazo/core/node/test-runtime";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/adapter-kit";
+import { readResponseWithin } from "@allora/core";
+import { isVitestRuntime } from "@allora/core/node/test-runtime";
+import { getLogger } from "@allora/logging";
 import { catalogToolPrefix } from "../../../approvals/approval-effect.js";
 import {
   connectorAccountRoute,

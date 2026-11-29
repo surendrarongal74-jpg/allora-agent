@@ -5,10 +5,10 @@ import type {
   ComputerMode,
   ModelCatalogEntry,
   ThinkingLevel,
-} from "@rakazo/contracts";
-import { BOT_NAME_MAX_LENGTH, isBuiltinToolName, resolveBotAvatarSet } from "@rakazo/contracts";
-import { botModelState, modelOptionKey } from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
+} from "@allora/contracts";
+import { BOT_NAME_MAX_LENGTH, isBuiltinToolName, resolveBotAvatarSet } from "@allora/contracts";
+import { botModelState, modelOptionKey } from "@allora/core";
+import { localizeModelEntry } from "@allora/i18n/model-provider";
 import {
   Button,
   DropdownMenu,
@@ -17,7 +17,7 @@ import {
   DropdownMenuTrigger,
   Input,
   SectionHeading,
-} from "@rakazo/ui-web";
+} from "@allora/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronLeft, ChevronRight, MoreHorizontal, Plus, X } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";

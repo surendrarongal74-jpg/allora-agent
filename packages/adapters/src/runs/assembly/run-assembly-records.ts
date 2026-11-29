@@ -1,6 +1,6 @@
-import type { SemanticMemoryProvider } from "@rakazo/adapter-kit";
-import { hasLab, resolveLabs } from "@rakazo/contracts";
-import { BACKGROUND_HELPER_TRIGGER, isMessagingChannelRun, messagingChannelId } from "@rakazo/core";
+import type { SemanticMemoryProvider } from "@allora/adapter-kit";
+import { hasLab, resolveLabs } from "@allora/contracts";
+import { BACKGROUND_HELPER_TRIGGER, isMessagingChannelRun, messagingChannelId } from "@allora/core";
 import {
   effectiveMemoryScope,
   expireRunToolQuestions,
@@ -8,8 +8,8 @@ import {
   loadRunTurnState,
   readMessageBlocks,
   teamChatRunFromOwner,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@allora/db";
+import { bestEffort } from "@allora/logging";
 import { cloudAgentForActor } from "../../cloud-agents/cloud-agent-service.js";
 import { screenLeaseIdForRun } from "../../computers/computer-lifecycle.js";
 import {

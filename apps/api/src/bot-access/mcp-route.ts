@@ -1,6 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
-import type { PublicTask } from "@rakazo/contracts";
+import type { PublicTask } from "@allora/contracts";
 import type { Hono } from "hono";
 import { requestBodyLimit } from "../http/request-body-limit.js";
 import type { BotAccess, KeyCaller } from "./bot-access.js";
@@ -33,7 +33,7 @@ async function answer(run: () => Promise<Record<string, unknown>>): Promise<Tool
 
 /** Builds a server for one request: the protocol keeps no session, so any instance answers. */
 function mcpServer(access: BotAccess, caller: KeyCaller, signal: AbortSignal) {
-  const server = new McpServer({ name: "rakazo", version: "1.0.0" });
+  const server = new McpServer({ name: "allora", version: "1.0.0" });
   const wait = (
     started: Parameters<BotAccess["waitForTask"]>[1],
     seconds = DEFAULT_TOOL_WAIT_SECONDS,
@@ -82,7 +82,7 @@ export function mountMcpRoute(app: Hono, access: BotAccess) {
         { jsonrpc: "2.0", error: { code: -32001, message: failure.message }, id: null },
         failure.status as 401,
         {
-          ...(failure.status === 401 ? { "www-authenticate": 'Bearer realm="rakazo"' } : {}),
+          ...(failure.status === 401 ? { "www-authenticate": 'Bearer realm="allora"' } : {}),
           ...(failure.retryAfterSeconds
             ? { "retry-after": String(failure.retryAfterSeconds) }
             : {}),

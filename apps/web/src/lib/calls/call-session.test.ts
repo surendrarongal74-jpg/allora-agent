@@ -1,15 +1,15 @@
 import { ORPCError } from "@orpc/client";
-import type { ProductEvent, ThreadMessage, ThreadSnapshot } from "@rakazo/contracts";
-import type * as CoreModule from "@rakazo/core";
+import type { ProductEvent, ThreadMessage, ThreadSnapshot } from "@allora/contracts";
+import type * as CoreModule from "@allora/core";
 import {
   callIdFromClientNonce,
   groupVoiceChats,
   INTERIM_BARGE_IN_MS,
   reduceThreadSnapshot,
   runThreadSubscription,
-} from "@rakazo/core";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+} from "@allora/core";
+import type { Deferred } from "@allora/core/test-async";
+import { deferred } from "@allora/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { recheckSessionOnUnauthorized, rpc } from "../query/rpc.js";
 import { pickUp } from "./call-pickup.js";
@@ -22,7 +22,7 @@ vi.mock("@lingui/core/macro", () => ({
   t: (strings: TemplateStringsArray, ...values: unknown[]) => String.raw(strings, ...values),
 }));
 
-vi.mock("@rakazo/core", async (importOriginal) => ({
+vi.mock("@allora/core", async (importOriginal) => ({
   ...(await importOriginal<typeof CoreModule>()),
   runThreadSubscription: vi.fn(async () => undefined),
 }));
@@ -197,7 +197,7 @@ describe("call session", () => {
     "keeps live call work after overlapping recovery snapshots %s of the stream",
     async (position) => {
       const actual = await vi.importActual<{ runThreadSubscription: typeof runThreadSubscription }>(
-        "@rakazo/core",
+        "@allora/core",
       );
       vi.mocked(runThreadSubscription).mockImplementationOnce(actual.runThreadSubscription);
       const first = eventStream();

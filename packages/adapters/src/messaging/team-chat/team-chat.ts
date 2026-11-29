@@ -1,27 +1,27 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
+import type { JobPublisher } from "@allora/adapter-kit";
 import {
   messagingReplyJob,
   teamChatAmbientJob,
   teamChatEngageJob,
   teamChatEngageJobKey,
-} from "@rakazo/adapter-kit";
-import type { AutomatedSenderPolicies } from "@rakazo/contracts";
-import { ATTACHMENT_MAX_COUNT, AutomatedSenderPoliciesSchema } from "@rakazo/contracts";
+} from "@allora/adapter-kit";
+import type { AutomatedSenderPolicies } from "@allora/contracts";
+import { ATTACHMENT_MAX_COUNT, AutomatedSenderPoliciesSchema } from "@allora/contracts";
 import {
   messageBlockForArtifact,
   promptTextForAttachments,
   teamChatAmbientPrompt,
   teamChatPrompt,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@allora/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@allora/db";
 import {
   runAsSystem,
   SendClaimLostError,
   SpaceDeletionInProgressError,
   storedMessageBlocks,
   teamChatRunClientNonce,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/db";
+import { getLogger } from "@allora/logging";
 import { wakeRun } from "../../runs/wakeups/wake-run.js";
 import {
   inboundDeliveryClientNonce,

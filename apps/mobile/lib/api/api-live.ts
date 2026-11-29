@@ -1,13 +1,13 @@
-import type { IncomingBotCall } from "@rakazo/contracts";
-import { IncomingBotCallSchema, SpaceChangeKind } from "@rakazo/contracts";
+import type { IncomingBotCall } from "@allora/contracts";
+import { IncomingBotCallSchema, SpaceChangeKind } from "@allora/contracts";
 import {
   cancelResponseBody,
   displayIdentityEvent,
   IDLE_TIMEOUT_MS,
   isServerUnreachable,
   isUnreachableStatus,
-} from "@rakazo/core";
-import { identityLabels } from "@rakazo/i18n/identity-display";
+} from "@allora/core";
+import { identityLabels } from "@allora/i18n/identity-display";
 import {
   beginMobileAvatarFeed,
   mobileLogoAvatarActivity,
@@ -129,7 +129,7 @@ async function subscribeRpcEvents(
       headers: {
         "content-type": "application/json",
         accept: "text/event-stream",
-        origin: "rakazo://",
+        origin: "allora://",
         ...context.headers,
       },
       body: JSON.stringify({ json: input }),

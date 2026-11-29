@@ -1,4 +1,4 @@
-import { isRecord } from "@rakazo/core";
+import { isRecord } from "@allora/core";
 export interface NumericSummary {
   count: number;
   min: number;

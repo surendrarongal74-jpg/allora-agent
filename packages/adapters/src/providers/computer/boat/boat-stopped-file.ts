@@ -1,12 +1,12 @@
-import { SandboxFileTooLargeError } from "@rakazo/adapter-kit";
+import { SandboxFileTooLargeError } from "@allora/adapter-kit";
 import {
   anySignal,
   cancelResponseBody,
   deadlineSignal,
   ResponseTooLargeError,
   readResponseWithin,
-} from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/core";
+import { getLogger } from "@allora/logging";
 import type { BoatSandboxSdk } from "./boat-client.js";
 import { BoatApiError } from "./boat-errors.js";
 

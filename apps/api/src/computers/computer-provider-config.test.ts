@@ -1,11 +1,11 @@
-import type { BackgroundJob, SandboxProvider } from "@rakazo/adapter-kit";
+import type { BackgroundJob, SandboxProvider } from "@allora/adapter-kit";
 import {
   computerProviderDescriptors,
   recordSecretCleanup,
   retrySecretCleanup,
   secretCleanupJobKey,
-} from "@rakazo/adapters";
-import type { PrismaClient } from "@rakazo/db";
+} from "@allora/adapters";
+import type { PrismaClient } from "@allora/db";
 import { describe, expect, it, vi } from "vitest";
 import {
   effectiveSandboxProvider,

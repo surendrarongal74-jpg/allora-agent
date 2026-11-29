@@ -1,6 +1,6 @@
-import type { Bot, ChatAlert, ProductEvent } from "@rakazo/contracts";
-import { chatAlertNeedsAttention } from "@rakazo/contracts";
-import { chatSnoozed } from "@rakazo/core";
+import type { Bot, ChatAlert, ProductEvent } from "@allora/contracts";
+import { chatAlertNeedsAttention } from "@allora/contracts";
+import { chatSnoozed } from "@allora/core";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useRef } from "react";
 import { computerUpdates } from "../../lib/computers/computer-updates";

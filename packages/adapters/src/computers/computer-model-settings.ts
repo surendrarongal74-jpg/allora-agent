@@ -1,9 +1,9 @@
-import type { AgentRunModel } from "@rakazo/adapter-kit";
-import { isModelCredentialRejected } from "@rakazo/adapter-kit";
-import { modelRoleConnectionId } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { appliedModelRole } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AgentRunModel } from "@allora/adapter-kit";
+import { isModelCredentialRejected } from "@allora/adapter-kit";
+import { modelRoleConnectionId } from "@allora/contracts";
+import type { PrismaClient } from "@allora/db";
+import { appliedModelRole } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import {
   PINNED_PROVIDER_NOT_CONNECTED,
   UNKNOWN_PROVIDER_MODEL,

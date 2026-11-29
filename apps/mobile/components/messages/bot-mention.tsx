@@ -1,7 +1,7 @@
-import type { BotAvatarSet } from "@rakazo/contracts";
-import type { ChildBotBlock } from "@rakazo/core";
-import { resolvePersonaColorDef } from "@rakazo/core";
-import type { ColorTokens } from "@rakazo/ui-tokens";
+import type { BotAvatarSet } from "@allora/contracts";
+import type { ChildBotBlock } from "@allora/core";
+import { resolvePersonaColorDef } from "@allora/core";
+import type { ColorTokens } from "@allora/ui-tokens";
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
 import { MessageMentionsContext } from "../../lib/messages/message-mentions";

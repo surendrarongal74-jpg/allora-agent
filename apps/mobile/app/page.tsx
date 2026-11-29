@@ -1,14 +1,14 @@
 import { useLingui } from "@lingui/react/macro";
-import { useNativeLinkConfirm } from "@rakazo/chat-ui/native";
-import type { PageDetail } from "@rakazo/contracts";
+import { useNativeLinkConfirm } from "@allora/chat-ui/native";
+import type { PageDetail } from "@allora/contracts";
 import {
   pageCopyRequest,
   pageCopyResult,
   pageLinkRequest,
   pageReplyText,
   pageStateRequest,
-} from "@rakazo/core";
-import { webTokensForAppearance } from "@rakazo/ui-tokens";
+} from "@allora/core";
+import { webTokensForAppearance } from "@allora/ui-tokens";
 import * as Clipboard from "expo-clipboard";
 import { useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -104,7 +104,7 @@ export default function PageScreen() {
       }
       if (!pageActionAllowed(tappedAt.current, Date.now())) return;
       const message = pageMessage(data) as { type?: unknown; text?: unknown } | null;
-      const reply = message?.type === "rakazo-page:reply" ? pageReplyText(message.text) : null;
+      const reply = message?.type === "allora-page:reply" ? pageReplyText(message.text) : null;
       const page = loaded.status === "ready" ? loaded.page : null;
       const chat = reply && page ? pageChat(page) : null;
       const url = pageLinkRequest(message);

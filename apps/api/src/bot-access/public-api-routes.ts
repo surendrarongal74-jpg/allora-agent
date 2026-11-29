@@ -1,8 +1,8 @@
-import { taskCallbackRootKey } from "@rakazo/adapters";
-import type { PublicTask } from "@rakazo/contracts";
-import { CreateTaskInputSchema, TaskMessageInputSchema } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import { taskCallbackRootKey } from "@allora/adapters";
+import type { PublicTask } from "@allora/contracts";
+import { CreateTaskInputSchema, TaskMessageInputSchema } from "@allora/contracts";
+import { ClientError } from "@allora/core";
+import { getLogger } from "@allora/logging";
 import type { Context, Hono } from "hono";
 import type * as z from "zod";
 import { requestBodyLimit } from "../http/request-body-limit.js";
@@ -64,7 +64,7 @@ function withCaller(
       };
     }
     return c.json(answer.body, answer.status as 400, {
-      ...(answer.status === 401 ? { "www-authenticate": 'Bearer realm="rakazo"' } : {}),
+      ...(answer.status === 401 ? { "www-authenticate": 'Bearer realm="allora"' } : {}),
       ...(answer.retryAfterSeconds ? { "retry-after": String(answer.retryAfterSeconds) } : {}),
     });
   };
@@ -156,7 +156,7 @@ export function mountPublicApiRoutes(app: Hono, access: BotAccess) {
       access.assertCanFollow(caller);
       const started = await access.createTask(caller, { bot: request.model, text });
       const created = Math.floor(Date.now() / 1000);
-      const headers = { "x-rakazo-task-id": started.task.id };
+      const headers = { "x-allora-task-id": started.task.id };
       if (!request.stream) {
         // Past this, the answer so far is returned; the task goes on and the chat shows the rest.
         const task = await access.waitForTask(

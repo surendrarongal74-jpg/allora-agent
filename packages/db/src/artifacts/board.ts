@@ -1,10 +1,10 @@
-import type { Board, Ticket, TicketComment, TicketPriority, TicketStatus } from "@rakazo/contracts";
+import type { Board, Ticket, TicketComment, TicketPriority, TicketStatus } from "@allora/contracts";
 import {
   parseTicketRef,
   TicketPrioritySchema,
   TicketStatusSchema,
   ticketRef,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import type {
   Board as BoardRow,
   Prisma,

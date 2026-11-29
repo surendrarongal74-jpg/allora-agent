@@ -3,15 +3,15 @@ const path = require("node:path");
 const { IOSConfig, withAppDelegate, withXcodeProject } = require("expo/config-plugins");
 const { addPbxGroupWithOwnFiles } = require("./pbx-group");
 
-const TARGET = "RakazoWatch";
-const COMPLICATIONS = "RakazoWatchComplications";
+const TARGET = "AlloraWatch";
+const COMPLICATIONS = "AlloraWatchComplications";
 const WATCH = path.join(__dirname, "..", "ios-watch");
 const COMPLICATION_SOURCES = path.join(__dirname, "..", "ios-watch-complications");
 const RELAY = path.join(__dirname, "..", "native", "watch");
 const SHARED = "WatchExchange.swift";
 /** Read by both the watch app and its complications. */
 const SHELF = "WatchShelf.swift";
-const WATCH_FILES = ["RakazoWatch.swift", "WatchVoice.swift", SHELF];
+const WATCH_FILES = ["AlloraWatch.swift", "WatchVoice.swift", SHELF];
 
 function withAppleWatch(config) {
   config = withAppDelegate(config, (config) => {
@@ -127,7 +127,7 @@ function addComplicationTarget(project, root, watchUuid, watchBundleIdentifier, 
     project.addBuildPhase([], "PBXFrameworksBuildPhase", "Frameworks", uuid);
     project.addBuildPhase([], "PBXResourcesBuildPhase", "Resources", uuid);
   }
-  for (const filepath of ["RakazoComplications.swift", SHELF]) {
+  for (const filepath of ["AlloraComplications.swift", SHELF]) {
     IOSConfig.XcodeUtils.addBuildSourceFileToGroup({
       filepath,
       groupName: COMPLICATIONS,

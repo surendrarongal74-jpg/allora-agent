@@ -1,7 +1,7 @@
 import type { ModelsSimpleStreamOptions } from "@earendil-works/pi-ai";
-import type { AgentRunModel } from "@rakazo/adapter-kit";
-import type { ModelRoutingField } from "@rakazo/contracts";
-import { modelRoutingId } from "@rakazo/contracts";
+import type { AgentRunModel } from "@allora/adapter-kit";
+import type { ModelRoutingField } from "@allora/contracts";
+import { modelRoutingId } from "@allora/contracts";
 
 export const CLOUDFLARE_AI_GATEWAY_PROVIDER_ID = "cloudflare-ai-gateway";
 

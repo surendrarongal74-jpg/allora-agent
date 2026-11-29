@@ -8,7 +8,7 @@ import type {
   AgentRuntime,
   AgentRuntimeEvent,
   ConnectorTool,
-} from "@rakazo/adapter-kit";
+} from "@allora/adapter-kit";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { approvalPausedToolResult } from "../../approvals/approval-effect.js";
 import { buildApprovalContinuation } from "../../runs/lifecycle/run-effects.js";
@@ -113,7 +113,7 @@ function promptText(index = -1) {
 const allowed = async () => undefined;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), "rakazo-acp-test-"));
+  dir = mkdtempSync(join(tmpdir(), "allora-acp-test-"));
   recordFile = join(dir, "record.jsonl");
 });
 
@@ -163,7 +163,7 @@ describe("acpAgentRuntime", () => {
 
   it("gives the agent ALLORA's instructions and only the allowlisted environment", async () => {
     vi.stubEnv("OPENROUTER_API_KEY", "sk-fake-openrouter-key");
-    vi.stubEnv("DATABASE_URL", "postgres://user:fake-password@db.example.invalid/rakazo");
+    vi.stubEnv("DATABASE_URL", "postgres://user:fake-password@db.example.invalid/allora");
     const runtime = acpAgentRuntime(fallback, descriptor(), { accessCheck: allowed });
 
     await collect(runtime, request());
@@ -172,7 +172,7 @@ describe("acpAgentRuntime", () => {
       argv: string[];
       env: Record<string, string>;
     };
-    expect(start.argv.slice(1)).toEqual(["You are Pip.", "rakazo"]);
+    expect(start.argv.slice(1)).toEqual(["You are Pip.", "allora"]);
     expect(start.env.PATH).toBe(process.env.PATH);
     expect(start.env.OPENROUTER_API_KEY).toBeUndefined();
     expect(start.env.DATABASE_URL).toBeUndefined();
@@ -459,7 +459,7 @@ describe("acpAgentRuntime", () => {
     await collect(runtime, request({ threadId }));
     await collect(runtime, request({ threadId, prompt: "again" }));
 
-    const meta = { fake: { instructions: "You are Pip.", toolServer: "rakazo" } };
+    const meta = { fake: { instructions: "You are Pip.", toolServer: "allora" } };
     expect(requests("session/new")[0]?.params).toMatchObject({ _meta: meta });
     expect(requests("session/resume")[0]?.params).toMatchObject({ _meta: meta });
   });
@@ -493,7 +493,7 @@ describe("acpAgentRuntime", () => {
   });
 
   it("says when the agent CLI is not installed", async () => {
-    const runtime = acpAgentRuntime(fallback, descriptor({ command: "rakazo-no-such-agent-cli" }), {
+    const runtime = acpAgentRuntime(fallback, descriptor({ command: "allora-no-such-agent-cli" }), {
       accessCheck: allowed,
     });
 

@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ProviderSettingsField } from "@rakazo/contracts";
-import type { SettingsFieldProblem } from "@rakazo/core";
+import type { ProviderSettingsField } from "@allora/contracts";
+import type { SettingsFieldProblem } from "@allora/core";
 import {
   initialSettingsValues,
   keepsSavedSecrets,
@@ -8,7 +8,7 @@ import {
   settingsFormReady,
   settingsSubmission,
   visibleSettingsFields,
-} from "@rakazo/core";
+} from "@allora/core";
 import {
   Button,
   Collapsible,
@@ -22,7 +22,7 @@ import {
   Switch,
   ToggleGroup,
   ToggleGroupItem,
-} from "@rakazo/ui-web";
+} from "@allora/ui-web";
 import { ChevronDownIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useId, useState } from "react";
@@ -50,7 +50,7 @@ function useFieldText() {
     "MCP endpoint": t`MCP endpoint`,
     Medium: t`Medium`,
     "Organization API key": t`Organization API key`,
-    "rakazo-shared and IDs starting with bot- are reserved for ALLORA.": t`rakazo-shared and IDs starting with bot- are reserved for ALLORA.`,
+    "allora-shared and IDs starting with bot- are reserved for ALLORA.": t`allora-shared and IDs starting with bot- are reserved for ALLORA.`,
     "Recall and write": t`Recall and write`,
     "Recall automatically": t`Recall automatically`,
     "Recall depth": t`Recall depth`,

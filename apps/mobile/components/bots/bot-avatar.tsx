@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { BotAvatarSet } from "@rakazo/contracts";
-import type { AvatarEyes, AvatarMotionMode, LogoAvatarActivity } from "@rakazo/core";
+import type { BotAvatarSet } from "@allora/contracts";
+import type { AvatarEyes, AvatarMotionMode, LogoAvatarActivity } from "@allora/core";
 import {
   AVATAR_LID_CLOSE,
   AVATAR_MOTION_UNITS,
@@ -25,7 +25,7 @@ import {
   SHIPPED_BOT_AVATAR_EYES,
   SHIPPED_BOT_AVATAR_VIEWBOX,
   usesLogoAvatar,
-} from "@rakazo/core";
+} from "@allora/core";
 import { memo, useSyncExternalStore } from "react";
 import { Image, Pressable, View } from "react-native";
 import Animated, {
@@ -133,12 +133,12 @@ export interface BotAvatarProps {
 /** Missing set metadata deliberately preserves every existing avatar. */
 export const BotAvatar = memo(function BotAvatar(props: BotAvatarProps) {
   if (usesLogoAvatar(props)) {
-    return <RakazoBotAvatar {...props} />;
+    return <AlloraBotAvatar {...props} />;
   }
   return <LegacyBotAvatar {...props} />;
 });
 
-function RakazoBotAvatar({
+function AlloraBotAvatar({
   color,
   identity,
   size = 54,
@@ -155,7 +155,7 @@ function RakazoBotAvatar({
     (): LogoAvatarActivity => "idle",
   );
   const resolved = botAvatarActivity(
-    { color, avatarSet: "rakazo" },
+    { color, avatarSet: "allora" },
     activity ??
       (composing && (liveActivity === "working" || liveActivity === "idle")
         ? "writing"

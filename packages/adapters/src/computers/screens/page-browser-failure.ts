@@ -1,5 +1,5 @@
-import type { AdapterContext, ComputerRef, PageBrowserCommand } from "@rakazo/adapter-kit";
-import { getLogger } from "@rakazo/logging";
+import type { AdapterContext, ComputerRef, PageBrowserCommand } from "@allora/adapter-kit";
+import { getLogger } from "@allora/logging";
 import {
   COMPUTER_SCREEN_UNAVAILABLE,
   PAGE_BROWSER_INTERRUPTED,

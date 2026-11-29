@@ -1,8 +1,8 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import type { Actor, ModelCredential } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { comparePreferenceOrder, newestModelCredentialOrder } from "@rakazo/db";
+import type { SecretStore } from "@allora/adapter-kit";
+import { SecretStoreUnavailableError } from "@allora/adapter-kit";
+import type { Actor, ModelCredential } from "@allora/contracts";
+import type { PrismaClient } from "@allora/db";
+import { comparePreferenceOrder, newestModelCredentialOrder } from "@allora/db";
 import { modelCredentialDto } from "./model-connect.js";
 import { modelProviderAllowed, modelProviderAllowlist } from "./model-provider-allowlist.js";
 import { resolveMemberMainModel } from "./model-roles.js";

@@ -26,7 +26,7 @@ import {
   VaultRetryError,
   validateBotModelChange,
   wakeRun,
-} from "@rakazo/adapters";
+} from "@allora/adapters";
 import type {
   Actor,
   Bot,
@@ -36,7 +36,7 @@ import type {
   VaultImportReason,
   VaultImportResult,
   VaultPutInput,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   BotSecretAuth,
   botInboundPath,
@@ -46,9 +46,9 @@ import {
   VaultPolicy,
   vaultImportLogin,
   vaultImportOrigin,
-} from "@rakazo/contracts";
-import { ClientError, displayName } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@allora/contracts";
+import { ClientError, displayName } from "@allora/core";
+import type { Prisma } from "@allora/db";
 import {
   botProfileLabelsChanged,
   commitBotUpdate,
@@ -58,8 +58,8 @@ import {
   restoreBotUnderComputerQuota,
   settingsTarget,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/db";
+import { getLogger } from "@allora/logging";
 import { managedAppCatalog } from "../account/onboarding.js";
 import { requireIdentityConfirmation } from "../auth/identity-confirmation.js";
 import type { AgentImportServices } from "../bots/agent-import.js";

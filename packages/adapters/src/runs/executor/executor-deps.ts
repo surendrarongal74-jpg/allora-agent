@@ -17,9 +17,9 @@ import type {
   SecretStore,
   TransactionalEmailProvider,
   WebProvider,
-} from "@rakazo/adapter-kit";
-import type { LabFeature } from "@rakazo/contracts";
-import type { PrismaClient, RunLease, ThreadEvents } from "@rakazo/db";
+} from "@allora/adapter-kit";
+import type { LabFeature } from "@allora/contracts";
+import type { PrismaClient, RunLease, ThreadEvents } from "@allora/db";
 import type {
   CloudAgentConnection,
   UserCloudAgents,

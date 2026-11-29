@@ -1,12 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useListSearch } from "@rakazo/chat-ui/hooks";
-import type { ChatModelChoice, ModelMark } from "@rakazo/core";
+import { useListSearch } from "@allora/chat-ui/hooks";
+import type { ChatModelChoice, ModelMark } from "@allora/core";
 import {
   collapseOlderModels,
   groupModelChoices,
   modelChoiceSearchText,
   modelMark,
-} from "@rakazo/core";
+} from "@allora/core";
 import {
   Command,
   CommandEmpty,
@@ -20,7 +20,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@rakazo/ui-web";
+} from "@allora/ui-web";
 import { ChevronDownIcon, ChevronRightIcon, PlusIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useId, useMemo, useState } from "react";

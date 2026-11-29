@@ -1,9 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import { PageIcon } from "@rakazo/chat-ui/web";
-import type { PageSectionAnchor, PageState } from "@rakazo/contracts";
-import { PAGE_TITLE_MAX_LENGTH } from "@rakazo/contracts";
-import { cn, Dialog, DialogClose, DialogContent, DialogTitle } from "@rakazo/ui-web";
+import { useTimeout } from "@allora/chat-ui/hooks";
+import { PageIcon } from "@allora/chat-ui/web";
+import type { PageSectionAnchor, PageState } from "@allora/contracts";
+import { PAGE_TITLE_MAX_LENGTH } from "@allora/contracts";
+import { cn, Dialog, DialogClose, DialogContent, DialogTitle } from "@allora/ui-web";
 import { Pencil, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { useCallback, useRef, useState } from "react";

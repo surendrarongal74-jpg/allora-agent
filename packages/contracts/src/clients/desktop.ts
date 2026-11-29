@@ -23,7 +23,7 @@ export interface DesktopUpdateState {
   checkedAt: string | null;
 }
 
-export interface RakazoDesktopUpdate {
+export interface AlloraDesktopUpdate {
   state: () => Promise<DesktopUpdateState>;
   check: () => Promise<DesktopUpdateState>;
   download: () => Promise<DesktopUpdateState>;
@@ -31,7 +31,7 @@ export interface RakazoDesktopUpdate {
   install: () => Promise<DesktopUpdateState>;
 }
 
-export interface RakazoDesktopOAuthCallback {
+export interface AlloraDesktopOAuthCallback {
   code: string;
   state?: string;
 }
@@ -40,17 +40,17 @@ export interface RakazoDesktopOAuthCallback {
  * A per-server MCP sign-in window is named this prefix plus its server id, so
  * the desktop shell can give it that server's own browser session.
  */
-export const MCP_SIGNIN_WINDOW_PREFIX = "rakazo-mcp-signin:";
+export const MCP_SIGNIN_WINDOW_PREFIX = "allora-mcp-signin:";
 
 /** A code the app's own MCP callback page carried, captured before that page loads. */
-export interface RakazoDesktopMcpOAuthCallback {
+export interface AlloraDesktopMcpOAuthCallback {
   serverId: string;
   /** Null when the provider refused or the user declined. */
   code: string | null;
   state: string;
 }
 
-export interface RakazoDesktopDevice {
+export interface AlloraDesktopDevice {
   /** Null until paired. */
   deviceId: string | null;
   name: string;
@@ -62,7 +62,7 @@ export interface RakazoDesktopDevice {
  * `result` carries the session's whole text so far, `error` a Web Speech error code,
  * and `end` always comes last.
  */
-export type RakazoDesktopSpeechEvent =
+export type AlloraDesktopSpeechEvent =
   | { session: number; type: "result"; text: string }
   | { session: number; type: "error"; error: string }
   | { session: number; type: "end" };
@@ -90,7 +90,7 @@ export function isDesktopMenuCommand(value: unknown): value is DesktopMenuComman
   return (DESKTOP_MENU_COMMANDS as readonly unknown[]).includes(value);
 }
 
-export interface RakazoDesktop {
+export interface AlloraDesktop {
   /** Optional for older desktop releases. Returns false when the native write is refused. */
   clipboard?: {
     writeText: (text: string) => Promise<boolean>;
@@ -109,9 +109,9 @@ export interface RakazoDesktop {
   /** Optional for compatibility with older desktop releases. */
   device?: {
     /** Null when the app shows its own local server. */
-    state: () => Promise<RakazoDesktopDevice | null>;
+    state: () => Promise<AlloraDesktopDevice | null>;
     /** Turning it on asks with a native prompt the page cannot answer. */
-    setAllowed: (allowed: boolean) => Promise<RakazoDesktopDevice | null>;
+    setAllowed: (allowed: boolean) => Promise<AlloraDesktopDevice | null>;
   };
   /** Absent on older desktop releases, whose menus carry no app commands. */
   menu?: {
@@ -151,7 +151,7 @@ export interface RakazoDesktop {
     /** Ends the utterance: its final text and `end` still arrive. */
     stop: (session: number) => Promise<void>;
     abort: (session: number) => Promise<void>;
-    onEvent: (listener: (event: RakazoDesktopSpeechEvent) => void) => () => void;
+    onEvent: (listener: (event: AlloraDesktopSpeechEvent) => void) => () => void;
   };
   /**
    * The browser each MCP server signs in through. Every server gets its own
@@ -165,7 +165,7 @@ export interface RakazoDesktop {
      * Codes captured from that browser's redirect to the app callback, which has
      * no app session of its own. Returns an unsubscribe function.
      */
-    onOAuthCallback: (listener: (callback: RakazoDesktopMcpOAuthCallback) => void) => () => void;
+    onOAuthCallback: (listener: (callback: AlloraDesktopMcpOAuthCallback) => void) => () => void;
   };
   platform: string;
   /** Absent on older frameless releases, which still need in-app controls. */
@@ -176,7 +176,7 @@ export interface RakazoDesktop {
     toggleMaximize: () => Promise<void>;
     state: () => Promise<{ minimized: boolean; maximized: boolean; fullScreen: boolean }>;
   };
-  update: RakazoDesktopUpdate;
+  update: AlloraDesktopUpdate;
   oauth: {
     /**
      * Open system-browser auth. A redirect_uri must be HTTP loopback with state;
@@ -188,7 +188,7 @@ export interface RakazoDesktop {
      * Authorization codes captured from the system browser or a legacy popup.
      * Returns an unsubscribe function.
      */
-    onCallback: (listener: (callback: RakazoDesktopOAuthCallback) => void) => () => void;
+    onCallback: (listener: (callback: AlloraDesktopOAuthCallback) => void) => () => void;
   };
 }
 
@@ -264,9 +264,9 @@ export type DesktopSetupLink = "docker-download";
 
 /**
  * Bridge exposed only to the first-run setup window. The app window keeps the
- * narrower `rakazoDesktop` bridge so a connected server can never re-point the app.
+ * narrower `alloraDesktop` bridge so a connected server can never re-point the app.
  */
-export interface RakazoSetup {
+export interface AlloraSetup {
   /** Used only to reserve space for native window controls in the local setup UI. */
   platform: string;
   /** The page's language and its translations, keyed by the English text; empty for English. */

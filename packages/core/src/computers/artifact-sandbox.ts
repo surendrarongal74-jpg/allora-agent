@@ -1,11 +1,11 @@
-import type { PageSectionAnchor, PageState } from "@rakazo/contracts";
+import type { PageSectionAnchor, PageState } from "@allora/contracts";
 import {
   PAGE_STATE_MAX_BYTES,
   PAGE_STATE_MAX_KEYS,
   PageSectionOccurrence,
   PageStateSchema,
   pageStateBytes,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 
 // Same policy as the web preview: nothing loads from the network, so a script
 // cannot send what it reads to a remote image or font URL.
@@ -84,7 +84,7 @@ export function pageViewerDocument(input: {
       : "",
     inset,
     "</head>",
-    `<body><div id="root"></div><script>RakazoPage.mount(${boot})</script></body></html>`,
+    `<body><div id="root"></div><script>AlloraPage.mount(${boot})</script></body></html>`,
   ].join("");
 }
 
@@ -105,7 +105,7 @@ export const PAGE_COPY_MAX_LENGTH = 20_000;
 export function pageCopyRequest(data: unknown): { id: string; text: string } | null {
   if (!data || typeof data !== "object") return null;
   const { type, id, text } = data as { type?: unknown; id?: unknown; text?: unknown };
-  if (type !== "rakazo-page:copy" || typeof id !== "string" || typeof text !== "string")
+  if (type !== "allora-page:copy" || typeof id !== "string" || typeof text !== "string")
     return null;
   if (id.length === 0 || id.length > 64 || text.length === 0) return null;
   return text.length <= PAGE_COPY_MAX_LENGTH ? { id, text } : null;
@@ -115,7 +115,7 @@ export function pageCopyRequest(data: unknown): { id: string; text: string } | n
 export function pageLinkRequest(data: unknown): string | null {
   if (!data || typeof data !== "object") return null;
   const { type, url } = data as { type?: unknown; url?: unknown };
-  if (type !== "rakazo-page:open-link" || typeof url !== "string" || url.length > 4096) return null;
+  if (type !== "allora-page:open-link" || typeof url !== "string" || url.length > 4096) return null;
   try {
     const parsed = new URL(url);
     return ["http:", "https:", "mailto:"].includes(parsed.protocol) ? parsed.href : null;
@@ -124,7 +124,7 @@ export function pageLinkRequest(data: unknown): string | null {
   }
 }
 
-const PAGE_STATE_MESSAGE = "rakazo-page:state";
+const PAGE_STATE_MESSAGE = "allora-page:state";
 
 export function pageStateRequest(data: unknown): PageState | null {
   if (!data || typeof data !== "object") return null;
@@ -142,7 +142,7 @@ export function pageStateRequest(data: unknown): PageState | null {
 
 /** The answer a page's copy button waits for. */
 export function pageCopyResult(id: string, ok: boolean) {
-  return { type: "rakazo-page:copied", id, ok };
+  return { type: "allora-page:copied", id, ok };
 }
 
 /** Untrusted labels from the shown frame, used only as choices in the host's comment form. */
@@ -151,7 +151,7 @@ export function pageReviewSections(message: unknown): PageSectionAnchor[] | unde
     !message ||
     typeof message !== "object" ||
     !("type" in message) ||
-    message.type !== "rakazo-page:sections" ||
+    message.type !== "allora-page:sections" ||
     !("sections" in message) ||
     !Array.isArray(message.sections)
   )

@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 
 import { i18n } from "@lingui/core";
-import type { AgentImportPlan, Bot } from "@rakazo/contracts";
-import type * as Core from "@rakazo/core";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+import type { AgentImportPlan, Bot } from "@allora/contracts";
+import type * as Core from "@allora/core";
+import type { Deferred } from "@allora/core/test-async";
+import { deferred } from "@allora/core/test-async";
 import { QueryClient } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act } from "react";
@@ -37,7 +37,7 @@ vi.mock("../../../lib/query/rpc", () => {
   return { rpc, rpcForSpace: () => rpc, createSpaceRpc: () => rpc, selectedSpaceId: () => null };
 });
 
-vi.mock("@rakazo/core", async (importOriginal) => ({
+vi.mock("@allora/core", async (importOriginal) => ({
   ...(await importOriginal<typeof Core>()),
   openAgentImportArchive: (bytes: Uint8Array) => {
     const content = bytes[0] === 1 ? "First" : "Second";

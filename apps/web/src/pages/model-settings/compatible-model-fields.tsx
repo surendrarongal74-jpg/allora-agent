@@ -1,6 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import { useListSearch } from "@rakazo/chat-ui/hooks";
-import { isUnlistedCompatibleModel, toggleEnabledModelId } from "@rakazo/core";
+import { useListSearch } from "@allora/chat-ui/hooks";
+import { isUnlistedCompatibleModel, toggleEnabledModelId } from "@allora/core";
 import {
   Button,
   Checkbox,
@@ -9,7 +9,7 @@ import {
   Label,
   ListSearchInput,
   OptionSelect,
-} from "@rakazo/ui-web";
+} from "@allora/ui-web";
 import type { ReactNode } from "react";
 import { ModelHeadersEditor } from "../../components/models/ModelHeadersEditor";
 

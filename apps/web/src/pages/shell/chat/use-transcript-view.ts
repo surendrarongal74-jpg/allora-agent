@@ -1,4 +1,4 @@
-import type { Bot, Group, ThreadSnapshot } from "@rakazo/contracts";
+import type { Bot, Group, ThreadSnapshot } from "@allora/contracts";
 import {
   activeThreadRuns,
   answerableAskMessageIds,
@@ -7,8 +7,8 @@ import {
   isActive,
   isRunWorking,
   workingRoutineName,
-} from "@rakazo/core";
-import type { GroupAvatarMember } from "@rakazo/ui-web";
+} from "@allora/core";
+import type { GroupAvatarMember } from "@allora/ui-web";
 import { useCallback, useMemo } from "react";
 import type { ArtifactTarget } from "../../../lib/pages/artifact-open";
 import { FALLBACK_BOT_COLOR } from "./chat-shared";

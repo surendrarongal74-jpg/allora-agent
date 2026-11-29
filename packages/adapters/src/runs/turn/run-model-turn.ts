@@ -1,8 +1,8 @@
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
-import { modelRoleConnectionId } from "@rakazo/contracts";
-import { BACKGROUND_HELPER_TRIGGER, redactSecrets } from "@rakazo/core";
-import { isDatabaseUnavailable, recordUsage } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AgentRunRequest } from "@allora/adapter-kit";
+import { modelRoleConnectionId } from "@allora/contracts";
+import { BACKGROUND_HELPER_TRIGGER, redactSecrets } from "@allora/core";
+import { isDatabaseUnavailable, recordUsage } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import { isStrategicInitiativeRun } from "../../routines/strategic-initiative.js";
 import { personSpeaker } from "../../runtime/context/history-speakers.js";
 import { backgroundHelpersAllowed } from "../../tasks/background-helpers.js";

@@ -1,10 +1,10 @@
-import type { PageImages } from "@rakazo/contracts";
-import { PAGE_IMAGE_NAME, PAGE_IMAGES_MAX } from "@rakazo/contracts";
-import { resolveActionApprovalDetail, siteAlwaysAllowed } from "@rakazo/core";
-import { normalizedHttpUrl, urlSite } from "@rakazo/core/egress";
-import type { Prisma } from "@rakazo/db";
-import { pageImagesNamedIn } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { PageImages } from "@allora/contracts";
+import { PAGE_IMAGE_NAME, PAGE_IMAGES_MAX } from "@allora/contracts";
+import { resolveActionApprovalDetail, siteAlwaysAllowed } from "@allora/core";
+import { normalizedHttpUrl, urlSite } from "@allora/core/egress";
+import type { Prisma } from "@allora/db";
+import { pageImagesNamedIn } from "@allora/db";
+import { bestEffort } from "@allora/logging";
 import { MAX_FETCH_URL_LENGTH } from "../../approvals/approval-ask.js";
 import { resolveBotWorkspacePath } from "../../computers/screens/computer-support.js";
 import type { EncodedPageImage } from "../../pages/page-image.js";

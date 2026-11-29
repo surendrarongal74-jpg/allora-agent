@@ -5,11 +5,11 @@ import {
   persistPreparedSecret,
   recordMcpServerHealth,
   wakeRun,
-} from "@rakazo/adapters";
-import type { Actor, McpOAuthClientKind } from "@rakazo/contracts";
-import { MCP_OAUTH_REDIRECT_MISMATCH, McpServerConfigInput } from "@rakazo/contracts";
-import { ClientError, customMcpServerInput } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@allora/adapters";
+import type { Actor, McpOAuthClientKind } from "@allora/contracts";
+import { MCP_OAUTH_REDIRECT_MISMATCH, McpServerConfigInput } from "@allora/contracts";
+import { ClientError, customMcpServerInput } from "@allora/core";
+import type { Prisma } from "@allora/db";
 import {
   AVAILABILITY_SELECT,
   assertNameFreeWhereAvailable,
@@ -18,8 +18,8 @@ import {
   isUniqueViolation,
   itemSecretIn,
   lockOwner,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/db";
+import { getLogger } from "@allora/logging";
 import {
   queueMcpConnectedRun,
   resolveMcpApprovalCards,

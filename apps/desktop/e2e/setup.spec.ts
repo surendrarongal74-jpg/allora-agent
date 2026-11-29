@@ -8,7 +8,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import type { ElectronApplication, Page } from "@playwright/test";
 import { _electron as electron, expect, test } from "@playwright/test";
-import type { RakazoDesktop } from "@rakazo/contracts";
+import type { AlloraDesktop } from "@allora/contracts";
 import { shownWindow } from "./shown-window.js";
 
 const APP_MARKER = "Existing ALLORA instance ready";
@@ -17,7 +17,7 @@ const APP_MARKER = "Existing ALLORA instance ready";
  * mounts is rejected the same way after any wait, so those specs shorten it instead of sitting out
  * the production deadline.
  */
-const NOT_READY_MOUNT_ENV = { RAKAZO_APP_MOUNT_TIMEOUT_MS: "2000" };
+const NOT_READY_MOUNT_ENV = { ALLORA_APP_MOUNT_TIMEOUT_MS: "2000" };
 const execFileAsync = promisify(execFile);
 
 let server: Server;
@@ -77,7 +77,7 @@ test.afterAll(async () => {
 });
 
 test.beforeEach(async () => {
-  userData = await mkdtemp(path.join(tmpdir(), "rakazo-desktop-e2e-"));
+  userData = await mkdtemp(path.join(tmpdir(), "allora-desktop-e2e-"));
   // Setup otherwise follows the machine's language; these specs read its English text.
   await writeFile(path.join(userData, "ui-locale.txt"), "en\n");
 });
@@ -94,15 +94,15 @@ test.afterEach(async () => {
 function launch(extraEnv: Record<string, string> = {}) {
   const env: Record<string, string | undefined> = {
     ...process.env,
-    RAKAZO_PERFORMANCE_USER_DATA: userData,
+    ALLORA_PERFORMANCE_USER_DATA: userData,
   };
-  // A stale RAKAZO_WEB_URL from the developer's shell would bypass setup entirely.
-  delete env.RAKAZO_WEB_URL;
+  // A stale ALLORA_WEB_URL from the developer's shell would bypass setup entirely.
+  delete env.ALLORA_WEB_URL;
   // A first launch opens ALLORA Cloud; these specs stay offline and start in setup instead.
-  if (!extraEnv.RAKAZO_WEB_URL && !existsSync(path.join(userData, "setup.json"))) {
-    env.RAKAZO_FORCE_SETUP = "1";
+  if (!extraEnv.ALLORA_WEB_URL && !existsSync(path.join(userData, "setup.json"))) {
+    env.ALLORA_FORCE_SETUP = "1";
   }
-  const executablePath = process.env.RAKAZO_E2E_EXECUTABLE;
+  const executablePath = process.env.ALLORA_E2E_EXECUTABLE;
   return electron.launch({
     ...(executablePath ? { executablePath: path.resolve(executablePath) } : {}),
     args: executablePath ? [] : ["."],
@@ -113,7 +113,7 @@ function launch(extraEnv: Record<string, string> = {}) {
 
 test("setup offers ALLORA Cloud first, with local and existing instances", async () => {
   app = await launch();
-  if (process.env.RAKAZO_E2E_EXECUTABLE) {
+  if (process.env.ALLORA_E2E_EXECUTABLE) {
     expect(await app.evaluate(({ app }) => app.isPackaged)).toBe(true);
   }
   const setup = await app.firstWindow();
@@ -213,8 +213,8 @@ test("ALLORA Cloud saves the hosted address and is reselected when saved", async
   // Capture the request instead of reaching the hosted server, so CI stays offline.
   const { cloudUrl } = await setup.evaluate(() =>
     (
-      window as typeof window & { rakazoSetup: { state: () => Promise<{ cloudUrl: string }> } }
-    ).rakazoSetup.state(),
+      window as typeof window & { alloraSetup: { state: () => Promise<{ cloudUrl: string }> } }
+    ).alloraSetup.state(),
   );
   expect(cloudUrl).toMatch(/^https:\/\//);
   await app.evaluate(({ ipcMain }) => {
@@ -370,7 +370,7 @@ test("an HTTP error document is not accepted after a healthy probe", async () =>
 
 test("a session-pending shell skeleton is not accepted as a ready app", async () => {
   const skeletonHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ALLORA</title></head>
-<body><div id="root"><div data-rakazo-app-state="session-pending"><aside></aside><main><div>Opening your Space…</div></main></div></div></body></html>`;
+<body><div id="root"><div data-allora-app-state="session-pending"><aside></aside><main><div>Opening your Space…</div></main></div></div></body></html>`;
   const skeleton = createServer((request, response) => {
     if (request.url === "/rpc/health" && request.method === "POST") {
       response.writeHead(200, { "content-type": "application/json; charset=utf-8" });
@@ -412,17 +412,17 @@ for (const { name, surface } of [
   },
   {
     name: "logged-out welcome",
-    surface: '<div data-rakazo-surface="welcome"><button>Sign up</button></div>',
+    surface: '<div data-allora-surface="welcome"><button>Sign up</button></div>',
   },
   {
     name: "translated logged-out welcome",
-    surface: '<div data-rakazo-surface="welcome"><button>Créer un compte</button></div>',
+    surface: '<div data-allora-surface="welcome"><button>Créer un compte</button></div>',
   },
 ]) {
   test(`a post-session ${name} mount is accepted`, async () => {
     const readyHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ALLORA</title>
 </head>
-<body><div id="root"><div data-rakazo-app-state="ready">${surface}</div></div></body></html>`;
+<body><div id="root"><div data-allora-app-state="ready">${surface}</div></div></body></html>`;
     const ready = createServer((request, response) => {
       if (request.url === "/rpc/health" && request.method === "POST") {
         response.writeHead(200, { "content-type": "application/json; charset=utf-8" });
@@ -447,7 +447,7 @@ for (const { name, surface } of [
         setup.getByRole("button", { name: "Continue" }).click(),
       ]).then(([window]) => window);
 
-      await expect(appWindow.locator('[data-rakazo-app-state="ready"]')).toBeVisible();
+      await expect(appWindow.locator('[data-allora-app-state="ready"]')).toBeVisible();
       await expect
         .poll(async () => {
           try {
@@ -470,7 +470,7 @@ for (const { name, surface } of [
 
 test("a shell mount before workspace bootstrap is not accepted", async () => {
   const preBootstrapHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ALLORA</title></head>
-<body><div id="root"><div data-rakazo-app-state="ready"><div data-testid="shell-root" data-ready="false">Workspace</div></div></div></body></html>`;
+<body><div id="root"><div data-allora-app-state="ready"><div data-testid="shell-root" data-ready="false">Workspace</div></div></div></body></html>`;
   const preBootstrap = createServer((request, response) => {
     if (request.url === "/rpc/health" && request.method === "POST") {
       response.writeHead(200, { "content-type": "application/json; charset=utf-8" });
@@ -507,7 +507,7 @@ test("a shell mount before workspace bootstrap is not accepted", async () => {
 
 test("a session-ready marker without a route surface is not accepted", async () => {
   const emptyReadyHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ALLORA</title></head>
-<body><div id="root"><div data-rakazo-app-state="ready" class="h-full"></div></div></body></html>`;
+<body><div id="root"><div data-allora-app-state="ready" class="h-full"></div></div></body></html>`;
   const emptyReady = createServer((request, response) => {
     if (request.url === "/rpc/health" && request.method === "POST") {
       response.writeHead(200, { "content-type": "application/json; charset=utf-8" });
@@ -637,13 +637,13 @@ test("an unreachable saved server falls back to setup with a recovery message", 
 });
 
 test("the native application menu can reopen setup without exposing setup IPC to the server", async () => {
-  app = await launch({ RAKAZO_WEB_URL: serverUrl });
+  app = await launch({ ALLORA_WEB_URL: serverUrl });
   const appWindow = await shownWindow(app);
   await expect(appWindow.getByText(APP_MARKER)).toBeVisible();
 
   const setupPromise = app.waitForEvent("window");
   await app.evaluate(({ Menu }) => {
-    const item = Menu.getApplicationMenu()?.getMenuItemById("change-rakazo-server");
+    const item = Menu.getApplicationMenu()?.getMenuItemById("change-allora-server");
     if (!item) throw new Error("Change server menu item is missing");
     item.click();
   });
@@ -668,7 +668,7 @@ test("servers on the same host but different ports do not share login cookies", 
     if (monitoringDisabled(request.url, response)) return;
     response.writeHead(200, {
       "content-type": "text/html; charset=utf-8",
-      "set-cookie": "rakazo_session=fake-one; Path=/; SameSite=Lax",
+      "set-cookie": "allora_session=fake-one; Path=/; SameSite=Lax",
     });
     response.end("<!doctype html><main>Cookie stored</main>");
   });
@@ -693,13 +693,13 @@ test("servers on the same host but different ports do not share login cookies", 
   }
 
   try {
-    app = await launch({ RAKAZO_WEB_URL: `http://127.0.0.1:${firstAddress.port}` });
+    app = await launch({ ALLORA_WEB_URL: `http://127.0.0.1:${firstAddress.port}` });
     const firstWindow = await shownWindow(app);
     await expect(firstWindow.getByText("Cookie stored")).toBeVisible();
     await expect.poll(() => firstWindow.evaluate(() => document.cookie)).toContain("fake-one");
     await app.close();
 
-    app = await launch({ RAKAZO_WEB_URL: `http://127.0.0.1:${secondAddress.port}` });
+    app = await launch({ ALLORA_WEB_URL: `http://127.0.0.1:${secondAddress.port}` });
     const secondWindow = await shownWindow(app);
     await expect(secondWindow.getByText("Cookies: none")).toBeVisible();
   } finally {
@@ -717,12 +717,12 @@ test("servers on the same host but different ports do not share login cookies", 
 });
 
 test("setup IPC is not reachable from the connected app window", async () => {
-  app = await launch({ RAKAZO_WEB_URL: serverUrl });
+  app = await launch({ ALLORA_WEB_URL: serverUrl });
   const appWindow = await shownWindow(app);
   await expect(appWindow.getByText(APP_MARKER)).toBeVisible();
 
   const exposed = await appWindow.evaluate(() =>
-    Object.keys((window as typeof window & { rakazoSetup?: unknown }).rakazoSetup ?? {}),
+    Object.keys((window as typeof window & { alloraSetup?: unknown }).alloraSetup ?? {}),
   );
   expect(exposed).toEqual([]);
 });
@@ -740,7 +740,7 @@ test("the app window stays on its server when a link redirects to another site",
   const openSignIn = (page: Page) =>
     page.evaluate(
       (url) =>
-        (window as typeof window & { rakazoDesktop: RakazoDesktop }).rakazoDesktop.oauth.open!(
+        (window as typeof window & { alloraDesktop: AlloraDesktop }).alloraDesktop.oauth.open!(
           url,
         ).then(
           () => "opened",
@@ -750,7 +750,7 @@ test("the app window stays on its server when a link redirects to another site",
     );
 
   try {
-    const launched = await launch({ RAKAZO_WEB_URL: serverUrl });
+    const launched = await launch({ ALLORA_WEB_URL: serverUrl });
     app = launched;
     const appWindow = await shownWindow(launched);
     await expect(appWindow.getByText(APP_MARKER)).toBeVisible();
@@ -841,7 +841,7 @@ for (const failure of ["load", "save"] as const) {
     try {
       const setupPromise = app.waitForEvent("window");
       await app.evaluate(({ Menu }) => {
-        const item = Menu.getApplicationMenu()?.getMenuItemById("change-rakazo-server");
+        const item = Menu.getApplicationMenu()?.getMenuItemById("change-allora-server");
         if (!item) throw new Error("Change server menu item is missing");
         item.click();
       });

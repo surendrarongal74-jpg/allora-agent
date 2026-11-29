@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import { BOT_COLORS, BOT_SETTINGS_SECTIONS } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import { BOT_COLORS, BOT_SETTINGS_SECTIONS } from "@allora/contracts";
+import { deferred } from "@allora/core/test-async";
 import { notifyManager } from "@tanstack/react-query";
 import * as Notifications from "expo-notifications";
 import type { ComponentProps, ReactNode } from "react";
@@ -21,7 +21,7 @@ const mocks = vi.hoisted(() => ({
   autoSpeak: false,
   dailyCheckIns: undefined as boolean | undefined,
   fleetManagement: false,
-  avatarSet: undefined as "organic" | "rakazo" | undefined,
+  avatarSet: undefined as "organic" | "allora" | undefined,
   focus: undefined as string | undefined,
   os: "ios",
   work: [] as unknown[],
@@ -68,7 +68,7 @@ vi.mock("../api/api", () => ({
   captureApiRequestContext: async () => ({
     apiBase: "https://api.example.test",
     sessionGeneration: 1,
-    headers: { "x-rakazo-space-id": "space-a" },
+    headers: { "x-allora-space-id": "space-a" },
   }),
   rpc: async (procedure: string, input?: unknown) => {
     if (procedure === "bots/update") {
@@ -659,7 +659,7 @@ describe("bot settings device voice menu", () => {
     expect(option("Original").dataset.state).toBe("on");
     expect(mocks.rpc).not.toHaveBeenCalled();
     await act(async () => option("ALLORA").click());
-    mocks.rpc.mockResolvedValueOnce({ avatarSet: "rakazo" });
+    mocks.rpc.mockResolvedValueOnce({ avatarSet: "allora" });
     await act(async () =>
       [...container.querySelectorAll<HTMLButtonElement>("button")]
         .find((button) => button.textContent === "Save")!
@@ -667,11 +667,11 @@ describe("bot settings device voice menu", () => {
     );
     expect(mocks.rpc).toHaveBeenCalledWith("bots/update", {
       botId: "bot-fixture",
-      avatarSet: "rakazo",
+      avatarSet: "allora",
     });
     act(() => root.unmount());
     root = createRoot(container);
-    mocks.avatarSet = "rakazo";
+    mocks.avatarSet = "allora";
     await render();
     await act(async () =>
       container.querySelector<HTMLButtonElement>('[aria-label="Edit avatar"]')!.click(),
@@ -945,13 +945,13 @@ describe("bot settings device voice menu", () => {
       {
         request: {
           identifier: "direct-chat",
-          content: { data: { "rakazo.botId": "bot-fixture", "rakazo.threadId": "thread-fixture" } },
+          content: { data: { "allora.botId": "bot-fixture", "allora.threadId": "thread-fixture" } },
         },
       },
       {
         request: {
           identifier: "group-chat",
-          content: { data: { "rakazo.botId": "bot-fixture", "rakazo.threadId": "group-thread" } },
+          content: { data: { "allora.botId": "bot-fixture", "allora.threadId": "group-thread" } },
         },
       },
     ] as never);

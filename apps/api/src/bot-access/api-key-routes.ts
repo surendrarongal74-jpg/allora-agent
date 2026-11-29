@@ -1,5 +1,5 @@
-import type { ApiKey } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+import type { ApiKey } from "@allora/contracts";
+import { ClientError } from "@allora/core";
 import { requireIdentityConfirmation } from "../auth/identity-confirmation.js";
 import type { RouterContext } from "../routes/context.js";
 

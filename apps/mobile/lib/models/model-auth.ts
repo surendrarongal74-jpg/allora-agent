@@ -1,8 +1,8 @@
-import type { ModelOAuthBegin } from "@rakazo/contracts";
-import { waitForModelOAuthCompletion } from "@rakazo/core";
+import type { ModelOAuthBegin } from "@allora/contracts";
+import { waitForModelOAuthCompletion } from "@allora/core";
 import { rpc } from "../api/api";
 
-export { cancelModelOAuthAttempt, finishModelOAuthAttempt } from "@rakazo/core";
+export { cancelModelOAuthAttempt, finishModelOAuthAttempt } from "@allora/core";
 
 /** Polls with the caller's calls, which go to the Space that began the sign-in. */
 export async function waitForModelOAuth(

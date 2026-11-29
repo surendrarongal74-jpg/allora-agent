@@ -1,13 +1,13 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import type { MeetingJoinRequest, MeetingObservation, MeetingProvider } from "@rakazo/adapter-kit";
-import { MeetingJoinRejected } from "@rakazo/adapter-kit";
-import type { MeetingTurn } from "@rakazo/contracts";
+import type { MeetingJoinRequest, MeetingObservation, MeetingProvider } from "@allora/adapter-kit";
+import { MeetingJoinRejected } from "@allora/adapter-kit";
+import type { MeetingTurn } from "@allora/contracts";
 import {
   cancelResponseBody,
   parseRetryAfter,
   ResponseBodyTooLargeError,
   readBoundedJsonResponse,
-} from "@rakazo/core";
+} from "@allora/core";
 import { z } from "zod";
 
 const id = z.string().uuid();

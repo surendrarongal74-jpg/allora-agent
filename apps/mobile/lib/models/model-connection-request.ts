@@ -1,4 +1,4 @@
-import type { ModelRoleChoice } from "@rakazo/contracts";
+import type { ModelRoleChoice } from "@allora/contracts";
 import type { Href } from "expo-router";
 import type { SettingsTarget } from "../query/settings-target";
 

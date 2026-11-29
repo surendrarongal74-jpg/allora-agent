@@ -1,6 +1,6 @@
-import { wallClock } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import { wallClock } from "@allora/core";
+import type { PrismaClient } from "@allora/db";
+import { bestEffort } from "@allora/logging";
 import { userTimeZone } from "../tools/schedule-tools.js";
 
 const STAMP = /\s*\(saved (\d{4}-\d{2}-\d{2})(?:, ends (.+))?\)$/;

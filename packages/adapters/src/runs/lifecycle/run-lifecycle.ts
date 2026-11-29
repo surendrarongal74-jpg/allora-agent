@@ -4,8 +4,8 @@ import {
   SandboxRateLimitError,
   SandboxUnavailableError,
   SandboxUnresponsiveError,
-} from "@rakazo/adapter-kit";
-import type { RunStatus } from "@rakazo/contracts";
+} from "@allora/adapter-kit";
+import type { RunStatus } from "@allora/contracts";
 import {
   assertTransition,
   BACKGROUND_HELPER_TRIGGER,
@@ -16,11 +16,11 @@ import {
   redactSecrets,
   truncatePlainText,
   userRunError,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { databaseOutage, retryWhileDatabaseUnavailable, spaceTakesWork } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
-import { sanitizedError } from "@rakazo/logging/monitoring";
+} from "@allora/core";
+import type { Prisma, PrismaClient } from "@allora/db";
+import { databaseOutage, retryWhileDatabaseUnavailable, spaceTakesWork } from "@allora/db";
+import { bestEffort, getLogger } from "@allora/logging";
+import { sanitizedError } from "@allora/logging/monitoring";
 import { sleepDeferReason } from "../../computers/computer-idle.js";
 import type { ComputerExecutionLease } from "../../computers/computer-lifecycle.js";
 import {

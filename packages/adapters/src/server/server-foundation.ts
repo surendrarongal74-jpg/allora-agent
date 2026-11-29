@@ -4,9 +4,9 @@ import type {
   ProductAnalytics,
   RealtimeFanout,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import { resolveMeetingSigningKey } from "@rakazo/core/node/secrets-guard";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@allora/adapter-kit";
+import { resolveMeetingSigningKey } from "@allora/core/node/secrets-guard";
+import type { PrismaClient, ThreadEvents } from "@allora/db";
 import {
   createThreadEvents,
   describeRowSecurity,
@@ -17,8 +17,8 @@ import {
   rowSecurityWarning,
   timeZoneWarning,
   verifyContentKeys,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@allora/db";
+import { bestEffort, getLogger } from "@allora/logging";
 import { createProductAnalytics } from "../analytics/product-analytics.js";
 import type { ApnsVoipConfig } from "../calls/apns-voip.js";
 import { createApnsActivityProvider, createApnsVoipProvider } from "../calls/apns-voip-config.js";

@@ -1,4 +1,4 @@
-import type { ObjectStorage } from "@rakazo/adapter-kit";
+import type { ObjectStorage } from "@allora/adapter-kit";
 import {
   AzureBlobObjectStorage,
   azureBlobConfigFromEnv,

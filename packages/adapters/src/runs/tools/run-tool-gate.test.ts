@@ -1,12 +1,12 @@
-import type * as Core from "@rakazo/core";
-import type * as Db from "@rakazo/db";
+import type * as Core from "@allora/core";
+import type * as Db from "@allora/db";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { gateToolCall } from "./run-tool-gate.js";
 import type { ToolRequest } from "./run-tool-request.js";
 
 const plans = vi.hoisted(() => [] as string[]);
 const reviewOnly = vi.hoisted(() => [] as (boolean | undefined)[]);
-vi.mock("@rakazo/core", async (importOriginal) => {
+vi.mock("@allora/core", async (importOriginal) => {
   const core = await importOriginal<typeof Core>();
   return {
     ...core,
@@ -18,7 +18,7 @@ vi.mock("@rakazo/core", async (importOriginal) => {
     },
   };
 });
-vi.mock("@rakazo/db", async (importOriginal) => ({
+vi.mock("@allora/db", async (importOriginal) => ({
   ...(await importOriginal<typeof Db>()),
   recordAuditEvent: vi.fn(async () => {}),
 }));

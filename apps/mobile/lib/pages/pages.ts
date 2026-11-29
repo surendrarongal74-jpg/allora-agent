@@ -1,7 +1,7 @@
-import type { PageDetail, PageImages, PageState } from "@rakazo/contracts";
-import type { PageShown } from "@rakazo/core";
-import { isServerUnreachable, pageViewerDocument } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { PageDetail, PageImages, PageState } from "@allora/contracts";
+import type { PageShown } from "@allora/core";
+import { isServerUnreachable, pageViewerDocument } from "@allora/core";
+import { bestEffort } from "@allora/logging/best-effort";
 import { rpc } from "../api/api";
 import { registerSessionDiskCache } from "../api/session";
 import { getActiveUiLocale } from "../i18n/i18n";

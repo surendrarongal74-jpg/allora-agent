@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ModelCatalogEntry, ModelCredential } from "@rakazo/contracts";
-import { credentialForModel, modelDefaultThinkingLevel, modelThinkingLevels } from "@rakazo/core";
-import { thinkingLevelLabel } from "@rakazo/i18n/thinking-level";
+import type { ModelCatalogEntry, ModelCredential } from "@allora/contracts";
+import { credentialForModel, modelDefaultThinkingLevel, modelThinkingLevels } from "@allora/core";
+import { thinkingLevelLabel } from "@allora/i18n/thinking-level";
 import {
   Button,
   OptionSelect,
@@ -9,7 +9,7 @@ import {
   PopoverContent,
   PopoverTrigger,
   Switch,
-} from "@rakazo/ui-web";
+} from "@allora/ui-web";
 import { SlidersHorizontal } from "lucide-react";
 import { useEffect, useState } from "react";
 import { connectedModelOptions, parseModelOptionKey } from "../../../lib/models/model-catalog";

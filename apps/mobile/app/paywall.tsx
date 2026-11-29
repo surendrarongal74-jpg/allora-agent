@@ -1,7 +1,7 @@
 import { MenuView } from "@expo/ui/community/menu";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { BillingStatus, ByokInterval } from "@rakazo/contracts";
+import type { BillingStatus, ByokInterval } from "@allora/contracts";
 import {
   AI_PRIVACY_URL,
   DEFAULT_MONTHLY_CREDIT_AMOUNT,
@@ -9,11 +9,11 @@ import {
   ModelCreditAmountSchema,
   paymentOverdue,
   SELF_HOST_URL,
-} from "@rakazo/contracts";
-import { canDeleteOrganization } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
-import { formatBillingAmount } from "@rakazo/i18n/billing";
-import { botColors, botEyeColor, typeScale } from "@rakazo/ui-tokens";
+} from "@allora/contracts";
+import { canDeleteOrganization } from "@allora/core";
+import { writeSaved } from "@allora/core/query";
+import { formatBillingAmount } from "@allora/i18n/billing";
+import { botColors, botEyeColor, typeScale } from "@allora/ui-tokens";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import type { ComponentProps, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
@@ -67,7 +67,7 @@ import { confirmUnsentSendLoss } from "../lib/thread/send/unsent-send-warning";
 type Amount = (typeof MODEL_CREDIT_AMOUNTS)[number];
 type SymbolName = ComponentProps<typeof NativeSymbol>["android"];
 
-const TERMS_URL = "https://rakazo.com/terms/";
+const TERMS_URL = "https://allora.example.com/terms/";
 
 // Bots carry the app's only colour, so the paywall's colour is a small crew of them.
 const CREW = [

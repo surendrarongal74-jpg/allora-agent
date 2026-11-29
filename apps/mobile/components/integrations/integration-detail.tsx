@@ -1,8 +1,8 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { Connection, ConnectionCatalogItem, RpcOutput } from "@rakazo/contracts";
-import { CONNECTION_LABEL_MAX_LENGTH } from "@rakazo/contracts";
-import { catalogItemKey } from "@rakazo/core";
+import type { Connection, ConnectionCatalogItem, RpcOutput } from "@allora/contracts";
+import { CONNECTION_LABEL_MAX_LENGTH } from "@allora/contracts";
+import { catalogItemKey } from "@allora/core";
 import type { Dispatch, SetStateAction } from "react";
 import { ActivityIndicator, Pressable, Text, TextInput, View } from "react-native";
 import { native, useThemedStyles } from "../../lib/native/native";

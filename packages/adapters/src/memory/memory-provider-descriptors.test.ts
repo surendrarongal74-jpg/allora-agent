@@ -1,12 +1,12 @@
-import type { MemoryProviderDescriptor, ProviderSettingsField } from "@rakazo/contracts";
-import { MemoryProviderDescriptorSchema } from "@rakazo/contracts";
+import type { MemoryProviderDescriptor, ProviderSettingsField } from "@allora/contracts";
+import { MemoryProviderDescriptorSchema } from "@allora/contracts";
 import {
   initialSettingsValues,
   keepsSavedSecrets,
   settingsFormReady,
   settingsSubmission,
   visibleSettingsFields,
-} from "@rakazo/core";
+} from "@allora/core";
 import { describe, expect, it } from "vitest";
 import { isReservedHonchoPeerId } from "../providers/memory/honcho/honcho-memory-provider.js";
 import {
@@ -260,7 +260,7 @@ describe("memory provider descriptors", () => {
     expect(connecting.shown("apiKey")).toMatchObject({ label: "API key", placeholder: "hch-…" });
     expect(connecting.shown("workspaceId")).toMatchObject({
       label: "Workspace",
-      placeholder: "rakazo-<space>",
+      placeholder: "allora-<space>",
       advanced: true,
     });
     expect(connecting.shown("userPeerId")).toBeUndefined();
@@ -272,11 +272,11 @@ describe("memory provider descriptors", () => {
     });
     expect(connecting.ready()).toBe(true);
 
-    for (const peer of ["bot-123", "rakazo-shared"]) {
+    for (const peer of ["bot-123", "allora-shared"]) {
       expect(isReservedHonchoPeerId(peer)).toBe(true);
       expect(connecting.fill({ userPeerId: peer }).ready()).toBe(false);
       expect(() => assertMemoryProviderSettings("honcho", connecting.sends().settings)).toThrow(
-        "rakazo-shared and IDs starting with bot- are reserved for ALLORA.",
+        "allora-shared and IDs starting with bot- are reserved for ALLORA.",
       );
     }
     for (const value of ["has space", "slash/id", "a".repeat(513)]) {

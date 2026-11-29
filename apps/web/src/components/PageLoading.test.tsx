@@ -6,8 +6,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it, vi } from "vitest";
 import { PageLoading } from "./PageLoading";
 
-vi.mock("@rakazo/ui-web", async () => {
-  const { Spinner } = await import("@rakazo/ui-web/components/ui/spinner");
+vi.mock("@allora/ui-web", async () => {
+  const { Spinner } = await import("@allora/ui-web/components/ui/spinner");
   return { Spinner };
 });
 

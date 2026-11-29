@@ -49,7 +49,9 @@ describe("self-hosted support offer", () => {
     expect(native.alert).toHaveBeenCalledTimes(1);
 
     buttons()[1]?.onPress?.();
-    expect(native.openUrl).toHaveBeenCalledWith("https://rakazo.com/priority-support");
+    expect(native.openUrl).toHaveBeenCalledWith(
+      "https://github.com/surendrarongal74-jpg/allora-agent/issues",
+    );
 
     resetSelfHostedSupportForTests();
     await offerSelfHostedSupportOnce(() => true);

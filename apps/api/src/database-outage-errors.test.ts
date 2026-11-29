@@ -1,9 +1,9 @@
 import { ORPCError } from "@orpc/server";
-import { SandboxUnavailableError } from "@rakazo/adapter-kit";
-import { databaseOutage } from "@rakazo/db";
-import type { TestSink } from "@rakazo/logging";
-import { createLogger, createTestSink, installLogger, runWithLogContext } from "@rakazo/logging";
-import { requestLogging } from "@rakazo/logging/hono";
+import { SandboxUnavailableError } from "@allora/adapter-kit";
+import { databaseOutage } from "@allora/db";
+import type { TestSink } from "@allora/logging";
+import { createLogger, createTestSink, installLogger, runWithLogContext } from "@allora/logging";
+import { requestLogging } from "@allora/logging/hono";
 import { Hono } from "hono";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { authLibraryLogger, withAuthLibraryFailures } from "./auth/auth-library-failures.js";
@@ -11,13 +11,13 @@ import { handleHttpError, handleRpcError, requestHitDatabaseOutage } from "./rpc
 
 let sink: TestSink;
 beforeEach(() => {
-  installLogger(createLogger({ service: "rakazo-api", level: "off", sinks: [] }));
+  installLogger(createLogger({ service: "allora-api", level: "off", sinks: [] }));
   databaseOutage.succeeded();
   sink = createTestSink();
-  installLogger(createLogger({ service: "rakazo-api", sinks: [sink] }));
+  installLogger(createLogger({ service: "allora-api", sinks: [sink] }));
 });
 afterEach(() => {
-  installLogger(createLogger({ service: "rakazo-api", level: "off", sinks: [] }));
+  installLogger(createLogger({ service: "allora-api", level: "off", sinks: [] }));
   databaseOutage.succeeded();
 });
 

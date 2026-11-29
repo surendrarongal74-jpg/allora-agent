@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/server";
-import { routineJobKey, routineWakeupJob } from "@rakazo/adapter-kit";
+import { routineJobKey, routineWakeupJob } from "@allora/adapter-kit";
 import {
   botEventRoutines,
   firstWatchCheck,
@@ -20,17 +20,17 @@ import {
   stableStringify,
   validateRoutineWatch,
   wakeRun,
-} from "@rakazo/adapters";
-import type { Actor, RoutineWatch } from "@rakazo/contracts";
-import { canonicalPiProviderId, ROUTINE_TRIGGER_REQUIRED } from "@rakazo/contracts";
+} from "@allora/adapters";
+import type { Actor, RoutineWatch } from "@allora/contracts";
+import { canonicalPiProviderId, ROUTINE_TRIGGER_REQUIRED } from "@allora/contracts";
 import {
   ClientError,
   expandSkillReferencesInPrompt,
   hasMixedOneShotSchedule,
   isOneShotRoutineCrons,
-} from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { IsolationError, isRecordNotFound, Prisma } from "@rakazo/db";
+} from "@allora/core";
+import type { PrismaClient } from "@allora/db";
+import { IsolationError, isRecordNotFound, Prisma } from "@allora/db";
 import { assertRoutineModel } from "../bots/model-pins.js";
 import { assertEmailTrigger } from "../email/bot-email-address.js";
 import { listRoutineRuns } from "../routines/routine-runs.js";

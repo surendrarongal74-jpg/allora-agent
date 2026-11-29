@@ -7,14 +7,14 @@ import type {
   ModelOAuthSignInMode,
   ModelRoutingField,
   ThinkingLevel,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   assertHeaderSafeApiKey,
   ConnectionSetupError,
   canonicalPiProviderId,
   MODEL_KEY_REJECTED_ERROR,
   trimEndChars,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   approvedModelCreditOffering,
   modelCreditOfferings,
@@ -228,7 +228,7 @@ export function listPiCatalog(): PiCatalogEntry[] {
   const allowlist = modelProviderAllowlist();
   if (allowlist === null) return cachedCatalog;
   // Built once per distinct list, not once per call: the catalog filters run per entry.
-  const key = process.env.RAKAZO_MODEL_PROVIDER_ALLOWLIST?.trim() ?? "";
+  const key = process.env.ALLORA_MODEL_PROVIDER_ALLOWLIST?.trim() ?? "";
   if (filteredCatalogKey === key) return filteredCatalogEntries ?? cachedCatalog;
   const entries = cachedCatalog.flatMap((entry) => {
     if (!modelProviderAllowed(allowlist, entry.provider)) return [];

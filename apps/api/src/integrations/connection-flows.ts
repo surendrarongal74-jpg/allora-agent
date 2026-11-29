@@ -4,8 +4,8 @@ import type {
   AdapterContext,
   BackgroundJobPayloads,
   ManagedConnectorProvider,
-} from "@rakazo/adapter-kit";
-import { ConnectorAuthUnavailableError, connectionCleanupJob } from "@rakazo/adapter-kit";
+} from "@allora/adapter-kit";
+import { ConnectorAuthUnavailableError, connectionCleanupJob } from "@allora/adapter-kit";
 import {
   authorizationInUse,
   CONNECTION_CLEANUP_BACKUP_MS,
@@ -20,12 +20,12 @@ import {
   providerLockTransaction,
   providerScopeKey,
   tryLockProviderConnectionScope,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { ClientError, matchFeaturedConnectorId } from "@rakazo/core";
-import { normalizedHttpUrl } from "@rakazo/core/egress";
-import { IsolationError, ProviderTransactionBusyError, recordSecurityEvent } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/adapters";
+import type { Actor } from "@allora/contracts";
+import { ClientError, matchFeaturedConnectorId } from "@allora/core";
+import { normalizedHttpUrl } from "@allora/core/egress";
+import { IsolationError, ProviderTransactionBusyError, recordSecurityEvent } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import { connectionCreatedEvent } from "../auth/security-audit.js";
 import type { RouterDeps } from "../router.js";
 import { recordToolConnected } from "./tool-connect-analytics.js";

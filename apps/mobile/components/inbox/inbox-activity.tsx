@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { RunActivityRow } from "@rakazo/contracts";
-import { activitySections } from "@rakazo/core";
-import { activityPreview, runStatusLabel } from "@rakazo/i18n/activity";
+import type { RunActivityRow } from "@allora/contracts";
+import { activitySections } from "@allora/core";
+import { activityPreview, runStatusLabel } from "@allora/i18n/activity";
 import type { Href } from "expo-router";
 import type { ReactElement, ReactNode } from "react";
 import { useMemo } from "react";

@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { McpSourcePreset } from "@rakazo/contracts";
-import type { CatalogMcpServer } from "@rakazo/core";
-import { customMcpServerInput } from "@rakazo/core";
+import type { McpSourcePreset } from "@allora/contracts";
+import type { CatalogMcpServer } from "@allora/core";
+import { customMcpServerInput } from "@allora/core";
 import type { QueryKey } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { errorText } from "../../lib/api/user-error";

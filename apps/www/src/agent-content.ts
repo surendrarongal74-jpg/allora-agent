@@ -57,44 +57,44 @@ ${getHomeCopy("en")
 
 ${home.cta.copy}
 
-- [Agent setup prompt](https://github.com/elie222/rakazo/blob/main/SETUP_PROMPT.md)
-- [Self-hosting guide](https://rakazo.com/self-hosted-ai-agent/)
-- [Full self-hosting reference](https://github.com/elie222/rakazo/blob/main/docs/self-host.md)
-- [OpenClaw comparison](https://rakazo.com/openclaw-alternative/)
-- [Source code](https://github.com/elie222/rakazo)
+- [Agent setup prompt](https://github.com/surendrarongal74-jpg/allora-agent/blob/main/SETUP_PROMPT.md)
+- [Self-hosting guide](https://allora.example.com/self-hosted-ai-agent/)
+- [Full self-hosting reference](https://github.com/surendrarongal74-jpg/allora-agent/blob/main/docs/self-host.md)
+- [OpenClaw comparison](https://allora.example.com/openclaw-alternative/)
+- [Source code](https://github.com/surendrarongal74-jpg/allora-agent)
 
 ## Site index
 
-- [Agent instructions](https://rakazo.com/llms.txt)
-- [Self-hosted AI agent](https://rakazo.com/self-hosted-ai-agent/)
-- [OpenClaw comparison](https://rakazo.com/openclaw-alternative/)
-- [Alternatives](https://rakazo.com/alternatives/)
-- [Docs](https://rakazo.com/docs/)
-- [Integrations](https://rakazo.com/integrations/)
-- [Sandboxes for AI agents](https://rakazo.com/sandboxes/)
-- [Integration platforms for AI agents](https://rakazo.com/integration-platforms/)
-- [Voice providers for AI agents](https://rakazo.com/voice-providers/)
-- [Blog](https://rakazo.com/blog/)
-- [Grok Bot alternatives](https://rakazo.com/grok-bot-alternative/)
-- [Pricing](https://rakazo.com/pricing/): free to self-host, or hosted with your own model or ALLORA credits.
-- [Enterprise](https://rakazo.com/enterprise/): SSO, SCIM, audit log, encryption at rest, and approval rules on your own infrastructure.
-- [Download](https://rakazo.com/download/): desktop, mobile, and web apps.
-- [About](https://rakazo.com/about/)
-- [Brand](https://rakazo.com/brand/)
-- [Support](https://rakazo.com/support/)
-- [Privacy](https://rakazo.com/privacy/)
-- [Terms](https://rakazo.com/terms/)
-- [Sitemap](https://rakazo.com/sitemap-index.xml)
+- [Agent instructions](https://allora.example.com/llms.txt)
+- [Self-hosted AI agent](https://allora.example.com/self-hosted-ai-agent/)
+- [OpenClaw comparison](https://allora.example.com/openclaw-alternative/)
+- [Alternatives](https://allora.example.com/alternatives/)
+- [Docs](https://github.com/surendrarongal74-jpg/allora-agent/tree/main/docs)
+- [Integrations](https://allora.example.com/integrations/)
+- [Sandboxes for AI agents](https://allora.example.com/sandboxes/)
+- [Integration platforms for AI agents](https://allora.example.com/integration-platforms/)
+- [Voice providers for AI agents](https://allora.example.com/voice-providers/)
+- [Blog](https://allora.example.com/blog/)
+- [Grok Bot alternatives](https://allora.example.com/grok-bot-alternative/)
+- [Pricing](https://allora.example.com/pricing/): free to self-host, or hosted with your own model or ALLORA credits.
+- [Enterprise](https://allora.example.com/enterprise/): SSO, SCIM, audit log, encryption at rest, and approval rules on your own infrastructure.
+- [Download](https://github.com/surendrarongal74-jpg/allora-agent/releases/latest): desktop, mobile, and web apps.
+- [About](https://allora.example.com/about/)
+- [Brand](https://allora.example.com/brand/)
+- [Support](https://github.com/surendrarongal74-jpg/allora-agent/issues)
+- [Privacy](https://allora.example.com/privacy/)
+- [Terms](https://allora.example.com/terms/)
+- [Sitemap](https://allora.example.com/sitemap-index.xml)
 `;
 
 export const NOT_FOUND_MARKDOWN = `# Page not found
 
 The requested ALLORA page does not exist.
 
-- [Agent instructions](https://rakazo.com/llms.txt)
-- [Site map](https://rakazo.com/sitemap-index.xml)
-- [Home](https://rakazo.com/)
-- [Self-hosting guide](https://rakazo.com/self-hosted-ai-agent/)
+- [Agent instructions](https://allora.example.com/llms.txt)
+- [Site map](https://allora.example.com/sitemap-index.xml)
+- [Home](https://allora.example.com/)
+- [Self-hosting guide](https://allora.example.com/self-hosted-ai-agent/)
 `;
 
 type MediaPreference = {

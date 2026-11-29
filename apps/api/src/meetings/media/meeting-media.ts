@@ -1,16 +1,16 @@
 import { randomUUID } from "node:crypto";
-import type { AgentRunRequest, AgentRuntime, AgentRuntimeEvent } from "@rakazo/adapter-kit";
-import { ModelAccountError, VoiceAccountError } from "@rakazo/adapter-kit";
+import type { AgentRunRequest, AgentRuntime, AgentRuntimeEvent } from "@allora/adapter-kit";
+import { ModelAccountError, VoiceAccountError } from "@allora/adapter-kit";
 import {
   isRetiredModelCredentialError,
   NoVoiceConfigured,
   UnavailableModelForAuthError,
-} from "@rakazo/adapters";
-import { parseModelJson } from "@rakazo/adapters/model-json";
-import type { Actor } from "@rakazo/contracts";
-import { ClientError, MISSING_MODEL_RUN_ERROR, truncatePlainText } from "@rakazo/core";
-import { LeaseHeldError, LeaseLostError, recordUsage, runAsTenant, withLease } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/adapters";
+import { parseModelJson } from "@allora/adapters/model-json";
+import type { Actor } from "@allora/contracts";
+import { ClientError, MISSING_MODEL_RUN_ERROR, truncatePlainText } from "@allora/core";
+import { LeaseHeldError, LeaseLostError, recordUsage, runAsTenant, withLease } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import * as z from "zod";
 import type { VoiceDeps } from "../../calls/voice.js";
 import {

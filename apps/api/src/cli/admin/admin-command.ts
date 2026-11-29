@@ -1,5 +1,5 @@
-import type { RealtimeFanout, SecretStore } from "@rakazo/adapter-kit";
-import type { Pool, PrismaClient } from "@rakazo/db";
+import type { RealtimeFanout, SecretStore } from "@allora/adapter-kit";
+import type { Pool, PrismaClient } from "@allora/db";
 import type { AppEnv } from "../../env.js";
 
 export type AdminContext = AdminDbContext & {

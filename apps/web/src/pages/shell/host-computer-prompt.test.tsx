@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import type { Me, RakazoDesktop } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type { Me, AlloraDesktop } from "@allora/contracts";
+import { deferred, flush } from "@allora/core/test-async";
 import type { ComponentProps, ReactNode } from "react";
 import { act } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -19,7 +19,7 @@ vi.mock("@lingui/react/macro", () => ({
   }),
   Trans: ({ children }: { children: ReactNode }) => children,
 }));
-vi.mock("@rakazo/ui-web", () => {
+vi.mock("@allora/ui-web", () => {
   const Block = ({ children }: { children?: ReactNode }) => <div>{children}</div>;
   return {
     Button: ({
@@ -66,14 +66,14 @@ beforeEach(() => {
 afterEach(async () => {
   await act(async () => root.unmount());
   host.remove();
-  delete window.rakazoDesktop;
+  delete window.alloraDesktop;
   dialog.onOpenChange = undefined;
   vi.unstubAllGlobals();
 });
 
 /** A Mac with local access the person can change from the App menu. */
 function macWith(computer: Record<string, unknown>) {
-  window.rakazoDesktop = {
+  window.alloraDesktop = {
     platform: "darwin",
     computer: {
       managesHostChoice: true,
@@ -83,7 +83,7 @@ function macWith(computer: Record<string, unknown>) {
       },
       ...computer,
     },
-  } as unknown as RakazoDesktop;
+  } as unknown as AlloraDesktop;
 }
 
 const docker = { canChooseHostComputer: true, computerHost: "docker" } as Me;

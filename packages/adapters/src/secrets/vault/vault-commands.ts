@@ -1,8 +1,8 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { BotSecretDestination } from "@rakazo/contracts";
-import { commandVariableName, commandVariableProblem } from "@rakazo/contracts";
-import { mapConcurrent } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+import type { SecretStore } from "@allora/adapter-kit";
+import type { BotSecretDestination } from "@allora/contracts";
+import { commandVariableName, commandVariableProblem } from "@allora/contracts";
+import { mapConcurrent } from "@allora/core";
+import type { Prisma, PrismaClient } from "@allora/db";
 import { isCommandCredential } from "../bot-secret-destination.js";
 import type { BotSecretScope, VaultItemUse } from "./vault-access.js";
 import {

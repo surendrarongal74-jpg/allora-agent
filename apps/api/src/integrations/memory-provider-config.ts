@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/server";
-import type { SecretStore } from "@rakazo/adapter-kit";
+import type { SecretStore } from "@allora/adapter-kit";
 import {
   assertMemoryProviderSettings,
   classifyMemoryProviderSettings,
@@ -11,11 +11,11 @@ import {
   memoryProviderRequiresPrivateEndpoint,
   prepareMemoryProviderConnection,
   toStringRecord,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { findSpaceMemoryConfig, Prisma, requireSpaceOwner, withTransactionRetry } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/adapters";
+import type { Actor } from "@allora/contracts";
+import type { PrismaClient } from "@allora/db";
+import { findSpaceMemoryConfig, Prisma, requireSpaceOwner, withTransactionRetry } from "@allora/db";
+import { getLogger } from "@allora/logging";
 
 export interface MemoryProviderConfigDeps {
   prisma: PrismaClient;

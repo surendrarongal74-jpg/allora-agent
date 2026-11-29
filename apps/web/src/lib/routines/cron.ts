@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import type { CronFreq } from "@rakazo/core";
+import type { CronFreq } from "@allora/core";
 
 /** A schedule frequency as the schedule menus name it. */
 export function cronFreqLabel(freq: CronFreq): string {

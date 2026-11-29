@@ -9,9 +9,9 @@ import type {
   VoiceTranscribeRequest,
   VoiceUsage,
   VoiceVerifyResult,
-} from "@rakazo/adapter-kit";
-import { VoiceAccountError } from "@rakazo/adapter-kit";
-import { deadlineSignal } from "@rakazo/core";
+} from "@allora/adapter-kit";
+import { VoiceAccountError } from "@allora/adapter-kit";
+import { deadlineSignal } from "@allora/core";
 import {
   readVoiceAudio,
   readVoiceJson,

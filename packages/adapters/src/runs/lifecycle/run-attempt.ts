@@ -1,6 +1,6 @@
-import type { AgentContextStrategy } from "@rakazo/adapter-kit";
-import type { RunStatus } from "@rakazo/contracts";
-import { BACKGROUND_HELPER_TRIGGER, isTerminal } from "@rakazo/core";
+import type { AgentContextStrategy } from "@allora/adapter-kit";
+import type { RunStatus } from "@allora/contracts";
+import { BACKGROUND_HELPER_TRIGGER, isTerminal } from "@allora/core";
 import {
   accountDeactivated,
   appendEventInTransaction,
@@ -12,8 +12,8 @@ import {
   readRunTimingFields,
   retryWhileDatabaseUnavailable,
   settleReleasedTakeoverCards,
-} from "@rakazo/db";
-import { bestEffort, enrichLogContext, getLogger } from "@rakazo/logging";
+} from "@allora/db";
+import { bestEffort, enrichLogContext, getLogger } from "@allora/logging";
 import type { ComputerExecutionLease } from "../../computers/computer-lifecycle.js";
 import {
   acquireComputerExecutionLease,

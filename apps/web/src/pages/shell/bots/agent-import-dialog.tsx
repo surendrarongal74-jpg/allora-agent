@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro";
-import type { Bot } from "@rakazo/contracts";
-import { Dialog, DialogContent, DialogTitle } from "@rakazo/ui-web";
+import type { Bot } from "@allora/contracts";
+import { Dialog, DialogContent, DialogTitle } from "@allora/ui-web";
 import { useRef } from "react";
 import { AgentImportForm } from "./agent-import";
 

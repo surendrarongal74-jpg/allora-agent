@@ -92,9 +92,9 @@ describe.skipIf(!enabled)("persisted source-verified history followups", () => {
           },
         ],
       });
-      const dataDir = await mkdtemp(path.join(tmpdir(), "rakazo-history-followup-"));
+      const dataDir = await mkdtemp(path.join(tmpdir(), "allora-history-followup-"));
       try {
-        const { createApp } = await import("@rakazo/api/app");
+        const { createApp } = await import("@allora/api/app");
         const result = await runTrial(
           {
             id: "synthetic-source-verified-followups",

@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import type { Ticket, TicketStatus } from "@rakazo/contracts";
+import type { Ticket, TicketStatus } from "@allora/contracts";
 import { useState } from "react";
 import { ActivityIndicator, Alert, StyleSheet, Text, View } from "react-native";
 import { NativeActionButton } from "../components/native/native-action-button";

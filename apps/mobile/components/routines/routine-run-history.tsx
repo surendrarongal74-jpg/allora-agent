@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { RoutineRun } from "@rakazo/contracts";
-import { formatRoutineRunAt } from "@rakazo/core";
-import { routineRunLateLabel, runStatusLabel } from "@rakazo/i18n/activity";
+import type { RoutineRun } from "@allora/contracts";
+import { formatRoutineRunAt } from "@allora/core";
+import { routineRunLateLabel, runStatusLabel } from "@allora/i18n/activity";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator } from "react-native";

@@ -1,11 +1,11 @@
 import type { Route } from "@playwright/test";
 import { expect, test } from "@playwright/test";
-import type { BillingStatus } from "@rakazo/contracts";
+import type { BillingStatus } from "@allora/contracts";
 import {
   BYOK_TIERS,
   SANDBOX_SIZE_HOURLY_COST_MICROS,
   sandboxAllowanceHours,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   captureScreenshot,
   completeOnboarding,
@@ -80,7 +80,7 @@ test("choose your own key or monthly credits, then add a one-time top-up", async
   page,
 }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `credit-choice-${stamp}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `credit-choice-${stamp}@allora.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   await page.route("**/api/auth/capabilities", async (route) => {
     const response = await route.fetch();
@@ -304,7 +304,7 @@ test("choose your own key or monthly credits, then add a one-time top-up", async
 });
 
 test("delete an unpaid organization from the plan choice", async ({ page }, testInfo) => {
-  await signup(page, `org-paywall-${Date.now()}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `org-paywall-${Date.now()}@allora.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   const work = await rpc<{ id: string; defaultSpaceId: string }>(page, "organizations/create", {
     name: "Work",
@@ -317,13 +317,13 @@ test("delete an unpaid organization from the plan choice", async ({ page }, test
   await page.route("**/rpc/bootstrap", (route) => enableBilling(route, "bootstrap"));
   // Only the new organization is unpaid.
   await page.route("**/rpc/billing/status", async (route) => {
-    const unpaid = route.request().headers()["x-rakazo-space-id"] === work.defaultSpaceId;
+    const unpaid = route.request().headers()["x-allora-space-id"] === work.defaultSpaceId;
     await route.fulfill({
       json: { json: billingStatus(unpaid ? {} : { access: true, state: "active" }) },
     });
   });
   await page.evaluate(
-    (spaceId) => window.localStorage.setItem("rakazo:space-id", spaceId),
+    (spaceId) => window.localStorage.setItem("allora:space-id", spaceId),
     work.defaultSpaceId,
   );
   await page.reload();
@@ -346,7 +346,7 @@ test("delete an unpaid organization from the plan choice", async ({ page }, test
 
 test("start the own-key plan billed yearly", async ({ page }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `byok-yearly-${stamp}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `byok-yearly-${stamp}@allora.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   await page.route("**/api/auth/capabilities", async (route) => {
     const response = await route.fetch();
@@ -385,7 +385,7 @@ test("start the own-key plan billed yearly", async ({ page }, testInfo) => {
 });
 
 test("an early user whose free period ended can still self-host", async ({ page }, testInfo) => {
-  await signup(page, `free-ended-${Date.now()}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `free-ended-${Date.now()}@allora.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   await page.route("**/api/auth/capabilities", async (route) => {
     const response = await route.fetch();
@@ -407,13 +407,13 @@ test("an early user whose free period ended can still self-host", async ({ page 
   await page.reload();
   await expect(page.getByRole("link", { name: "self-host" })).toHaveAttribute(
     "href",
-    "https://rakazo.com/docs/self-host",
+    "https://github.com/surendrarongal74-jpg/allora-agent/blob/main/docs/self-host.md",
   );
   await captureScreenshot(page, testInfo, "billing-free-period-ended");
 });
 
 test("end an own-key trial early to get full computer hours", async ({ page }, testInfo) => {
-  await signup(page, `trial-end-${Date.now()}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `trial-end-${Date.now()}@allora.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   await page.route("**/api/auth/capabilities", async (route) => {
     const response = await route.fetch();
@@ -460,7 +460,7 @@ test("end an own-key trial early to get full computer hours", async ({ page }, t
 test("a cancelled trial explains its missing computer hours and offers renewal", async ({
   page,
 }, testInfo) => {
-  await signup(page, `trial-cancelled-${Date.now()}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `trial-cancelled-${Date.now()}@allora.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   await page.route("**/api/auth/capabilities", async (route) => {
     const response = await route.fetch();
@@ -501,7 +501,7 @@ test("a cancelled trial explains its missing computer hours and offers renewal",
 });
 
 test("switch a monthly own-key plan to yearly", async ({ page }, testInfo) => {
-  await signup(page, `byok-switch-${Date.now()}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `byok-switch-${Date.now()}@allora.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   await page.route("**/api/auth/capabilities", async (route) => {
     const response = await route.fetch();
@@ -546,7 +546,7 @@ test("switch a monthly own-key plan to yearly", async ({ page }, testInfo) => {
 });
 
 test("move an own-key plan to a bigger tier", async ({ page }, testInfo) => {
-  await signup(page, `byok-tier-${Date.now()}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `byok-tier-${Date.now()}@allora.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   await page.route("**/api/auth/capabilities", async (route) => {
     const response = await route.fetch();
@@ -632,7 +632,7 @@ test("move an own-key plan to a bigger tier", async ({ page }, testInfo) => {
 test("computers settings set each cloud computer's size within the plan", async ({
   page,
 }, testInfo) => {
-  await signup(page, `computer-size-${Date.now()}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `computer-size-${Date.now()}@allora.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   await page.route("**/api/auth/capabilities", async (route) => {
     const response = await route.fetch();
@@ -718,7 +718,7 @@ test("computers settings set each cloud computer's size within the plan", async 
 test("yearly billing shows the monthly computer reset separately from renewal", async ({
   page,
 }, testInfo) => {
-  await signup(page, `annual-hours-${Date.now()}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `annual-hours-${Date.now()}@allora.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   await page.route("**/api/auth/capabilities", async (route) => {
     const response = await route.fetch();

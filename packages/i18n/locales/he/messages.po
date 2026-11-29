@@ -9265,12 +9265,12 @@ msgid "ALLORA credits"
 msgstr "קרדיטים של ALLORA"
 
 #: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "ALLORA is free to self-host. If you'd like to support it, subscribers can email support@rakazo.com for help."
-msgstr "ALLORA זמין לאירוח עצמי בחינם. אם ברצונך לתמוך בו, מנויים יכולים לפנות לעזרה בכתובת support@rakazo.com."
+msgid "ALLORA is free to self-host. If you'd like to support it, subscribers can email support@allora.com for help."
+msgstr "ALLORA זמין לאירוח עצמי בחינם. אם ברצונך לתמוך בו, מנויים יכולים לפנות לעזרה בכתובת support@allora.com."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "rakazo-shared and IDs starting with bot- are reserved for ALLORA."
-msgstr "rakazo-shared ומזהים שמתחילים ב-bot- שמורים ל-ALLORA."
+msgid "allora-shared and IDs starting with bot- are reserved for ALLORA."
+msgstr "allora-shared ומזהים שמתחילים ב-bot- שמורים ל-ALLORA."
 
 #: apps/mobile/app/(settings)/account.tsx
 msgid "Rate ALLORA"

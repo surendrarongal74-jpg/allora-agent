@@ -1,8 +1,8 @@
 import type { OAuthAuth, OAuthCredential } from "@earendil-works/pi-ai";
 import { builtinModels } from "@earendil-works/pi-ai/providers/all";
-import type { ModelCredentialFailedState, ModelCredentialRetireReason } from "@rakazo/adapter-kit";
-import { canonicalPiProviderId } from "@rakazo/contracts";
-import { getLogger } from "@rakazo/logging";
+import type { ModelCredentialFailedState, ModelCredentialRetireReason } from "@allora/adapter-kit";
+import { canonicalPiProviderId } from "@allora/contracts";
+import { getLogger } from "@allora/logging";
 import type { StoredModelSecret } from "../../../models/model-secret.js";
 import {
   keptModelSettings,

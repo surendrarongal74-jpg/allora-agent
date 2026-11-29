@@ -2,8 +2,8 @@ import {
   continuedSenderMessageIds,
   resolvePersonaColorDef,
   shouldShowBotSenderName,
-} from "@rakazo/core";
-import { botColors, darkTokens } from "@rakazo/ui-tokens";
+} from "@allora/core";
+import { botColors, darkTokens } from "@allora/ui-tokens";
 import type { ComponentProps } from "react";
 import { createContext } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -36,7 +36,7 @@ vi.mock("../../lib/api/network-cache", () => ({ clearNetworkCache: vi.fn() }));
 vi.mock("../../lib/artifacts/artifact-open", () => ({ openMobileArtifact: vi.fn() }));
 vi.mock("../../lib/native/native", () => ({ native: {}, useResolvedAppearance: () => "dark" }));
 
-vi.mock("@rakazo/chat-ui/native", () => ({
+vi.mock("@allora/chat-ui/native", () => ({
   MarkdownLongPressContext: createContext(undefined),
   ChatMarkdown: () => null,
   withBlockMentions: <T,>(blocks: T) => blocks,

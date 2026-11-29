@@ -1,10 +1,10 @@
 import { Trans } from "@lingui/react/macro";
-import type { Bot } from "@rakazo/contracts";
-import { DEFAULT_NEW_BOT_AVATAR_SET, hasLab } from "@rakazo/contracts";
-import { chatWoke } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
-import { Button } from "@rakazo/ui-web";
-import { useIsMobile } from "@rakazo/ui-web/hooks/use-mobile";
+import type { Bot } from "@allora/contracts";
+import { DEFAULT_NEW_BOT_AVATAR_SET, hasLab } from "@allora/contracts";
+import { chatWoke } from "@allora/core";
+import { bestEffort } from "@allora/logging/best-effort";
+import { Button } from "@allora/ui-web";
+import { useIsMobile } from "@allora/ui-web/hooks/use-mobile";
 import { useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 import type { Ref } from "react";

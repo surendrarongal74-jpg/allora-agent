@@ -1,6 +1,6 @@
-import { getLogger, monitoringUserId } from "@rakazo/logging";
-import { markExpectedFailure } from "@rakazo/logging/hono";
-import type { MonitoringConfig } from "@rakazo/logging/monitoring";
+import { getLogger, monitoringUserId } from "@allora/logging";
+import { markExpectedFailure } from "@allora/logging/hono";
+import type { MonitoringConfig } from "@allora/logging/monitoring";
 import { Hono } from "hono";
 import type { AppEnv } from "../env.js";
 import { requestBodyLimit } from "../http/request-body-limit.js";

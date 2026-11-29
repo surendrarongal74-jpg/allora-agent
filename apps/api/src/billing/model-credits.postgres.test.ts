@@ -1,9 +1,9 @@
-import { BillingPaymentNotCompletedError } from "@rakazo/adapter-kit";
-import { BillingEmulator } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { BYOK_TIERS } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { asSystem, billingAccountForOrganization, createDb } from "@rakazo/db";
+import { BillingPaymentNotCompletedError } from "@allora/adapter-kit";
+import { BillingEmulator } from "@allora/adapters";
+import type { Actor } from "@allora/contracts";
+import { BYOK_TIERS } from "@allora/contracts";
+import type { PrismaClient } from "@allora/db";
+import { asSystem, billingAccountForOrganization, createDb } from "@allora/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { createBillingService, TRIAL_DAYS } from "./billing.js";
 
@@ -16,7 +16,7 @@ dbTests("model credit billing service", () => {
   const actor: Actor = {
     userId,
     spaceId,
-    email: `credit-${stamp}@rakazo.test`,
+    email: `credit-${stamp}@allora.test`,
     isDeploymentOwner: false,
   };
   const provider = new BillingEmulator({ modelCredits: true, namespace: `credits-${stamp}` });

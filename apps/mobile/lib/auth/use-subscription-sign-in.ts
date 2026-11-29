@@ -1,12 +1,12 @@
 import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
+import { useTimeout } from "@allora/chat-ui/hooks";
 import type {
   AnalyticsModelSignInStep,
   ModelOAuthBegin,
   ModelSignInCancelReason,
   ThinkingLevel,
-} from "@rakazo/contracts";
-import { clampCatalogThinkingLevel } from "@rakazo/core";
+} from "@allora/contracts";
+import { clampCatalogThinkingLevel } from "@allora/core";
 import * as Clipboard from "expo-clipboard";
 import type { RefObject } from "react";
 import { useCallback, useRef, useState } from "react";

@@ -1,14 +1,14 @@
-import { planLimitsReader, readMemberPlanLimits, resolveBotWorkspacePath } from "@rakazo/adapters";
-import type { ExportManifest, UsageRecord } from "@rakazo/contracts";
-import { attachmentMaxBytes, MediaModelRoleSchema, resolveBotAvatarSet } from "@rakazo/contracts";
+import { planLimitsReader, readMemberPlanLimits, resolveBotWorkspacePath } from "@allora/adapters";
+import type { ExportManifest, UsageRecord } from "@allora/contracts";
+import { attachmentMaxBytes, MediaModelRoleSchema, resolveBotAvatarSet } from "@allora/contracts";
 import {
   AttachmentValidationError,
   ClientError,
   validTimezoneOrUtc,
   wallClock,
   zonedDateTime,
-} from "@rakazo/core";
-import { IsolationError, LISTED_ARTIFACT, Prisma, parseComputerMode } from "@rakazo/db";
+} from "@allora/core";
+import { IsolationError, LISTED_ARTIFACT, Prisma, parseComputerMode } from "@allora/db";
 import { requireIdentityConfirmation } from "../auth/identity-confirmation.js";
 import {
   createOwnedArtifact,

@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: rakazo-web\n"
+"Project-Id-Version: allora-web\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-26 00:00+0000\n"
 "PO-Revision-Date: \n"
@@ -9266,12 +9266,12 @@ msgid "ALLORA credits"
 msgstr "ALLORA 額度"
 
 #: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "ALLORA is free to self-host. If you'd like to support it, subscribers can email support@rakazo.com for help."
-msgstr "ALLORA 可免費自行託管。如果你想支持 ALLORA，訂閱者可寄信至 support@rakazo.com 取得協助。"
+msgid "ALLORA is free to self-host. If you'd like to support it, subscribers can email support@allora.com for help."
+msgstr "ALLORA 可免費自行託管。如果你想支持 ALLORA，訂閱者可寄信至 support@allora.com 取得協助。"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "rakazo-shared and IDs starting with bot- are reserved for ALLORA."
-msgstr "rakazo-shared 與以 bot- 開頭的 ID 保留給 ALLORA 使用。"
+msgid "allora-shared and IDs starting with bot- are reserved for ALLORA."
+msgstr "allora-shared 與以 bot- 開頭的 ID 保留給 ALLORA 使用。"
 
 #: apps/mobile/app/(settings)/account.tsx
 msgid "Rate ALLORA"

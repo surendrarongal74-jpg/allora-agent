@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
-import type { AgentImportSetupItem, AgentImportSetupState } from "@rakazo/contracts";
+import type { AgentImportSetupItem, AgentImportSetupState } from "@allora/contracts";
 import {
   importSetupStateInput,
   isImportSetupComplete,
   isImportSetupDone,
   isImportSetupVerifiable,
   isRetiredImportSetup,
-} from "@rakazo/core";
-import { typeScale } from "@rakazo/ui-tokens";
+} from "@allora/core";
+import { typeScale } from "@allora/ui-tokens";
 import type { Href } from "expo-router";
 import { useRouter } from "expo-router";
 import { useEffect, useRef } from "react";

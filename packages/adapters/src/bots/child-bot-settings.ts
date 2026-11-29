@@ -1,8 +1,8 @@
-import type { VoiceInfo } from "@rakazo/contracts";
-import { ComputerModeSchema } from "@rakazo/contracts";
-import { ClientError, redactSecrets } from "@rakazo/core";
-import type { ThreadEvents } from "@rakazo/db";
-import { commitBotUpdate, createRepos } from "@rakazo/db";
+import type { VoiceInfo } from "@allora/contracts";
+import { ComputerModeSchema } from "@allora/contracts";
+import { ClientError, redactSecrets } from "@allora/core";
+import type { ThreadEvents } from "@allora/db";
+import { commitBotUpdate, createRepos } from "@allora/db";
 import type { FleetCardSummary } from "../approvals/approval-ask.js";
 import { approvalDetailLength, MAX_APPROVAL_SUMMARY_LENGTH } from "../approvals/approval-ask.js";
 import type { BotComputerSwitchDeps } from "../computers/bot-computer-switch.js";

@@ -1,5 +1,5 @@
-import type { SpaceChangeKind } from "@rakazo/contracts";
-import { refreshQueriesAfterSignal } from "@rakazo/core";
+import type { SpaceChangeKind } from "@allora/contracts";
+import { refreshQueriesAfterSignal } from "@allora/core";
 import type { QueryFilters } from "@tanstack/react-query";
 import { queryClient } from "./query";
 import type { RpcClient } from "./rpc";

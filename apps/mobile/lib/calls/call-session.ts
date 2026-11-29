@@ -1,6 +1,6 @@
 import { ph, t } from "@lingui/core/macro";
-import type { BotAvatarSet } from "@rakazo/contracts";
-import type { CallExchange } from "@rakazo/core";
+import type { BotAvatarSet } from "@allora/contracts";
+import type { CallExchange } from "@allora/core";
 import {
   AiConsentBlocked,
   abortableDelay,
@@ -17,7 +17,7 @@ import {
   spokenMemory,
   WAITING_ON_USER_RUN_STATUSES,
   withBotSpeech,
-} from "@rakazo/core";
+} from "@allora/core";
 import { useSyncExternalStore } from "react";
 import type { ApiRequestContext } from "../api/api";
 import { configureSessionEndHangUp } from "../api/api-server";

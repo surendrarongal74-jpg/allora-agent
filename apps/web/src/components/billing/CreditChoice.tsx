@@ -1,13 +1,13 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { BillingStatus, ByokInterval } from "@rakazo/contracts";
+import type { BillingStatus, ByokInterval } from "@allora/contracts";
 import {
   DEFAULT_MONTHLY_CREDIT_AMOUNT,
   ModelCreditAmountSchema,
   SELF_HOST_URL,
-} from "@rakazo/contracts";
-import { formatBillingAmount, formatMonthlyPrice } from "@rakazo/i18n/billing";
-import { bestEffort } from "@rakazo/logging/best-effort";
-import { Button, Card, CardContent, CardFooter, CardHeader } from "@rakazo/ui-web";
+} from "@allora/contracts";
+import { formatBillingAmount, formatMonthlyPrice } from "@allora/i18n/billing";
+import { bestEffort } from "@allora/logging/best-effort";
+import { Button, Card, CardContent, CardFooter, CardHeader } from "@allora/ui-web";
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";

@@ -1,10 +1,10 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { LoginFieldInput } from "@rakazo/contracts";
-import { normalizeOneTimeCode, vaultKind } from "@rakazo/contracts";
-import { isQuestionAskBlock, isSecretAskBlock, siteHost } from "@rakazo/core";
-import { secretAnswerErrorText } from "@rakazo/i18n/vault";
-import { fontWeight, typeScale } from "@rakazo/ui-tokens";
+import type { LoginFieldInput } from "@allora/contracts";
+import { normalizeOneTimeCode, vaultKind } from "@allora/contracts";
+import { isQuestionAskBlock, isSecretAskBlock, siteHost } from "@allora/core";
+import { secretAnswerErrorText } from "@allora/i18n/vault";
+import { fontWeight, typeScale } from "@allora/ui-tokens";
 import { useRef, useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import type { MobileMessage } from "../../lib/api/mobile-types";

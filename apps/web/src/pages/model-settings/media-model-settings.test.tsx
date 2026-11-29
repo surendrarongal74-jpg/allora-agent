@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { i18n } from "@lingui/core";
-import type { MediaModelsView } from "@rakazo/contracts";
-import { flush } from "@rakazo/core/test-async";
+import type { MediaModelsView } from "@allora/contracts";
+import { flush } from "@allora/core/test-async";
 import { notifyManager, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act } from "react";

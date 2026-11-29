@@ -1,6 +1,6 @@
-import { BotSecretName, botSecretSubmissionSchema } from "@rakazo/contracts";
-import { createStreamingRedactor, displayName, redactSecrets } from "@rakazo/core";
-import { runCodeKind, runLoginKind, runSecretKind, spaceIsShared } from "@rakazo/db";
+import { BotSecretName, botSecretSubmissionSchema } from "@allora/contracts";
+import { createStreamingRedactor, displayName, redactSecrets } from "@allora/core";
+import { runCodeKind, runLoginKind, runSecretKind, spaceIsShared } from "@allora/db";
 import {
   completeExternalEffect,
   replaceCompletedExternalEffectResult,

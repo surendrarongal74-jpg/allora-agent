@@ -10,24 +10,24 @@ import type {
   MessagingSurface,
   SecretStore,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
-import type { LabFeature } from "@rakazo/contracts";
+} from "@allora/adapter-kit";
+import type { LabFeature } from "@allora/contracts";
 import {
   attachmentCountFromEnv,
   availableChatApps,
   messagingProviderName,
   phoneCallSettings,
   uploadSizeFromEnv,
-} from "@rakazo/core";
-import { resolveEncryptionKey } from "@rakazo/core/node/secrets-guard";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@allora/core";
+import { resolveEncryptionKey } from "@allora/core/node/secrets-guard";
+import type { PrismaClient, ThreadEvents } from "@allora/db";
 import {
   chatHistoryRetentionDays,
   createChatHistoryPruner,
   createRetentionPruner,
   createSecurityEventPruner,
   securityEventRetentionDays,
-} from "@rakazo/db";
+} from "@allora/db";
 import { cliModelRuntime } from "../../cli-models/runtime.js";
 import { reconcileCloudAgents } from "../../cloud-agents/cloud-agent-service.js";
 import { createIdleComputerSweeper } from "../../computers/computer-idle.js";

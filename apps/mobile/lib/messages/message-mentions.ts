@@ -1,8 +1,8 @@
-import type { MentionLink } from "@rakazo/chat-ui/native";
-import { plainTextLinkParts } from "@rakazo/chat-ui/native";
-import type { BotAvatarSet } from "@rakazo/contracts";
-import type { MentionTextPart } from "@rakazo/core";
-import { displayName, everyoneWords, groupMentionNames, splitMentionText } from "@rakazo/core";
+import type { MentionLink } from "@allora/chat-ui/native";
+import { plainTextLinkParts } from "@allora/chat-ui/native";
+import type { BotAvatarSet } from "@allora/contracts";
+import type { MentionTextPart } from "@allora/core";
+import { displayName, everyoneWords, groupMentionNames, splitMentionText } from "@allora/core";
 import { createContext } from "react";
 
 /** Colors and opens the bots a reply announces where its text names them. */

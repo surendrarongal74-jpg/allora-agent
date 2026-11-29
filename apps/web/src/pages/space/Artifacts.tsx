@@ -1,10 +1,10 @@
 import { t } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@rakazo/chat-ui/web";
-import type { Artifact, Bot } from "@rakazo/contracts";
-import { artifactPreviewKind } from "@rakazo/contracts";
-import { artifactTypeLabel } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
+import { ChatMarkdown } from "@allora/chat-ui/web";
+import type { Artifact, Bot } from "@allora/contracts";
+import { artifactPreviewKind } from "@allora/contracts";
+import { artifactTypeLabel } from "@allora/core";
+import { writeSaved } from "@allora/core/query";
 import {
   BotAvatar,
   Button,
@@ -26,7 +26,7 @@ import {
   Spinner,
   ToggleGroup,
   ToggleGroupItem,
-} from "@rakazo/ui-web";
+} from "@allora/ui-web";
 import { skipToken, useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Check,
@@ -69,7 +69,7 @@ import { useRedrawAtMidnight } from "../shell/chat/use-redraw-at-midnight";
 type ViewMode = "grid" | "list";
 type DateFilter = "all" | "today" | "week" | "month";
 const viewModePreference = createStoredPreference<ViewMode>({
-  key: "rakazo:artifacts-view-mode",
+  key: "allora:artifacts-view-mode",
   parse: (raw) => (raw === "list" ? "list" : "grid"),
   serialize: (mode) => mode,
 });

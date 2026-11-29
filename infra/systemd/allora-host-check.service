@@ -1,0 +1,13 @@
+[Unit]
+Description=Check host storage, backup health and SSH access rules
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/allora/backup.env
+ExecStart=/usr/local/sbin/allora-host-check
+StateDirectory=allora/alerts
+StateDirectoryMode=0700
+ProtectSystem=strict
+ReadWritePaths=/var/lib/allora/alerts
+ProtectHome=true
+PrivateTmp=true

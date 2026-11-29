@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import type { BotTemplate } from "@rakazo/contracts";
+import type { BotTemplate } from "@allora/contracts";
 
 export type BotTemplateCopy = Pick<BotTemplate, "name" | "summary" | "sample">;
 

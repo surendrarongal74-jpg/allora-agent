@@ -1,12 +1,12 @@
 import type { MenuAction } from "@expo/ui/community/menu";
 import { useLingui } from "@lingui/react/macro";
-import type { ModelCatalogEntry, ModelCredential } from "@rakazo/contracts";
+import type { ModelCatalogEntry, ModelCredential } from "@allora/contracts";
 import {
   canonicalPiProviderId,
   MAX_MODEL_CONNECTION_LABEL,
   modelConnectionNames,
-} from "@rakazo/contracts";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
+} from "@allora/contracts";
+import { localizeModelEntry } from "@allora/i18n/model-provider";
 import { Alert, Platform } from "react-native";
 import { useConfirmModelDisconnect } from "../../lib/models/model-disconnect";
 import { SettingsGroup, SettingsRow } from "../settings/settings-group";

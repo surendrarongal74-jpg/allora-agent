@@ -5,13 +5,13 @@ import type {
   ModelBilling,
   ModelCredentialFailedState,
   ModelCredentialRetireReason,
-} from "@rakazo/adapter-kit";
+} from "@allora/adapter-kit";
 import {
   canonicalPiProviderId,
   creditOfferingFromConnectionId,
   OPENAI_COMPATIBLE_PROVIDER_ID,
-} from "@rakazo/contracts";
-import { MISSING_MODEL_RUN_ERROR, savedThinkingLevel } from "@rakazo/core";
+} from "@allora/contracts";
+import { MISSING_MODEL_RUN_ERROR, savedThinkingLevel } from "@allora/core";
 import {
   approvedModelCreditOffering,
   modelCreditOfferings,

@@ -1,15 +1,15 @@
-import type { ConnectorCatalogItem } from "@rakazo/adapter-kit";
+import type { ConnectorCatalogItem } from "@allora/adapter-kit";
 import {
   isLazyCatalogControlRoute,
   planLiveConnectionSync,
   sanitizeIntegrationError,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import type { AppPermissionTool } from "@rakazo/core";
-import { appToolApprovalKey, availableChatApps, isAvailableChatApp } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
-import { IsolationError, recordSecurityEvent } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/adapters";
+import type { Actor } from "@allora/contracts";
+import type { AppPermissionTool } from "@allora/core";
+import { appToolApprovalKey, availableChatApps, isAvailableChatApp } from "@allora/core";
+import type { Prisma } from "@allora/db";
+import { IsolationError, recordSecurityEvent } from "@allora/db";
+import { getLogger } from "@allora/logging";
 import { connectionCreatedEvent } from "../auth/security-audit.js";
 import {
   beginConnection,

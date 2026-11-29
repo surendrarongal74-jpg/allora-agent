@@ -1,8 +1,8 @@
 import path from "node:path";
-import type { AgentToolExecutionResult, ProcessEvent } from "@rakazo/adapter-kit";
-import type { ApprovalMode } from "@rakazo/core";
-import { redactSecrets } from "@rakazo/core";
-import { sandboxCommandTimeoutMs } from "@rakazo/core/node/sandbox-command";
+import type { AgentToolExecutionResult, ProcessEvent } from "@allora/adapter-kit";
+import type { ApprovalMode } from "@allora/core";
+import { redactSecrets } from "@allora/core";
+import { sandboxCommandTimeoutMs } from "@allora/core/node/sandbox-command";
 import { z } from "zod";
 import type { HostComputerEnvironment } from "../../computers/host/host-computer-protocol.js";
 import { nativeShellCommandArgv } from "../../computers/host/native-shell.js";

@@ -1,8 +1,8 @@
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import * as adapters from "@rakazo/adapters";
-import { listPiCatalog, serializeModelSecret } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { getLogger } from "@rakazo/logging";
+import { SecretStoreUnavailableError } from "@allora/adapter-kit";
+import * as adapters from "@allora/adapters";
+import { listPiCatalog, serializeModelSecret } from "@allora/adapters";
+import type { Actor } from "@allora/contracts";
+import { getLogger } from "@allora/logging";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -247,7 +247,7 @@ describe("model backup settings API", () => {
       ...owner,
       userId: "user-two",
       spaceId: "space-two",
-      email: "two@rakazo.test",
+      email: "two@allora.test",
     };
     const kept = { userId: owner.userId, provider: "openrouter", modelId: "keep", position: 0 };
     const { rows, call, userModelRoleChoice } = setup({ actor, existing: [kept] });
@@ -307,9 +307,9 @@ describe("role-based model settings API", () => {
 
     function clearApprovalEnvironment() {
       for (const key of [
-        "RAKAZO_AUTO_REVIEW_PROVIDER",
-        "RAKAZO_AUTO_REVIEW_MODEL",
-        "RAKAZO_LOCAL_MODELS",
+        "ALLORA_AUTO_REVIEW_PROVIDER",
+        "ALLORA_AUTO_REVIEW_MODEL",
+        "ALLORA_LOCAL_MODELS",
         "PI_DEFAULT_PROVIDER",
         "PI_DEFAULT_MODEL",
         "PI_DEFAULT_CREDENTIALS",
@@ -351,7 +351,7 @@ describe("role-based model settings API", () => {
         if (configuration === "connection") {
           vi.mocked(prisma.userModelCredential.findMany).mockResolvedValue(credentials);
         }
-        if (configuration === "local") vi.stubEnv("RAKAZO_LOCAL_MODELS", "local-judge");
+        if (configuration === "local") vi.stubEnv("ALLORA_LOCAL_MODELS", "local-judge");
         const { response } = await call("models/role", { role: "approval" });
         expect(response.status).toBe(200);
         expect((await response.json()).json.deploymentPrimary).toMatchObject({
@@ -381,7 +381,7 @@ describe("role-based model settings API", () => {
 
     it("marks a verifier the deployment pays for as included", async () => {
       clearApprovalEnvironment();
-      vi.stubEnv("RAKAZO_AUTO_REVIEW_PROVIDER", "jev");
+      vi.stubEnv("ALLORA_AUTO_REVIEW_PROVIDER", "jev");
       vi.stubEnv("TYPESAFE_API_KEY", "fake-key");
       const { call } = setup({ credits: true });
       const { response } = await call("models/role", { role: "approval" });
@@ -405,8 +405,8 @@ describe("role-based model settings API", () => {
 
     it("keeps an approval default served by a connection stored under a provider alias", async () => {
       clearApprovalEnvironment();
-      vi.stubEnv("RAKAZO_AUTO_REVIEW_PROVIDER", "azure");
-      vi.stubEnv("RAKAZO_AUTO_REVIEW_MODEL", "gpt-4o");
+      vi.stubEnv("ALLORA_AUTO_REVIEW_PROVIDER", "azure");
+      vi.stubEnv("ALLORA_AUTO_REVIEW_MODEL", "gpt-4o");
       const { call } = setup({ credentialProvider: "azure-openai-responses" });
       const { response } = await call("models/role", { role: "approval" });
       expect(response.status).toBe(200);
@@ -440,8 +440,8 @@ describe("role-based model settings API", () => {
       "checks whether a compatible connection enables the approval model: %s",
       async (enabled) => {
         clearApprovalEnvironment();
-        vi.stubEnv("RAKAZO_AUTO_REVIEW_PROVIDER", "openai-compatible");
-        vi.stubEnv("RAKAZO_AUTO_REVIEW_MODEL", "judge");
+        vi.stubEnv("ALLORA_AUTO_REVIEW_PROVIDER", "openai-compatible");
+        vi.stubEnv("ALLORA_AUTO_REVIEW_MODEL", "judge");
         const { call } = setup({
           compatible: { enabledModelIds: enabled ? ["judge"] : ["other"], defaultModel: "other" },
         });
@@ -457,8 +457,8 @@ describe("role-based model settings API", () => {
       "checks the current private endpoint policy for an approval default: %s",
       async (allowPrivateEndpoint) => {
         clearApprovalEnvironment();
-        vi.stubEnv("RAKAZO_AUTO_REVIEW_PROVIDER", "openai-compatible");
-        vi.stubEnv("RAKAZO_AUTO_REVIEW_MODEL", "judge");
+        vi.stubEnv("ALLORA_AUTO_REVIEW_PROVIDER", "openai-compatible");
+        vi.stubEnv("ALLORA_AUTO_REVIEW_MODEL", "judge");
         const { call } = setup({
           allowPrivateEndpoint,
           compatible: { enabledModelIds: ["judge"], defaultModel: "judge" },
@@ -475,9 +475,9 @@ describe("role-based model settings API", () => {
       "checks the current public endpoint policy for an approval default: %s",
       async (allowPublic) => {
         clearApprovalEnvironment();
-        vi.stubEnv("RAKAZO_AUTO_REVIEW_PROVIDER", "openai-compatible");
-        vi.stubEnv("RAKAZO_AUTO_REVIEW_MODEL", "judge");
-        vi.stubEnv("RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC", allowPublic ? "1" : "0");
+        vi.stubEnv("ALLORA_AUTO_REVIEW_PROVIDER", "openai-compatible");
+        vi.stubEnv("ALLORA_AUTO_REVIEW_MODEL", "judge");
+        vi.stubEnv("ALLORA_OPENAI_COMPAT_ALLOW_PUBLIC", allowPublic ? "1" : "0");
         const { call } = setup({
           compatible: {
             enabledModelIds: ["judge"],
@@ -499,9 +499,9 @@ describe("role-based model settings API", () => {
       { name: "custom headers", apiKey: undefined, headers: { "X-Auth": "fake-model-header" } },
     ])("checks public transport security with $name", async ({ apiKey, headers }) => {
       clearApprovalEnvironment();
-      vi.stubEnv("RAKAZO_AUTO_REVIEW_PROVIDER", "openai-compatible");
-      vi.stubEnv("RAKAZO_AUTO_REVIEW_MODEL", "judge");
-      vi.stubEnv("RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC", "1");
+      vi.stubEnv("ALLORA_AUTO_REVIEW_PROVIDER", "openai-compatible");
+      vi.stubEnv("ALLORA_AUTO_REVIEW_MODEL", "judge");
+      vi.stubEnv("ALLORA_OPENAI_COMPAT_ALLOW_PUBLIC", "1");
       for (const secure of [true, false]) {
         const { call, deps } = setup({
           compatible: { enabledModelIds: ["judge"], defaultModel: "judge" },
@@ -529,8 +529,8 @@ describe("role-based model settings API", () => {
       "checks subscription access to an approval model against the live catalog: %s",
       async (listed) => {
         clearApprovalEnvironment();
-        vi.stubEnv("RAKAZO_AUTO_REVIEW_PROVIDER", "openai-codex");
-        vi.stubEnv("RAKAZO_AUTO_REVIEW_MODEL", "gpt-5.3-codex-spark");
+        vi.stubEnv("ALLORA_AUTO_REVIEW_PROVIDER", "openai-codex");
+        vi.stubEnv("ALLORA_AUTO_REVIEW_MODEL", "gpt-5.3-codex-spark");
         const { call, deps } = setup({
           credentialProvider: "openai-codex",
           codexCatalog: {
@@ -860,7 +860,7 @@ describe("role-based model settings API", () => {
       .mockImplementation(async ({ secretId }) =>
         secretId === "credential-personal-secret" ? bundled : [...bundled, ...liveOnly],
       );
-    vi.stubEnv("RAKAZO_LIVE_MODEL_CATALOG", "on");
+    vi.stubEnv("ALLORA_LIVE_MODEL_CATALOG", "on");
     try {
       const catalog = (await (await call("models/forRole", { role: "main" })).response.json())
         .json as Array<{ id: string; credentialIds?: string[] }>;

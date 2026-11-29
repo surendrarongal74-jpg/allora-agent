@@ -14,11 +14,11 @@ import type {
   MessagingSendRequest,
   MessagingSendResult,
   MessagingSurface,
-} from "@rakazo/adapter-kit";
+} from "@allora/adapter-kit";
 
-import { trimEndChars } from "@rakazo/contracts";
-import { deadlineSignal, MAX_RETRY_AFTER_MS, withAbort } from "@rakazo/core";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import { trimEndChars } from "@allora/contracts";
+import { deadlineSignal, MAX_RETRY_AFTER_MS, withAbort } from "@allora/core";
+import { bestEffort, getLogger } from "@allora/logging";
 import type { Adapter, Attachment, Message, PostableMarkdown, Root, Thread } from "chat";
 import { Chat, isLinkNode, paragraph, parseMarkdown, root, text, toPlainText, walkAst } from "chat";
 import { getLarkTextParts } from "../providers/messaging/lark/text-parts.js";
@@ -187,7 +187,7 @@ export class ChatSdkMessagingSurface implements MessagingSurface {
       }
       const adapterName = platform.adapterName ?? platform.provider;
       const chat = new Chat({
-        userName: options.userName ?? "rakazo",
+        userName: options.userName ?? "allora",
         adapters: { [adapterName]: platform.adapter },
         state: createMemoryState(),
         // The SDK default ("drop") takes a per-conversation lock and discards

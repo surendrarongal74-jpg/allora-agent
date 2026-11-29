@@ -4,14 +4,14 @@ import type {
   NotificationProvider,
   ProductAnalytics,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
-import { notifyMemberMessage, wakeRun } from "@rakazo/adapters";
-import type { Actor, GroupMember, MessageBlock, ReplyPreview } from "@rakazo/contracts";
+} from "@allora/adapter-kit";
+import { notifyMemberMessage, wakeRun } from "@allora/adapters";
+import type { Actor, GroupMember, MessageBlock, ReplyPreview } from "@allora/contracts";
 import {
   GROUP_MEMBER_MIN,
   MessageBlock as MessageBlockSchema,
   resolveBotAvatarSet,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   BACKGROUND_HELPER_TRIGGER,
@@ -25,9 +25,9 @@ import {
   QUEUE_HOLDING_RUN_STATUSES,
   resolveGroupTargetBotIds,
   runReadsThreadHistory,
-} from "@rakazo/core";
-import { deriveMessageQuote, messageReplyPreview } from "@rakazo/core/message-quote";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@allora/core";
+import { deriveMessageQuote, messageReplyPreview } from "@allora/core/message-quote";
+import type { Prisma, PrismaClient, ThreadEvents } from "@allora/db";
 import {
   answerWaitingRunWithTextInTransaction,
   appendEventInTransaction,
@@ -46,8 +46,8 @@ import {
   THREAD_LOCK_TRANSACTION_OPTIONS,
   touchGroupUpdatedAt,
   withTransactionRetry,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@allora/db";
+import { getLogger } from "@allora/logging";
 import {
   buildSendPrompt,
   buildUserMessageBlocks,

@@ -4,15 +4,15 @@ import type {
   Connection,
   ConnectionCatalogItem,
   McpSourcePreset,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   catalogItemAccounts,
   catalogItemKey,
   connectCatalogItem,
   connectedAppMarks,
   isCatalogItemConnected,
-} from "@rakazo/core";
-import { fetchFresh, writeSaved } from "@rakazo/core/query";
+} from "@allora/core";
+import { fetchFresh, writeSaved } from "@allora/core/query";
 import { queryOptions, skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { optionalCatalogFeedProbe } from "../../lib/integrations/optional-catalog-feed";
@@ -201,7 +201,7 @@ export function usePluginConnections({
       const result = await connectCatalogItem(item, connections, {
         begin: (input) => rpc.connections.begin(input),
         complete: (input) => rpc.connections.complete(input),
-        openUrl: (url) => window.open(url, "rakazo-plugin-connect", "noopener,noreferrer"),
+        openUrl: (url) => window.open(url, "allora-plugin-connect", "noopener,noreferrer"),
         signal: controller.signal,
       });
       if (result.status === "aborted") return;

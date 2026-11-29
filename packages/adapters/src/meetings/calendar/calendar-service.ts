@@ -4,13 +4,13 @@ import type {
   MeetingCalendarEvent,
   MeetingCalendarProvider,
   MeetingJoinRequest,
-} from "@rakazo/adapter-kit";
-import { MeetingCalendarScheduleRejected, RetryJobLaterError } from "@rakazo/adapter-kit";
-import type { Actor, MeetingCalendarUpcoming } from "@rakazo/contracts";
-import { ClientError, deadlineSignal } from "@rakazo/core";
-import type { HeldLease, Prisma, PrismaClient } from "@rakazo/db";
-import { assertLeaseHeld, LeaseHeldError, runAsSystem, withLease } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@allora/adapter-kit";
+import { MeetingCalendarScheduleRejected, RetryJobLaterError } from "@allora/adapter-kit";
+import type { Actor, MeetingCalendarUpcoming } from "@allora/contracts";
+import { ClientError, deadlineSignal } from "@allora/core";
+import type { HeldLease, Prisma, PrismaClient } from "@allora/db";
+import { assertLeaseHeld, LeaseHeldError, runAsSystem, withLease } from "@allora/db";
+import { bestEffort } from "@allora/logging";
 import { parseMeetingUrl } from "../meeting-link.js";
 import {
   countSpaceMeetingsForDay,

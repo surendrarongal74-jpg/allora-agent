@@ -5,7 +5,7 @@ import type {
   VaultCsv,
   VaultKind,
   VaultRevealed,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   isIdentityConfirmationRequired,
   parseVaultCsv,
@@ -13,10 +13,10 @@ import {
   VAULT_IMPORT_FILE_LIMIT,
   VAULT_KINDS,
   vaultKind,
-} from "@rakazo/contracts";
-import { vaultBotsChoosable } from "@rakazo/core";
-import { fetchFresh, writeSaved } from "@rakazo/core/query";
-import { vaultBotsNote, vaultOwnSpaceNote, vaultSaveNotice } from "@rakazo/i18n/vault";
+} from "@allora/contracts";
+import { vaultBotsChoosable } from "@allora/core";
+import { fetchFresh, writeSaved } from "@allora/core/query";
+import { vaultBotsNote, vaultOwnSpaceNote, vaultSaveNotice } from "@allora/i18n/vault";
 import {
   Button,
   DropdownMenu,
@@ -25,7 +25,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   ListSearchInput,
-} from "@rakazo/ui-web";
+} from "@allora/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronDown, ChevronRight, FileUp, Plus } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";

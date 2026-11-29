@@ -1,13 +1,13 @@
-import type * as Adapters from "@rakazo/adapters";
-import type { CodexLiveCatalog } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { ModelConnectInputSchema, OPENAI_COMPATIBLE_PROVIDER_ID } from "@rakazo/contracts";
+import type * as Adapters from "@allora/adapters";
+import type { CodexLiveCatalog } from "@allora/adapters";
+import type { Actor } from "@allora/contracts";
+import { ModelConnectInputSchema, OPENAI_COMPATIBLE_PROVIDER_ID } from "@allora/contracts";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createModelConnector, prepareModelCredential } from "./model-credentials.js";
 
 const compatibleKeyCheck = vi.hoisted(() => vi.fn());
-vi.mock("@rakazo/adapters", async (importOriginal) => {
+vi.mock("@allora/adapters", async (importOriginal) => {
   const adapters = await importOriginal<typeof Adapters>();
   compatibleKeyCheck.mockImplementation(adapters.verifyOpenAiCompatibleApiKey);
   return { ...adapters, verifyOpenAiCompatibleApiKey: compatibleKeyCheck };
@@ -218,15 +218,15 @@ describe("failed connection messages", () => {
 });
 
 describe("model provider allowlist", () => {
-  const savedAllowlist = process.env.RAKAZO_MODEL_PROVIDER_ALLOWLIST;
+  const savedAllowlist = process.env.ALLORA_MODEL_PROVIDER_ALLOWLIST;
 
   afterEach(() => {
-    if (savedAllowlist === undefined) delete process.env.RAKAZO_MODEL_PROVIDER_ALLOWLIST;
-    else process.env.RAKAZO_MODEL_PROVIDER_ALLOWLIST = savedAllowlist;
+    if (savedAllowlist === undefined) delete process.env.ALLORA_MODEL_PROVIDER_ALLOWLIST;
+    else process.env.ALLORA_MODEL_PROVIDER_ALLOWLIST = savedAllowlist;
   });
 
   it("refuses a key for a provider the deployment allowlist leaves out", async () => {
-    process.env.RAKAZO_MODEL_PROVIDER_ALLOWLIST = "openrouter";
+    process.env.ALLORA_MODEL_PROVIDER_ALLOWLIST = "openrouter";
     await expect(
       prepareModelCredential(
         {} as unknown as RouterDeps,

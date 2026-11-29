@@ -1,6 +1,6 @@
-import type { HistoryToolStep, RunTrigger } from "@rakazo/contracts";
-import { RUN_TRIGGERS } from "@rakazo/contracts";
-import { appendToolCallSegment } from "@rakazo/core";
+import type { HistoryToolStep, RunTrigger } from "@allora/contracts";
+import { RUN_TRIGGERS } from "@allora/contracts";
+import { appendToolCallSegment } from "@allora/core";
 import { describe, expect, it, vi } from "vitest";
 import type { ReplyState, RunContext } from "../assembly/run-context.js";
 import { redactBlocks } from "../assembly/run-messages.js";

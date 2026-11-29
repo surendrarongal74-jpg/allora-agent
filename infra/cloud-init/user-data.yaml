@@ -3,15 +3,15 @@
 # Both settings are optional. With no domain, ALLORA answers only on this server's loopback,
 # so reach it through an SSH tunnel. Log in and read the message for the next steps.
 write_files:
-  - path: /run/rakazo/settings.env
+  - path: /run/allora/settings.env
     permissions: "0600"
     content: |
       # A hostname whose DNS points at this server, such as app.example.com. Serves ALLORA there with HTTPS.
-      RAKAZO_DOMAIN=
+      ALLORA_DOMAIN=
       # A model for everyone on this server. You can also connect one in the app after signing up.
       OPENROUTER_API_KEY=
 
 runcmd:
-  - mkdir -p /opt/rakazo
-  - curl -fsSL --retry 5 --retry-all-errors -o /opt/rakazo/setup-server.sh https://raw.githubusercontent.com/elie222/rakazo/main/infra/cloud-init/setup-server.sh
-  - bash /opt/rakazo/setup-server.sh
+  - mkdir -p /opt/allora
+  - curl -fsSL --retry 5 --retry-all-errors -o /opt/allora/setup-server.sh https://raw.githubusercontent.com/surendrarongal74-jpg/allora-agent/main/infra/cloud-init/setup-server.sh
+  - bash /opt/allora/setup-server.sh

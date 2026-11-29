@@ -1,5 +1,5 @@
-import type { BillingProvider, BillingSubscriptionStatus } from "@rakazo/adapter-kit";
-import { BillingCheckoutCompletedError, BillingCustomerNotFoundError } from "@rakazo/adapter-kit";
+import type { BillingProvider, BillingSubscriptionStatus } from "@allora/adapter-kit";
+import { BillingCheckoutCompletedError, BillingCustomerNotFoundError } from "@allora/adapter-kit";
 import { describe, expect, it } from "vitest";
 import {
   StripeBillingProvider,

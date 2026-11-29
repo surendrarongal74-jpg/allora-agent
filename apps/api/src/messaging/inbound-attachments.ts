@@ -1,8 +1,8 @@
-import type { MessagingInboundAttachment } from "@rakazo/adapter-kit";
-import { unavailableFileLine } from "@rakazo/adapters";
-import { isAttachmentAudioMimeType } from "@rakazo/contracts";
-import { AttachmentValidationError } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import type { MessagingInboundAttachment } from "@allora/adapter-kit";
+import { unavailableFileLine } from "@allora/adapters";
+import { isAttachmentAudioMimeType } from "@allora/contracts";
+import { AttachmentValidationError } from "@allora/core";
+import { getLogger } from "@allora/logging";
 
 type InboundArtifact = { id: string; name: string; mimeType: string; size: number };
 

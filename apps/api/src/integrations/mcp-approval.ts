@@ -1,6 +1,6 @@
-import type { Actor, MessageBlock } from "@rakazo/contracts";
-import { QUEUE_HOLDING_RUN_STATUSES } from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { Actor, MessageBlock } from "@allora/contracts";
+import { QUEUE_HOLDING_RUN_STATUSES } from "@allora/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@allora/db";
 import {
   appendEventInTransaction,
   availableInSpace,
@@ -9,7 +9,7 @@ import {
   IsolationError,
   storedMessageBlocks,
   withTransactionRetry,
-} from "@rakazo/db";
+} from "@allora/db";
 import { requireBotThread } from "../bots/bot-thread.js";
 import { mcpConnectedPrompt } from "../bots/hidden-turns.prompt.js";
 

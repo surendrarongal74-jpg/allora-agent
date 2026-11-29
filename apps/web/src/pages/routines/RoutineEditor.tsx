@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { Routine } from "@rakazo/contracts";
-import { ROUTINE_NAME_MAX_LENGTH } from "@rakazo/contracts";
-import { cronFromPreset, isOneShotRoutineCrons, routineCanEnd, wallClock } from "@rakazo/core";
+import type { Routine } from "@allora/contracts";
+import { ROUTINE_NAME_MAX_LENGTH } from "@allora/contracts";
+import { cronFromPreset, isOneShotRoutineCrons, routineCanEnd, wallClock } from "@allora/core";
 import {
   Button,
   Field,
@@ -13,7 +13,7 @@ import {
   InputGroupInput,
   Switch,
   Textarea,
-} from "@rakazo/ui-web";
+} from "@allora/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft, X } from "lucide-react";
 import { useId, useState } from "react";

@@ -1,4 +1,4 @@
-import type { DesktopMenuCommand, DesktopUpdateState } from "@rakazo/contracts";
+import type { DesktopMenuCommand, DesktopUpdateState } from "@allora/contracts";
 import { app, dialog, Menu } from "electron";
 import { desktop } from "../desktop-state.js";
 import { desktopLocale, t } from "../i18n.js";
@@ -138,7 +138,7 @@ export function applicationMenuInstaller({
       click: () => void checkForUpdatesFromMenu(),
     };
     const changeServer: Electron.MenuItemConstructorOptions = {
-      id: "change-rakazo-server",
+      id: "change-allora-server",
       label: t("Change ALLORA Server…"),
       accelerator: "CmdOrCtrl+Shift+K",
       click: () => showSetupWindow(),

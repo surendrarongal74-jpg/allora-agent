@@ -1,8 +1,8 @@
-import { aiRecipient } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { AI_DISCLOSURE_VERSION } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import { aiRecipient } from "@allora/adapters";
+import type { Actor } from "@allora/contracts";
+import { AI_DISCLOSURE_VERSION } from "@allora/contracts";
+import { ClientError } from "@allora/core";
+import type { PrismaClient } from "@allora/db";
 import type { DeploymentVoice } from "./deployment-config.js";
 
 /** Shared disclosure identity for each operation's actual deployment endpoint. */

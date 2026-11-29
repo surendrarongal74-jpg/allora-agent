@@ -1,7 +1,7 @@
 import { link, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Actor } from "@rakazo/contracts";
+import type { Actor } from "@allora/contracts";
 import { describe, expect, it } from "vitest";
 import type { AccountImportDeps, ArchiveEntry, ArchiveSink } from "./account-import.js";
 import {
@@ -67,7 +67,7 @@ class RecordingSink implements ArchiveSink {
 
 /** A fresh directory for one test's spool files, removed afterwards. */
 async function spoolDir(): Promise<string> {
-  return mkdtemp(join(tmpdir(), "rakazo-account-import-test-"));
+  return mkdtemp(join(tmpdir(), "allora-account-import-test-"));
 }
 
 /** Rewrites an archive's central directory with its records in reverse order. */

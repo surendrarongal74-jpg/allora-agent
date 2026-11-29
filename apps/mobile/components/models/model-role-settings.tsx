@@ -12,7 +12,7 @@ import type {
   ModelRoleSettings as Settings,
   SettingsScope,
   ThinkingLevel,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   backupChoiceKey,
   connectedBackupOptions,
@@ -20,7 +20,7 @@ import {
   modelConnectionNames,
   modelRoleChoiceKey,
   withConnectionName,
-} from "@rakazo/contracts";
+} from "@allora/contracts";
 import {
   catalogEntryFor,
   connectionForModelChoice,
@@ -29,9 +29,9 @@ import {
   modelSettingsEditable,
   modelThinkingLevels,
   sameModelRoleChoice,
-} from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
-import { thinkingLevelLabel } from "@rakazo/i18n/thinking-level";
+} from "@allora/core";
+import { localizeModelEntry } from "@allora/i18n/model-provider";
+import { thinkingLevelLabel } from "@allora/i18n/thinking-level";
 import type { Href } from "expo-router";
 import type { ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";

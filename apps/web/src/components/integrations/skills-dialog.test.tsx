@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import type { CapabilityInstall, PluginMarketplaceCatalog } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import type { CapabilityInstall, PluginMarketplaceCatalog } from "@allora/contracts";
+import { deferred } from "@allora/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ComponentProps, ReactNode } from "react";
 import { act } from "react";
@@ -39,7 +39,7 @@ vi.mock("./space-availability", () => ({
   reachesOtherSpaces: () => false,
   useOwnSpaces: () => [],
 }));
-vi.mock("@rakazo/chat-ui/web", () => ({
+vi.mock("@allora/chat-ui/web", () => ({
   useLinkFavicon: () => ({ icon: null, unusable: () => undefined }),
 }));
 vi.mock("@lingui/react/macro", () => ({
@@ -49,7 +49,7 @@ vi.mock("@lingui/react/macro", () => ({
   Trans: ({ children }: { children: ReactNode }) => children,
   Plural: ({ value, other }: { value: number; other: string }) => other.replace("#", `${value}`),
 }));
-vi.mock("@rakazo/ui-web", () => {
+vi.mock("@allora/ui-web", () => {
   const Passthrough = ({ children }: { children?: ReactNode }) => <div>{children}</div>;
   return {
     Dialog: Passthrough,

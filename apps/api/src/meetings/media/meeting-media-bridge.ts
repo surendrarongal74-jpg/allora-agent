@@ -1,12 +1,12 @@
-import type { SpeechClip } from "@rakazo/adapter-kit";
+import type { SpeechClip } from "@allora/adapter-kit";
 import {
   MEETING_MEDIA_PATH,
   meetingMediaPageUrl,
   meetingMediaSignature,
-} from "@rakazo/adapters/meeting-media";
-import type { Actor } from "@rakazo/contracts";
-import { pollUntil, requestDeadline } from "@rakazo/core";
-import { timingSafeStringEqual } from "@rakazo/core/node/secrets-guard";
+} from "@allora/adapters/meeting-media";
+import type { Actor } from "@allora/contracts";
+import { pollUntil, requestDeadline } from "@allora/core";
+import { timingSafeStringEqual } from "@allora/core/node/secrets-guard";
 import type { Hono } from "hono";
 import { readBoundedBytes } from "../../http/http-body.js";
 import { MAX_MEETING_AUDIO_BYTES, meetingAudioWav } from "./meeting-audio.js";

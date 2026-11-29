@@ -1,9 +1,9 @@
 import { i18n } from "@lingui/core";
 import { t as translate } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@rakazo/chat-ui/web";
-import { artifactPreviewKind, isAttachmentAudioMimeType } from "@rakazo/contracts";
-import { fileSizeParts } from "@rakazo/core";
+import { ChatMarkdown } from "@allora/chat-ui/web";
+import { artifactPreviewKind, isAttachmentAudioMimeType } from "@allora/contracts";
+import { fileSizeParts } from "@allora/core";
 import {
   Button,
   CopyTextFallback,
@@ -12,7 +12,7 @@ import {
   DialogContent,
   DialogTitle,
   Spinner,
-} from "@rakazo/ui-web";
+} from "@allora/ui-web";
 import { Check, Code2, Copy, Download, FileText, Play, X } from "lucide-react";
 import type { RefObject } from "react";
 import { useEffect, useRef, useState } from "react";

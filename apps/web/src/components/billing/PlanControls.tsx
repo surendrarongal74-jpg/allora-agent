@@ -1,12 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ByokInterval, HeldCreditAmount, MODEL_CREDIT_AMOUNTS } from "@rakazo/contracts";
+import type { ByokInterval, HeldCreditAmount, MODEL_CREDIT_AMOUNTS } from "@allora/contracts";
 import {
   ByokIntervalSchema,
   byokYearlySavingsPercent,
   creditAmountChoices,
   HeldCreditAmountSchema,
-} from "@rakazo/contracts";
-import { formatBillingAmount, formatMonthlyPrice } from "@rakazo/i18n/billing";
+} from "@allora/contracts";
+import { formatBillingAmount, formatMonthlyPrice } from "@allora/i18n/billing";
 import {
   Select,
   SelectContent,
@@ -16,7 +16,7 @@ import {
   SelectValue,
   ToggleGroup,
   ToggleGroupItem,
-} from "@rakazo/ui-web";
+} from "@allora/ui-web";
 
 export type CreditAmount = (typeof MODEL_CREDIT_AMOUNTS)[number];
 

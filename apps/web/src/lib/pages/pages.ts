@@ -5,8 +5,8 @@ import type {
   PageImages,
   PageSectionAnchor,
   PageState,
-} from "@rakazo/contracts";
-import { PAGE_RUNTIME_PATH, pageReply, pageReplyText, pageViewerDocument } from "@rakazo/core";
+} from "@allora/contracts";
+import { PAGE_RUNTIME_PATH, pageReply, pageReplyText, pageViewerDocument } from "@allora/core";
 import type { QueryKey } from "@tanstack/react-query";
 import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import {

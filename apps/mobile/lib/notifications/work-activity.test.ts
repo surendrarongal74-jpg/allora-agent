@@ -1,4 +1,4 @@
-import { deferred, flush } from "@rakazo/core/test-async";
+import { deferred, flush } from "@allora/core/test-async";
 import { beforeEach, expect, it, vi } from "vitest";
 
 const native = vi.hoisted(() => ({

@@ -1,8 +1,8 @@
 import { i18n } from "@lingui/core";
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { MessageReaction, ThreadMessage } from "@rakazo/contracts";
-import { canReactToThreadMessage, MESSAGE_REACTIONS } from "@rakazo/contracts";
-import { canMarkMessageUnread, copyableMessageText, formatTimeSeparator } from "@rakazo/core";
+import type { MessageReaction, ThreadMessage } from "@allora/contracts";
+import { canReactToThreadMessage, MESSAGE_REACTIONS } from "@allora/contracts";
+import { canMarkMessageUnread, copyableMessageText, formatTimeSeparator } from "@allora/core";
 import {
   CopyTextFallback,
   DropdownMenu,
@@ -13,7 +13,7 @@ import {
   PopoverContent,
   PopoverTrigger,
   useCopyText,
-} from "@rakazo/ui-web";
+} from "@allora/ui-web";
 import {
   Check,
   Copy,

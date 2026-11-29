@@ -1,11 +1,11 @@
-import type { MessageBlock } from "@rakazo/contracts";
+import type { MessageBlock } from "@allora/contracts";
 import {
   PAGE_IMAGE_PREFIX,
   PAGE_IMAGES_MAX,
   PAGE_TITLE_MAX_LENGTH,
   PageTitleSchema,
-} from "@rakazo/contracts";
-import { CARD_TITLE_ESCAPED_CHARACTERS, containsSecret, redactSecrets } from "@rakazo/core";
+} from "@allora/contracts";
+import { CARD_TITLE_ESCAPED_CHARACTERS, containsSecret, redactSecrets } from "@allora/core";
 import {
   isUniqueViolation,
   pageImageNames,
@@ -15,9 +15,9 @@ import {
   runAsSystem,
   signalPage,
   signalPageUsers,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
-import { checkPageSource, PAGE_KIT_GUIDE } from "@rakazo/page-kit/validate";
+} from "@allora/db";
+import { bestEffort } from "@allora/logging";
+import { checkPageSource, PAGE_KIT_GUIDE } from "@allora/page-kit/validate";
 import { MAX_APPROVAL_DETAIL_LENGTH } from "../../approvals/approval-ask.js";
 import { argumentGiven } from "../../bots/update-bot-patch.js";
 import type { RunContext } from "../assembly/run-context.js";

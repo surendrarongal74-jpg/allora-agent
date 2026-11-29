@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { TAKEOVER_COMPUTER_DONE_STATE } from "@rakazo/core";
-import { deferred } from "@rakazo/core/test-async";
+import { TAKEOVER_COMPUTER_DONE_STATE } from "@allora/core";
+import { deferred } from "@allora/core/test-async";
 import { notifyManager } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act, useEffect } from "react";
@@ -18,7 +18,7 @@ vi.mock("../../lib/api/api", () => ({
   captureApiRequestContext: async (spaceId: string | null = "space-1") => ({
     apiBase: "https://app.example.test",
     sessionGeneration: 1,
-    headers: spaceId ? { "x-rakazo-space-id": spaceId } : {},
+    headers: spaceId ? { "x-allora-space-id": spaceId } : {},
   }),
 }));
 vi.mock("../../lib/api/session", () => ({ currentSessionGeneration: () => 1 }));
@@ -35,7 +35,7 @@ vi.mock("expo-router", () => ({
     useEffect(() => callback(), [callback]);
   },
 }));
-vi.mock("@rakazo/chat-ui/native", () => ({ ChatMarkdown: () => null }));
+vi.mock("@allora/chat-ui/native", () => ({ ChatMarkdown: () => null }));
 vi.mock("../native/native-symbol", () => ({ NativeSymbol: () => null }));
 vi.mock("../native/native-action-button", () => ({
   NativeActionButton: ({
