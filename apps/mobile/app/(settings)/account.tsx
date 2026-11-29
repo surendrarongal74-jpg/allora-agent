@@ -453,6 +453,21 @@ export default function Account() {
           </SettingsGroup>
         ) : null}
 
+        <SettingsGroup accessibilityLabel={t`Legal`}>
+          {[
+            {
+              title: t`Terms of Service`,
+              href: "/terms",
+              icon: { ios: "doc.text", android: "document-text-outline" },
+            } as const,
+            {
+              title: t`Privacy Policy`,
+              href: "/privacy-policy",
+              icon: { ios: "hand.raised", android: "shield-outline" },
+            } as const,
+          ].map(settingsLink)}
+        </SettingsGroup>
+
         <View style={styles.section}>
           <NativeActionButton
             disabled={signingOut}
