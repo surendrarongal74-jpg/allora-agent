@@ -17,7 +17,9 @@ describe("ALLORA skill", () => {
         url ===
         "https://raw.githubusercontent.com/surendrarongal74-jpg/allora-agent/main/docs/getting-started.md"
           ? publishedSlugs[0]
-          : /^https:\/\/allora\.com\/docs\/([\w-]+)\.md$/.exec(url)?.[1];
+          : /^https:\/\/raw\.githubusercontent\.com\/surendrarongal74-jpg\/allora-agent\/main\/docs\/([\w-]+)\.md$/.exec(
+              url,
+            )?.[1];
       expect(publishedSlugs, url).toContain(slug);
       expect(existsSync(repoFile(`docs/${slug}.md`)), url).toBe(true);
     }
