@@ -39,8 +39,14 @@ setdefault RAKAZO_LOCAL_MAX_TOKENS 8192
 setdefault RAKAZO_LOCAL_MODELS_NAME "ALLORA Free"
 setdefault RAKAZO_FREE_MODEL_LIMITS 1
 
+# The free model router image is built here, not pulled from a registry.
+docker compose --env-file .env -f docker-compose.images.yml -f docker-compose.override.yml build free-llm || true
+
 # Once the app image is built here, it is not on a registry to pull.
-if grep -q "^RAKAZO_IMAGE=allora/app$" .env; then bash install-images.sh --pull-never; else bash install-images.sh; fi
+if grep -q "^RAKAZO_IMAGE=allora/app$" .env; then bash install-images.sh --pull-never; else
+  docker compose --env-file .env -f docker-compose.images.yml -f docker-compose.override.yml pull --ignore-pull-failures || true
+  bash install-images.sh --pull-never
+fi
 
 # Run this checkout's server code (prompts, limits, usage) instead of the upstream image. If the
 # build fails, the upstream stack started above keeps running.
