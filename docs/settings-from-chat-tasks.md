@@ -105,13 +105,13 @@ rest on demand. Every step is measured with tool-choice evals before and after.
   started the run, offered only on runs they started. Read by omitting
   fields. Voice and model preferences stay out: each is tied to a
   connection and its catalog, not a simple value.
-- Theme stays out: it is device-local (`@rakazo/ui-tokens` appearance
+- Theme stays out: it is device-local (`@allora/ui-tokens` appearance
   preference), not an account setting.
 - [ ] Eval cases for each preference and for refused ones (email, billing).
 
 ### 4. Product help skill
 
-- [ ] Built-in `rakazo` skill: an index of product topics with links to the
+- [ ] Built-in `allora` skill: an index of product topics with links to the
   published docs (`/docs/*.md`, `llms.txt`), loaded via `skill_read`, with
   the instruction to fetch the page before answering. One catalog line
   until used. Must work for self-hosted installs (docs URL from config).

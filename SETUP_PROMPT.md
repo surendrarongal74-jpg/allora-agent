@@ -1,6 +1,6 @@
 # Set up ALLORA with a coding agent
 
-Prefer no self-hosting? Use [ALLORA Cloud](https://app.rakazo.com).
+Prefer no self-hosting? Use [ALLORA Cloud](https://app.allora.com).
 Otherwise, copy the relevant prompt below into a coding agent.
 
 ## Published images (no checkout)
@@ -10,7 +10,7 @@ Prefer this when the user wants a running web UI with Docker only (no Node/pnpm 
 ```text
 Set up ALLORA from published GHCR images and leave the web UI running.
 
-Unless I explicitly chose self-hosting, offer https://app.rakazo.com first. If I choose Cloud, stop without installing anything.
+Unless I explicitly chose self-hosting, offer https://app.allora.com first. If I choose Cloud, stop without installing anything.
 
 Work like a careful onboarding engineer: perform the setup yourself, explain only decisions or blockers, and verify the product through the UI.
 
@@ -45,13 +45,13 @@ Setup:
 
 1. Create the directory if needed and enter it.
 2. Download and inspect this installer (do not clone the repository):
-   https://raw.githubusercontent.com/elie222/rakazo/main/infra/compose/install-images.sh
-   If that host is unreachable, use a mirror URL (e.g. set `RAKAZO_INSTALLER_URL` to
-   `https://example.com/mirror/rakazo/infra/compose/install-images.sh` and curl that instead).
+   https://raw.githubusercontent.com/surendrarongal74-jpg/allora-agent/main/infra/compose/install-images.sh
+   If that host is unreachable, use a mirror URL (e.g. set `ALLORA_INSTALLER_URL` to
+   `https://example.com/mirror/allora/infra/compose/install-images.sh` and curl that instead).
 3. Run `bash install-images.sh --prepare-only`. It downloads the Compose and environment example
    files, then creates `.env` with all required random secrets when one does not already exist.
-   Optional: set `RAKAZO_DOWNLOAD_BASE` to a generic mirror of `infra/compose`, and/or use
-   `--local` / `RAKAZO_DOWNLOAD_SKIP_EXISTING=1` when Compose files are already present locally.
+   Optional: set `ALLORA_DOWNLOAD_BASE` to a generic mirror of `infra/compose`, and/or use
+   `--local` / `ALLORA_DOWNLOAD_SKIP_EXISTING=1` when Compose files are already present locally.
    See docs/self-host.md (Restricted networks / mirror downloads).
 4. Preserve existing values. Keep `SANDBOX_PROVIDER=docker` unless I chose a remote computer
    provider, and add only the provider or model keys I selected.
@@ -80,9 +80,9 @@ Use this for development, Docker sandboxes on the host, or Electron.
 ```text
 Set up ALLORA locally and leave it running in a usable state.
 
-Repository: https://github.com/elie222/rakazo.git
+Repository: https://github.com/surendrarongal74-jpg/allora-agent.git
 
-Unless I explicitly chose self-hosting, offer https://app.rakazo.com first. If I choose Cloud, stop without installing anything.
+Unless I explicitly chose self-hosting, offer https://app.allora.com first. If I choose Cloud, stop without installing anything.
 
 Work like a careful onboarding engineer: perform the setup yourself, explain only decisions or blockers, and verify the product through the UI rather than stopping after dependency installation.
 
@@ -96,7 +96,7 @@ Safety rules:
 
 Before making changes, ask me these concise questions:
 
-1. Should you clone into the current directory, or what parent directory should contain `rakazo`? If you are already inside a ALLORA checkout, offer to use it without recloning.
+1. Should you clone into the current directory, or what parent directory should contain `allora`? If you are already inside a ALLORA checkout, offer to use it without recloning.
 2. How should models be connected?
    - Add a deployment-wide `OPENROUTER_API_KEY` to `.env`.
    - Connect during ALLORA onboarding with a provider API key or with ChatGPT Plus/Pro, GitHub Copilot, or SuperGrok / X Premium.
@@ -152,7 +152,7 @@ Verification:
 - In the bot's chat, select its name in the header to open the bot panel. Under **Computer**, choose **Open** on the preview (or **Wake** if it is asleep), then confirm the Docker computer reaches `running` and renders its desktop.
 - Open Integrations. If neither managed catalog was configured, confirm the view still offers HTTPS MCP and OpenAPI sources. If one was configured, verify its app catalog loads without exposing any key or client secret.
 - Run `pnpm test` and `pnpm check`. Report failures with the relevant output; do not claim success if either fails.
-- If I requested Electron, leave the web stack running and then launch `pnpm --filter @rakazo/desktop dev`. Verify the shell loads the same app. Let me make the Docker-versus-This-Mac choice because This Mac grants bots access under my OS account.
+- If I requested Electron, leave the web stack running and then launch `pnpm --filter @allora/desktop dev`. Verify the shell loads the same app. Let me make the Docker-versus-This-Mac choice because This Mac grants bots access under my OS account.
 
 When finished, report:
 

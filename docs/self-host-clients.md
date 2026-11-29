@@ -21,10 +21,10 @@ Native apps need a setting on the server before they can use its [passkeys](./se
 
 ## Connecting a phone on the same network
 
-In the Compose stack's `.env`, set `RAKAZO_WEB_BIND=0.0.0.0` (or the host's LAN IP),
+In the Compose stack's `.env`, set `ALLORA_WEB_BIND=0.0.0.0` (or the host's LAN IP),
 and set `WEB_ORIGIN`, `BETTER_AUTH_URL` and `API_URL` to `http://<LAN-IP>:5173`.
 Replace `<LAN-IP>` with the server's LAN IP. This publishes only the web port; the API
-and other ports stay on loopback. For published images, if you changed `RAKAZO_WEB_PORT`,
+and other ports stay on loopback. For published images, if you changed `ALLORA_WEB_PORT`,
 use that port instead of `5173` in the origins, firewall rule and app address below.
 The source-build stack uses port `5173`.
 
@@ -46,10 +46,10 @@ tailscale serve --bg 5173
 ```
 
 This serves `https://<machine>.<tailnet>.ts.net` to tailnet devices and proxies it to the web port
-on loopback, so leave `RAKAZO_WEB_BIND` at `127.0.0.1`. Use your `RAKAZO_WEB_PORT` instead of
+on loopback, so leave `ALLORA_WEB_BIND` at `127.0.0.1`. Use your `ALLORA_WEB_PORT` instead of
 `5173` if you changed it. In `.env`, set `WEB_ORIGIN`, `BETTER_AUTH_URL` and `API_URL` to
-`https://<machine>.<tailnet>.ts.net`, and set `RAKAZO_HOST` to `<machine>.<tailnet>.ts.net` (or add
-it to `RAKAZO_ALLOWED_HOSTS` if `RAKAZO_HOST` is already another name). Recreate the services with
+`https://<machine>.<tailnet>.ts.net`, and set `ALLORA_HOST` to `<machine>.<tailnet>.ts.net` (or add
+it to `ALLORA_ALLOWED_HOSTS` if `ALLORA_HOST` is already another name). Recreate the services with
 `docker compose up -d`, using the same Compose file and env-file options as your install.
 
 On the phone, turn on Tailscale, tap **Use a custom server** and enter
@@ -58,7 +58,7 @@ On the phone, turn on Tailscale, tap **Use a custom server** and enter
 To terminate TLS in your own reverse proxy instead, `tailscale cert <machine>.<tailnet>.ts.net`
 writes a certificate and key for that name. If browsers or the desktop app also use another
 address for the same install, list it in
-[`RAKAZO_EXTRA_AUTH_ORIGINS`](./self-host-configuration.md#reaching-rakazo-from-a-second-address).
+[`ALLORA_EXTRA_AUTH_ORIGINS`](./self-host-configuration.md#reaching-allora-from-a-second-address).
 
 ## Desktop "This computer" servers
 
@@ -107,7 +107,7 @@ normal environment/secret manager:
 | `APNS_VOIP_TEAM_ID`     | `<APPLE_TEAM_ID>`                                                                  |
 | `APNS_VOIP_PRIVATE_KEY` | Contents of the `.p8` file; literal `\n` escapes are accepted                      |
 | `APNS_VOIP_ENVIRONMENT` | `sandbox` for development signing, `production` for TestFlight/App Store (default) |
-| `APNS_VOIP_BUNDLE_ID`   | Your iOS bundle identifier; defaults to `com.rakazo.app`                           |
+| `APNS_VOIP_BUNDLE_ID`   | Your iOS bundle identifier; defaults to `com.allora.app`                           |
 
 Live Activities use the same APNs credentials for work-card updates. Self-hosters using the
 App Store build do not get Live Activities: sending updates requires APNs credentials authorized
@@ -140,15 +140,15 @@ and offline unit tests cannot validate APNs delivery or operating-system push th
 ## Client updates
 
 Every web build is named by the UTC time it was built (`YYYYMMDDHHMMSS`). The web app sends its
-build on each `/rpc` request in `x-rakazo-client-build` (`web/20261022093015`; the mobile app sends
+build on each `/rpc` request in `x-allora-client-build` (`web/20261022093015`; the mobile app sends
 `mobile/` and the time its JavaScript bundle was built), and the API answers with the web build in
-its own image in `x-rakazo-build`. An open tab that sees a newer build reloads at a safe moment:
+its own image in `x-allora-build`. An open tab that sees a newer build reloads at a safe moment:
 while hidden, on its next navigation, or after a few idle minutes with nothing typed.
 
-To retire old clients immediately, set `RAKAZO_MIN_CLIENT_BUILD` on the API, for example
+To retire old clients immediately, set `ALLORA_MIN_CLIENT_BUILD` on the API, for example
 `web=20261022093015` or `web=20261022093015,mobile=20261001000000`, and restart it. Older clients
 get HTTP 426 `CLIENT_UPDATE_REQUIRED`: the web app reloads, and the mobile app offers its update.
-Read the current build from the `x-rakazo-build` header of any `/rpc` response. Requests that name
+Read the current build from the `x-allora-build` header of any `/rpc` response. Requests that name
 no build, such as webhooks and API tools, are never refused. A malformed value stops the API from
 starting rather than being ignored.
 
@@ -156,8 +156,8 @@ starting rather than being ignored.
 
 The web server sends a strict Content-Security-Policy: scripts and connections are limited to the
 app's own origin. When a CDN in front of the app injects a script, such as an analytics beacon, the
-browser blocks it until you add its origins. `RAKAZO_CSP_SCRIPT_SRC` extends `script-src` and
-`RAKAZO_CSP_CONNECT_SRC` extends `connect-src`. Each takes space-separated `https://` origins, with
+browser blocks it until you add its origins. `ALLORA_CSP_SCRIPT_SRC` extends `script-src` and
+`ALLORA_CSP_CONNECT_SRC` extends `connect-src`. Each takes space-separated `https://` origins, with
 an optional port and leading `*.` wildcard (`https://*.example.com`). Keywords such as
 `'unsafe-inline'`, bare schemes, `*`, `http://` origins and paths are rejected, and the web server
 refuses to start until the value is fixed. Restart the web service after changing either one.
@@ -165,8 +165,8 @@ refuses to start until the value is fixed. Restart the web service after changin
 For example, Cloudflare Web Analytics loads its script from one host and reports to another:
 
 ```bash
-RAKAZO_CSP_SCRIPT_SRC=https://static.cloudflareinsights.com
-RAKAZO_CSP_CONNECT_SRC=https://cloudflareinsights.com
+ALLORA_CSP_SCRIPT_SRC=https://static.cloudflareinsights.com
+ALLORA_CSP_CONNECT_SRC=https://cloudflareinsights.com
 ```
 
 Add only origins you trust: a script these settings allow runs with the signed-in user's access.
@@ -177,7 +177,7 @@ for it to find the origins to add.
 
 ## Colors and fonts
 
-`RAKAZO_THEME` points the web service at a JSON file that overrides the web app's colors and fonts,
+`ALLORA_THEME` points the web service at a JSON file that overrides the web app's colors and fonts,
 including in desktop apps connected to the instance as an **Existing instance**. Leave it unset to
 keep the default look. The mobile apps, and the desktop app's **This computer** server, keep the
 default look either way.
@@ -216,7 +216,7 @@ services:
 ```
 
 ```bash
-RAKAZO_THEME=/theme/theme.json
+ALLORA_THEME=/theme/theme.json
 ```
 
 `install-images.sh` layers that override file automatically. Where you run Compose yourself, as in
@@ -225,11 +225,11 @@ base file, or the web service won't find the theme and serves the default look.
 
 ## Menu links
 
-`RAKAZO_NAV_LINKS` adds items to the account menu that open a page from the same domain inside the
+`ALLORA_NAV_LINKS` adds items to the account menu that open a page from the same domain inside the
 web app, such as an internal tool your reverse proxy serves next to ALLORA. Set it on the API:
 
 ```bash
-RAKAZO_NAV_LINKS='[{"id":"clients","label":"Clients","path":"/ext/clients/"}]'
+ALLORA_NAV_LINKS='[{"id":"clients","label":"Clients","path":"/ext/clients/"}]'
 ```
 
 Each `id` is lowercase letters, digits and dashes, and becomes `/app/x/<id>`. `path` must start with a
@@ -240,5 +240,5 @@ catch-all in your proxy, for example `handle /ext/* { reverse_proxy office:8080 
 Pages open sandboxed with an opaque origin, so they cannot read ALLORA's pages or act with the
 signed-in user's session; that also blocks their own cookies and storage. Add `"trusted": true` to a
 link only for a service you control: a trusted page runs with the signed-in user's access, like a
-script allowed by `RAKAZO_CSP_SCRIPT_SRC`. The page must allow framing by the app
+script allowed by `ALLORA_CSP_SCRIPT_SRC`. The page must allow framing by the app
 (`frame-ancestors 'self'`). Links appear in the web app only; the desktop and mobile apps hide them.

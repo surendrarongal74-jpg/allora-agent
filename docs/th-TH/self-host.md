@@ -3,7 +3,7 @@
 [English](../self-host.md) | ไทย
 
 รัน API, worker, เว็บแอป, ฐานข้อมูล และ computer ของ bot บนเครื่องที่คุณควบคุม
-ดูการเปรียบเทียบกับ AI agent แบบ self-host ตัวอื่นได้ที่หน้า [self-hosted AI agent](https://rakazo.com/self-hosted-ai-agent/#other-agents)
+ดูการเปรียบเทียบกับ AI agent แบบ self-host ตัวอื่นได้ที่หน้า [self-hosted AI agent](https://allora.example.com/self-hosted-ai-agent/#other-agents)
 
 ผลิตภัณฑ์ส่วนที่ต้องลงชื่อเข้าใช้ประกอบด้วย API ที่รันตลอดเวลา, Graphile Worker, Postgres และ computer provider (Docker supervisor, E2B, Daytona, CreateOS หรือ Boat) ไม่ใช่เว็บไซต์ static ส่วนเว็บไซต์การตลาดใน `apps/www` โฮสต์แยกได้
 
@@ -15,19 +15,19 @@
 
 ## Published images (ไม่ต้อง checkout)
 
-ดึง Postgres และ `ghcr.io/elie222/rakazo/app` ลงโฟลเดอร์ว่างใดก็ได้ ไม่ต้อง clone หรือ build image
+ดึง Postgres และ `ghcr.io/surendrarongal74-jpg/allora-agent/app` ลงโฟลเดอร์ว่างใดก็ได้ ไม่ต้อง clone หรือ build image
 ต้องมี Docker Engine 26 ขึ้นไป (API 1.45 ขึ้นไป สำหรับ subpath ของ volume home ของ bot), Compose plugin, curl และ OpenSSL
 
 ```bash
-mkdir -p rakazo && cd rakazo &&
-curl -fsSLO https://raw.githubusercontent.com/elie222/rakazo/main/infra/compose/install-images.sh &&
+mkdir -p allora && cd allora &&
+curl -fsSLO https://raw.githubusercontent.com/surendrarongal74-jpg/allora-agent/main/infra/compose/install-images.sh &&
 bash install-images.sh
 ```
 
 ตัวติดตั้งจะดาวน์โหลด `docker-compose.images.yml` และ `.env.images.example` สร้าง `.env` พร้อม secret แบบสุ่ม แล้วดึงและสตาร์ท image การรันซ้ำจะเก็บ `.env` เดิมไว้ รายการ secret ที่ตัวติดตั้งสร้าง กฎห้ามใช้ค่าซ้ำ และการกู้คืน ดูที่ [รายการตรวจ secret สำหรับ self-host](./self-host-secrets.md) ถ้าจะปรับ URL สาธารณะ, tag ของ image หรือ provider เสริมก่อนสตาร์ท ให้รัน `bash install-images.sh --prepare-only` แก้ `.env` แล้วรัน `bash install-images.sh` ใช้ flag ร่วมกันได้ในลำดับใดก็ได้: `--prepare-only`, `--local`
-เมื่อ `RAKAZO_IMAGE_TAG` เป็น release เช่น `v0.8.0` ตัวติดตั้งจะดาวน์โหลดไฟล์ Compose จาก release นั้นแทน `main`
+เมื่อ `ALLORA_IMAGE_TAG` เป็น release เช่น `v0.8.0` ตัวติดตั้งจะดาวน์โหลดไฟล์ Compose จาก release นั้นแทน `main`
 
-`SANDBOX_PROVIDER` มีค่าเริ่มต้นเป็น `docker` ไฟล์ Compose ของ images จะรัน sandbox supervisor (จาก app image บนเครือข่ายภายในเท่านั้น) และดึง `ghcr.io/elie222/rakazo/computer` การสมัครและ Docker computer บนเครื่องใช้งานได้โดยไม่ต้องมีบัญชี E2B ถ้าจะใช้ provider ระยะไกล ให้ตั้ง `SANDBOX_PROVIDER` เป็น `e2b`, `novita`, `daytona`, `createos` หรือ `boat` แล้วใส่ API key ที่ตรงกัน Compose stack ของ published images ต้องมี `SANDBOX_SUPERVISOR_TOKEN` สำหรับทุก provider ถ้าปล่อยว่าง `compose up` จะล้มเหลวแบบปิดไว้ก่อน
+`SANDBOX_PROVIDER` มีค่าเริ่มต้นเป็น `docker` ไฟล์ Compose ของ images จะรัน sandbox supervisor (จาก app image บนเครือข่ายภายในเท่านั้น) และดึง `ghcr.io/surendrarongal74-jpg/allora-agent/computer` การสมัครและ Docker computer บนเครื่องใช้งานได้โดยไม่ต้องมีบัญชี E2B ถ้าจะใช้ provider ระยะไกล ให้ตั้ง `SANDBOX_PROVIDER` เป็น `e2b`, `novita`, `daytona`, `createos` หรือ `boat` แล้วใส่ API key ที่ตรงกัน Compose stack ของ published images ต้องมี `SANDBOX_SUPERVISOR_TOKEN` สำหรับทุก provider ถ้าปล่อยว่าง `compose up` จะล้มเหลวแบบปิดไว้ก่อน
 
 ไม่บังคับ: ตั้ง `OPENROUTER_API_KEY` หรือเชื่อมต่อโมเดลใน UI หลังสมัคร provider อื่น โมเดล local และการอนุมัติ ดูที่ [โมเดล](./self-host-models.md)
 
@@ -35,9 +35,9 @@ bash install-images.sh
 
 เปิด [http://127.0.0.1:5173](http://127.0.0.1:5173) การสมัครไม่เคยให้สิทธิ์ดูแลเซิร์ฟเวอร์ สำหรับโฮสต์สาธารณะ ให้วาง TLS ไว้หน้า `:5173` และตั้ง origin สาธารณะทั้งสามเป็น HTTPS URL นั้น
 
-Compose ของ images bind เว็บไว้ที่ loopback (`127.0.0.1:5173`) ให้จบ TLS บนโฮสต์แล้ว proxy มาที่นั่น Vite preview proxy `/api` และ `/rpc` แบบ same-origin จึงไม่ต้องเปิด `:3100` ออกภายนอก ตั้ง `BETTER_AUTH_URL`, `WEB_ORIGIN` และ `API_URL` เป็น HTTPS origin เดียวกันนั้น และตั้ง `RAKAZO_HOST` เป็นชื่อโฮสต์ (เช่น `app.example.com`) cookie และ CORS จะยึดตาม origin เหล่านี้
+Compose ของ images bind เว็บไว้ที่ loopback (`127.0.0.1:5173`) ให้จบ TLS บนโฮสต์แล้ว proxy มาที่นั่น Vite preview proxy `/api` และ `/rpc` แบบ same-origin จึงไม่ต้องเปิด `:3100` ออกภายนอก ตั้ง `BETTER_AUTH_URL`, `WEB_ORIGIN` และ `API_URL` เป็น HTTPS origin เดียวกันนั้น และตั้ง `ALLORA_HOST` เป็นชื่อโฮสต์ (เช่น `app.example.com`) cookie และ CORS จะยึดตาม origin เหล่านี้
 
-ถ้าต้องการเข้าเว็บแอปด้วยชื่อโฮสต์อื่นด้วย (เช่น IP ใน LAN หรือชื่อใน tailnet) ให้ใส่ชื่อเหล่านั้นคั่นด้วยจุลภาคใน `RAKAZO_ALLOWED_HOSTS` Vite preview จะปฏิเสธ header `Host` อื่น และหน้าจอ computer จะว่างเปล่า
+ถ้าต้องการเข้าเว็บแอปด้วยชื่อโฮสต์อื่นด้วย (เช่น IP ใน LAN หรือชื่อใน tailnet) ให้ใส่ชื่อเหล่านั้นคั่นด้วยจุลภาคใน `ALLORA_ALLOWED_HOSTS` Vite preview จะปฏิเสธ header `Host` อื่น และหน้าจอ computer จะว่างเปล่า
 
 ```Caddyfile
 app.example.com {
@@ -61,7 +61,7 @@ app.example.com {
 
 บน Windows ถ้า clone เก่าที่ตั้ง `core.autocrlf=true` ทำให้แผง computer ค้างตอนบูต (เห็น `bash\r` ใน log ของ sandbox) ให้ตั้ง `git config core.autocrlf false` จาก worktree ที่สะอาด รัน `git add --renormalize . && git checkout -- .` แล้ว build ใหม่ด้วย `pnpm sandbox:build`
 
-Compose รัน Postgres, sandbox supervisor (Docker socket), API, worker และ Vite preview ของเว็บแอป computer ของ bot เป็น container พี่น้อง (`rakazo/computer:local`) บนเครือข่ายแยกต่อ bot มีเพียง supervisor และ screen proxy ที่เข้าร่วมแต่ละเครือข่าย process ของ API ไม่ได้รับ Docker socket แบบไม่จำกัด supervisor เป็นผู้ดูแล lifecycle
+Compose รัน Postgres, sandbox supervisor (Docker socket), API, worker และ Vite preview ของเว็บแอป computer ของ bot เป็น container พี่น้อง (`allora/computer:local`) บนเครือข่ายแยกต่อ bot มีเพียง supervisor และ screen proxy ที่เข้าร่วมแต่ละเครือข่าย process ของ API ไม่ได้รับ Docker socket แบบไม่จำกัด supervisor เป็นผู้ดูแล lifecycle
 
 Postgres อยู่ในเครือข่าย Compose เท่านั้น (ไม่ publish บนโฮสต์) เหมือน Compose ของ images credential มาจาก `.env` (ต้องมี `POSTGRES_PASSWORD`) ควรใช้ค่าที่ปลอดภัยใน URI (`openssl rand -hex 16`) อักขระอย่าง `@ : / ? # %` จะทำให้ `DATABASE_URL` ที่ Compose แทนค่าไว้เสีย image ทางการของ Postgres ตั้ง user, password และ database เฉพาะตอน init volume ครั้งแรก volume ฐานข้อมูลที่มีอยู่จึงคงตัวตนเดิมไว้: เก็บค่าเหล่านั้นใน `.env` หรือเปลี่ยนในที่ด้วย `ALTER ROLE` / rename สร้าง volume ใหม่เฉพาะหลังสำรองข้อมูลแล้ว (หรือเมื่อข้อมูลทิ้งได้) `docker compose down -v` จะลบ state ของ Postgres ทั้งหมด สำหรับไคลเอนต์ฝั่งโฮสต์ (`pnpm db:migrate`, เครื่องมือ GUI) ให้เพิ่ม `infra/compose/docker-compose.postgres-host.yml` เพื่อ publish Postgres ที่ loopback `127.0.0.1:5433` หรือใช้
 `docker compose --env-file .env -f infra/compose/docker-compose.yml exec postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'`
@@ -69,13 +69,13 @@ Postgres อยู่ในเครือข่าย Compose เท่าน�
 
 ## Local (source checkout)
 
-เหมือน quick start ใน README: `.env` จาก `.env.example`, `pnpm sandbox:build`, `pnpm dev` แล้วเปิด URL ที่พิมพ์ออกมา (ค่าเริ่มต้น [http://127.0.0.1:5173](http://127.0.0.1:5173) หรือ `http://localhost:5173` ทั้งสองโฮสต์ loopback เชื่อถือได้) Electron: รัน `pnpm --filter @rakazo/desktop dev` ขณะที่ stack นั้นทำงานอยู่ แล้วเลือก **Existing instance** พร้อมที่อยู่นั้น ตัวเลือก **This computer** ของแอปเดสก์ท็อปจะจัดการ stack local แยกอีกชุด ใช้พอร์ต 45173 เป็นค่าเริ่มต้นเพื่อรันคู่กับ `pnpm dev` ได้ ถ้าพอร์ตนั้นถูกใช้อยู่ แอปจะเลือกและจำพอร์ต loopback อื่น traffic ทั้งหมดของเดสก์ท็อปใช้ web origin เซิร์ฟเวอร์นั้นเข้าถึงได้จากเครื่องเดียวกันเท่านั้น โทรศัพท์จึงเชื่อมต่อไม่ได้ ดู [Desktop "This computer" servers](../self-host-clients.md#desktop-this-computer-servers)
+เหมือน quick start ใน README: `.env` จาก `.env.example`, `pnpm sandbox:build`, `pnpm dev` แล้วเปิด URL ที่พิมพ์ออกมา (ค่าเริ่มต้น [http://127.0.0.1:5173](http://127.0.0.1:5173) หรือ `http://localhost:5173` ทั้งสองโฮสต์ loopback เชื่อถือได้) Electron: รัน `pnpm --filter @allora/desktop dev` ขณะที่ stack นั้นทำงานอยู่ แล้วเลือก **Existing instance** พร้อมที่อยู่นั้น ตัวเลือก **This computer** ของแอปเดสก์ท็อปจะจัดการ stack local แยกอีกชุด ใช้พอร์ต 45173 เป็นค่าเริ่มต้นเพื่อรันคู่กับ `pnpm dev` ได้ ถ้าพอร์ตนั้นถูกใช้อยู่ แอปจะเลือกและจำพอร์ต loopback อื่น traffic ทั้งหมดของเดสก์ท็อปใช้ web origin เซิร์ฟเวอร์นั้นเข้าถึงได้จากเครื่องเดียวกันเท่านั้น โทรศัพท์จึงเชื่อมต่อไม่ได้ ดู [Desktop "This computer" servers](../self-host-clients.md#desktop-this-computer-servers)
 
 บน Mac ชิป Apple silicon ที่ใช้ macOS 26 ขึ้นไป build ที่มี server bundle รัน stack นี้ได้โดยไม่ต้องใช้ Docker การตั้งค่าใหม่จะใช้เส้นทางนี้ และดาวน์โหลดเซิร์ฟเวอร์กับ runtime ของ computer ตามที่ต้องใช้ การตั้งค่า Docker เดิมจะได้รับข้อเสนอให้ย้ายขณะ Docker ทำงานอยู่ **Keep Docker** จะคงเส้นทาง Docker ไว้ การย้ายจะคัดลอก bot และข้อมูล แล้วหยุด Docker stack เดิมโดยไม่ลบทิ้ง เซิร์ฟเวอร์แบบไม่ใช้ Docker จะหยุดเมื่อปิดแอปเดสก์ท็อป
 
 build และแพลตฟอร์มอื่นใช้ Docker Compose กับ published images (ดู [Published images](#published-images-ไม่ต้อง-checkout)) API ที่แอปจัดการจะได้พอร์ต loopback ที่ Docker กำหนดให้ container Docker เหล่านี้ยังทำงานต่อหลังปิดแอป **Quit and Stop Bots** ในเมนูแอปจะหยุด stack ที่แอปจัดการแล้วปิดแอป ใช้ได้กับทั้งสอง runtime การสลับไปเซิร์ฟเวอร์อื่นก็หยุด stack นั้นเช่นกัน build สำหรับพัฒนาที่ไม่ได้ package ปกติไม่มี server bundle ให้ใช้ **Existing instance** กับ stack พัฒนาจาก source
 
-สำหรับการพัฒนาจาก source ใน WSL ให้เก็บ checkout และไดเรกทอรี `data` ไว้ใน filesystem ของ Linux (เช่น `~/rakazo`) และรัน `pnpm dev` ด้วยผู้ใช้ปกติ supervisor ที่รันบนโฮสต์จะตั้ง UID/GID ของ container bot ให้ตรงกับผู้ใช้นั้น ถ้าเข้าถึง IP ของ container ใน Docker Desktop ไม่ได้ ให้ตั้ง `SANDBOX_CONTROL_VIA_LOOPBACK=true` ใน `.env` ซึ่งจะ publish control service ที่ป้องกันด้วย token บนพอร์ต loopback แบบสุ่ม ไม่ต้องตั้งค่านี้สำหรับ supervisor ที่รันใน Compose
+สำหรับการพัฒนาจาก source ใน WSL ให้เก็บ checkout และไดเรกทอรี `data` ไว้ใน filesystem ของ Linux (เช่น `~/allora`) และรัน `pnpm dev` ด้วยผู้ใช้ปกติ supervisor ที่รันบนโฮสต์จะตั้ง UID/GID ของ container bot ให้ตรงกับผู้ใช้นั้น ถ้าเข้าถึง IP ของ container ใน Docker Desktop ไม่ได้ ให้ตั้ง `SANDBOX_CONTROL_VIA_LOOPBACK=true` ใน `.env` ซึ่งจะ publish control service ที่ป้องกันด้วย token บนพอร์ต loopback แบบสุ่ม ไม่ต้องตั้งค่านี้สำหรับ supervisor ที่รันใน Compose
 
 home ของ bot ใน Compose mount เฉพาะไดเรกทอรีย่อยของตัวเองใน volume ของแอป ตามหลักการของ Docker volume path ภายในของ volume Docker ไม่เคยถูกใช้เป็น bind mount ของโฮสต์
 
@@ -126,7 +126,7 @@ node dist/cli/admin.js billing refund person@example.test EXAMPLE-0001 --confirm
 
 ## รายงานปัญหา
 
-แนบรายงาน diagnostics ไปกับ [issue ของ self-host](https://github.com/elie222/rakazo/issues/new?template=self-host.yml):
+แนบรายงาน diagnostics ไปกับ [issue ของ self-host](https://github.com/surendrarongal74-jpg/allora-agent/issues/new?template=self-host.yml):
 
 ```bash
 docker compose -f docker-compose.images.yml exec api node dist/cli/diagnostics.js
