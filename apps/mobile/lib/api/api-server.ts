@@ -51,15 +51,10 @@ function noteConfirmedSpaceSwitch(): void {
   for (const listener of [...confirmedSpaceSwitchListeners]) listener();
 }
 export async function loadApiBase() {
-  let apiBase = defaultApiBase();
+  const apiBase = defaultApiBase();
+  // ALLORA always uses its own server: forget any server an older build saved.
   try {
-    const stored = await SecureStore.getItemAsync(ENDPOINT_KEY);
-    if (stored) {
-      const parsed = normalizeApiBase(stored);
-      if (parsed.ok) {
-        apiBase = parsed.url;
-      }
-    }
+    await SecureStore.deleteItemAsync(ENDPOINT_KEY);
   } catch {
     // SecureStore is unavailable in some test / web hosts.
   }
