@@ -42,7 +42,7 @@ describe("linuxUpdateSignatureMessage", () => {
   it("is the versioned three-line format the release workflow signs", () => {
     expect(
       linuxUpdateSignatureMessage("1.2.3", "ALLORA-1.2.3.AppImage", "ab12").toString("utf8"),
-    ).toBe("allora-linux-update-v1\n1.2.3\nAllora-1.2.3.AppImage\nab12\n");
+    ).toBe("allora-linux-update-v1\n1.2.3\nALLORA-1.2.3.AppImage\nab12\n");
   });
 
   it("hashes the whole file with SHA-512", async () => {
