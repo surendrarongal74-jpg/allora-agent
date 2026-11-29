@@ -38,32 +38,41 @@ setdefault RAKAZO_LOCAL_CONTEXT_WINDOW 65536
 setdefault RAKAZO_LOCAL_MAX_TOKENS 8192
 setdefault RAKAZO_LOCAL_MODELS_NAME "ALLORA Free"
 setdefault RAKAZO_FREE_USAGE_LIMITS 1
-# Free image generation with no key (Pollinations.ai). A Pollinations key in
-# MEDIA_GENERATION_API_KEY adds video; without one, agents say video is not available yet.
-if ! grep -q "^MEDIA_GENERATION_PROVIDER=..*" .env || grep -q "^MEDIA_GENERATION_PROVIDER=disabled$" .env; then
-  setenv MEDIA_GENERATION_PROVIDER pollinations
-fi
-
 # The free model router image is built here, not pulled from a registry.
 docker compose --env-file .env -f docker-compose.images.yml -f docker-compose.override.yml build free-llm || true
 
-# Once the app image is built here, it is not on a registry to pull.
-if grep -q "^RAKAZO_IMAGE=allora/app$" .env; then bash install-images.sh --pull-never; else
-  docker compose --env-file .env -f docker-compose.images.yml -f docker-compose.override.yml pull --ignore-pull-failures || true
-  bash install-images.sh --pull-never
-fi
-
-# Run this checkout's server code (prompts, limits, usage) instead of the upstream image. If the
-# build fails, the upstream stack started above keeps running.
+# Build this checkout's server code (prompts, limits, usage, free images) first, so the stack
+# never starts an image that does not know these settings. If the build fails, the upstream
+# image runs without free images.
+BUILT=0
 if [ "${ALLORA_BUILD_FROM_SOURCE:-1}" = "1" ]; then
   if docker build -f "$REPO/infra/compose/Dockerfile" -t allora/app:local "$REPO"; then
+    BUILT=1
     setenv RAKAZO_IMAGE allora/app
     setenv RAKAZO_IMAGE_TAG local
-    docker compose --env-file .env -f docker-compose.images.yml -f docker-compose.override.yml \
-      up -d --pull never
   else
-    echo "Building ALLORA from source failed; the prebuilt server keeps running." >&2
+    echo "Building ALLORA from source failed; starting the prebuilt server." >&2
   fi
+fi
+if [ "$BUILT" = "0" ] && grep -q "^RAKAZO_IMAGE=allora/app$" .env; then
+  setenv RAKAZO_IMAGE ghcr.io/elie222/rakazo/app
+  setenv RAKAZO_IMAGE_TAG latest
+fi
+
+# Free image generation with no key (Pollinations.ai) needs this checkout's server code. A
+# Pollinations key in MEDIA_GENERATION_API_KEY adds video; without one, agents say video is not
+# available yet.
+if [ "$BUILT" = "1" ]; then
+  if ! grep -q "^MEDIA_GENERATION_PROVIDER=..*" .env || grep -q "^MEDIA_GENERATION_PROVIDER=disabled$" .env; then
+    setenv MEDIA_GENERATION_PROVIDER pollinations
+  fi
+else
+  setenv MEDIA_GENERATION_PROVIDER disabled
+fi
+
+if [ "$BUILT" = "1" ]; then bash install-images.sh --pull-never; else
+  docker compose --env-file .env -f docker-compose.images.yml -f docker-compose.override.yml pull --ignore-pull-failures || true
+  bash install-images.sh --pull-never
 fi
 gh codespace ports visibility 5173:public -c "$CODESPACE_NAME" || true
 echo "ALLORA server URL: $ORIGIN"
