@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, {
   Easing,
@@ -9,114 +9,136 @@ import Animated, {
   interpolate,
   useAnimatedStyle,
   useSharedValue,
-  withDecay,
+  withDelay,
   withRepeat,
   withSequence,
   withSpring,
   withTiming,
 } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
-import Svg, { Circle, Defs, RadialGradient, Stop } from "react-native-svg";
+import MASCOT from "../assets/mascot.png";
 import { hapticImpact } from "../lib/native/haptics";
 
-const GREETING = "Hi, I'm ALLORA — your AI agent.";
-const RINGS = [0, 60, 120];
+
+const LINES = [
+  "Hi, I'm ALLORA — your AI agent.",
+  "Hehe, that tickles!",
+  "I can chat, code, make images and more.",
+  "Ready when you are. Tap Continue!",
+];
 
 /**
- * First screen a new user sees: an interactive 3D orb that spins on its own and
- * follows a drag, a typed greeting, and a small Continue button to sign in.
+ * First screen a new user sees: the ALLORA mascot floats, blinks, leans toward a drag,
+ * hops when tapped and says something new, then a small Continue button to sign in.
  */
 export default function Welcome() {
   const router = useRouter();
   const { width } = useWindowDimensions();
-  const size = Math.min(width * 0.72, 320);
+  const size = Math.min(width * 0.68, 300);
+  const [line, setLine] = useState(0);
 
-  // Continuous spin plus the user's drag; the drag decays back into the spin.
-  const spin = useSharedValue(0);
-  const dragX = useSharedValue(0);
-  const tiltX = useSharedValue(-18);
-  const pulse = useSharedValue(0);
-  const press = useSharedValue(1);
+  const float = useSharedValue(0);
+  const lean = useSharedValue(0);
+  const tilt = useSharedValue(0);
+  const hop = useSharedValue(0);
+  const squash = useSharedValue(1);
+  const blink = useSharedValue(0);
 
   useEffect(() => {
-    spin.value = withRepeat(withTiming(360, { duration: 9000, easing: Easing.linear }), -1, false);
-    pulse.value = withRepeat(
+    float.value = withRepeat(
       withSequence(
-        withTiming(1, { duration: 1600, easing: Easing.inOut(Easing.quad) }),
-        withTiming(0, { duration: 1600, easing: Easing.inOut(Easing.quad) }),
+        withTiming(1, { duration: 1500, easing: Easing.inOut(Easing.quad) }),
+        withTiming(0, { duration: 1500, easing: Easing.inOut(Easing.quad) }),
       ),
       -1,
       false,
     );
-  }, [spin, pulse]);
+    blink.value = withRepeat(
+      withSequence(
+        withDelay(2600, withTiming(1, { duration: 80 })),
+        withTiming(0, { duration: 110 }),
+      ),
+      -1,
+      false,
+    );
+  }, [float, blink]);
 
   const pan = Gesture.Pan()
-    .onBegin(() => {
-      press.value = withSpring(1.06);
-    })
     .onChange((event) => {
-      dragX.value += event.changeX * 0.6;
-      tiltX.value = Math.max(-60, Math.min(60, tiltX.value - event.changeY * 0.4));
+      lean.value = Math.max(-25, Math.min(25, lean.value + event.changeX * 0.15));
+      tilt.value = Math.max(-20, Math.min(20, tilt.value - event.changeY * 0.12));
     })
-    .onFinalize((event) => {
-      dragX.value = withDecay({ velocity: event.velocityX * 0.4, deceleration: 0.995 });
-      tiltX.value = withSpring(-18, { damping: 9 });
-      press.value = withSpring(1);
+    .onFinalize(() => {
+      lean.value = withSpring(0, { damping: 6 });
+      tilt.value = withSpring(0, { damping: 6 });
     });
 
   const tap = Gesture.Tap()
     .runOnJS(true)
     .onEnd(() => {
       hapticImpact();
-      press.value = withSequence(withSpring(1.15), withSpring(1));
-      dragX.value = withTiming(dragX.value + 180, { duration: 700, easing: Easing.out(Easing.cubic) });
+      squash.value = withSequence(withTiming(0.86, { duration: 90 }), withSpring(1, { damping: 4 }));
+      hop.value = withSequence(
+        withTiming(-46, { duration: 220, easing: Easing.out(Easing.quad) }),
+        withSpring(0, { damping: 5 }),
+      );
+      setLine((current) => (current + 1) % LINES.length);
     });
 
-  const orbStyle = useAnimatedStyle(() => ({
+  const bodyStyle = useAnimatedStyle(() => ({
     transform: [
-      { scale: press.value * interpolate(pulse.value, [0, 1], [1, 1.04]) },
+      { perspective: 700 },
+      { translateY: hop.value + interpolate(float.value, [0, 1], [0, -12]) },
+      { rotateY: `${lean.value}deg` },
+      { rotateX: `${tilt.value}deg` },
+      { rotateZ: `${lean.value * 0.4}deg` },
+      { scaleX: 2 - squash.value },
+      { scaleY: squash.value },
     ],
   }));
-  const glowStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(pulse.value, [0, 1], [0.35, 0.7]),
-    transform: [{ scale: interpolate(pulse.value, [0, 1], [1, 1.12]) }],
+  const shadowStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(float.value, [0, 1], [0.45, 0.25]) + hop.value / 200,
+    transform: [{ scaleX: interpolate(float.value, [0, 1], [1, 0.85]) + hop.value / 200 }],
   }));
+  const lidStyle = useAnimatedStyle(() => ({
+    opacity: blink.value > 0.05 ? 1 : 0,
+    transform: [{ scaleY: blink.value }],
+  }));
+
+  const eye = (cx: number, cy: number, color: string) => (
+    <Animated.View
+      pointerEvents="none"
+      style={[
+        {
+          position: "absolute",
+          left: size * (cx - 0.045),
+          top: size * 1.033 * (cy - 0.05),
+          width: size * 0.09,
+          height: size * 1.033 * 0.1,
+          borderRadius: size * 0.05,
+          backgroundColor: color,
+        },
+        lidStyle,
+      ]}
+    />
+  );
 
   return (
     <SafeAreaView style={styles.screen}>
       <View style={styles.stage}>
+        <Animated.View key={line} entering={FadeIn.duration(250)} style={styles.bubble}>
+          {line === 0 ? <Typed text={LINES[0]} /> : <Text style={styles.greeting}>{LINES[line]}</Text>}
+        </Animated.View>
         <GestureDetector gesture={Gesture.Simultaneous(pan, tap)}>
-          <Animated.View style={[{ width: size, height: size }, orbStyle]}>
-            <Animated.View style={[StyleSheet.absoluteFill, glowStyle]}>
-              <Svg width={size} height={size}>
-                <Defs>
-                  <RadialGradient id="glow" cx="50%" cy="50%" r="50%">
-                    <Stop offset="0%" stopColor="#7C5CFF" stopOpacity="0.9" />
-                    <Stop offset="100%" stopColor="#7C5CFF" stopOpacity="0" />
-                  </RadialGradient>
-                </Defs>
-                <Circle cx={size / 2} cy={size / 2} r={size / 2} fill="url(#glow)" />
-              </Svg>
-            </Animated.View>
-            <Core size={size * 0.46} />
-            {RINGS.map((offset) => (
-              <Ring
-                key={offset}
-                size={size * 0.86}
-                offset={offset}
-                spin={spin}
-                dragX={dragX}
-                tiltX={tiltX}
-              />
-            ))}
-            {[0, 1, 2, 3].map((index) => (
-              <Spark key={index} index={index} size={size} spin={spin} dragX={dragX} tiltX={tiltX} />
-            ))}
+          <Animated.View style={[{ width: size, height: size * 1.033 }, bodyStyle]}>
+            <Image source={MASCOT} style={{ width: size, height: size * 1.033 }} resizeMode="contain" />
+            {eye(0.393, 0.396, "#FC6B03")}
+            {eye(0.606, 0.39, "#FD9116")}
           </Animated.View>
         </GestureDetector>
-        <Typed text={GREETING} />
+        <Animated.View style={[styles.shadow, { width: size * 0.55 }, shadowStyle]} />
         <Animated.Text entering={FadeIn.delay(2200).duration(600)} style={styles.hint}>
-          Drag or tap me
+          Tap or drag me
         </Animated.Text>
       </View>
       <Animated.View entering={FadeInDown.delay(1800).duration(500)} style={styles.footer}>
@@ -129,100 +151,6 @@ export default function Welcome() {
         </Pressable>
       </Animated.View>
     </SafeAreaView>
-  );
-}
-
-function Core({ size }: { size: number }) {
-  return (
-    <View style={[StyleSheet.absoluteFill, styles.center]} pointerEvents="none">
-      <Svg width={size} height={size}>
-        <Defs>
-          <RadialGradient id="core" cx="35%" cy="30%" r="75%">
-            <Stop offset="0%" stopColor="#FFFFFF" />
-            <Stop offset="25%" stopColor="#B9A8FF" />
-            <Stop offset="65%" stopColor="#6A3CF0" />
-            <Stop offset="100%" stopColor="#1B0F4D" />
-          </RadialGradient>
-        </Defs>
-        <Circle cx={size / 2} cy={size / 2} r={size / 2} fill="url(#core)" />
-      </Svg>
-    </View>
-  );
-}
-
-type Spin = { value: number };
-
-function Ring({
-  size,
-  offset,
-  spin,
-  dragX,
-  tiltX,
-}: {
-  size: number;
-  offset: number;
-  spin: Spin;
-  dragX: Spin;
-  tiltX: Spin;
-}) {
-  const style = useAnimatedStyle(() => ({
-    transform: [
-      { perspective: 800 },
-      { rotateX: `${tiltX.value + 70}deg` },
-      { rotateZ: `${offset + spin.value + dragX.value}deg` },
-      { rotateY: `${offset}deg` },
-    ],
-  }));
-  return (
-    <View style={[StyleSheet.absoluteFill, styles.center]} pointerEvents="none">
-      <Animated.View
-        style={[
-          {
-            width: size,
-            height: size,
-            borderRadius: size / 2,
-            borderWidth: 2,
-            borderColor: offset === 0 ? "#9F8BFF" : offset === 60 ? "#4FD1FF" : "#FF7AD9",
-          },
-          style,
-        ]}
-      />
-    </View>
-  );
-}
-
-function Spark({
-  index,
-  size,
-  spin,
-  dragX,
-  tiltX,
-}: {
-  index: number;
-  size: number;
-  spin: Spin;
-  dragX: Spin;
-  tiltX: Spin;
-}) {
-  const radius = size * 0.43;
-  const style = useAnimatedStyle(() => {
-    const angle = ((spin.value * 1.6 + dragX.value + index * 90) * Math.PI) / 180;
-    const depth = Math.sin(angle);
-    const tilt = Math.cos(((tiltX.value + 70) * Math.PI) / 180);
-    return {
-      opacity: interpolate(depth, [-1, 1], [0.35, 1]),
-      zIndex: depth > 0 ? 2 : 0,
-      transform: [
-        { translateX: Math.cos(angle) * radius },
-        { translateY: depth * radius * tilt },
-        { scale: interpolate(depth, [-1, 1], [0.6, 1.3]) },
-      ],
-    };
-  });
-  return (
-    <View style={[StyleSheet.absoluteFill, styles.center]} pointerEvents="none">
-      <Animated.View style={[styles.spark, style]} />
-    </View>
   );
 }
 
@@ -245,29 +173,27 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: "#0B0820" },
   stage: { flex: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: 28 },
   center: { alignItems: "center", justifyContent: "center" },
-  spark: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: "#E9E3FF",
-    shadowColor: "#B9A8FF",
-    shadowOpacity: 0.9,
-    shadowRadius: 8,
+  bubble: {
+    backgroundColor: "#1C1640",
+    borderRadius: 20,
+    paddingHorizontal: 18,
+    paddingVertical: 10,
+    marginBottom: 22,
+    maxWidth: 320,
   },
+  shadow: { height: 14, borderRadius: 999, backgroundColor: "#000000", marginTop: 6 },
   greeting: {
-    marginTop: 36,
     color: "#F4F1FF",
-    fontSize: 24,
+    fontSize: 19,
     fontWeight: "700",
     textAlign: "center",
-    lineHeight: 32,
-    minHeight: 64,
+    lineHeight: 26,
   },
-  caret: { color: "#9F8BFF" },
+  caret: { color: "#FF8A1F" },
   hint: { marginTop: 8, color: "#8C86A8", fontSize: 13 },
   footer: { alignItems: "center", paddingBottom: 28 },
   continue: {
-    backgroundColor: "#7C5CFF",
+    backgroundColor: "#FF7A10",
     paddingHorizontal: 28,
     paddingVertical: 11,
     borderRadius: 999,
