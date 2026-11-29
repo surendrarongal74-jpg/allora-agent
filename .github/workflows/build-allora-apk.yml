@@ -23,10 +23,12 @@ jobs:
     timeout-minutes: 90
     env:
       CI: "1"
+      EXPO_PUBLIC_API_URL: "https://legendary-space-disco-jjw6gwg9547v3p96g-5173.app.github.dev"
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+          
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
