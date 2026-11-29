@@ -1,4 +1,5 @@
 import type { MediaGenerationProvider } from "@rakazo/adapter-kit";
+import { FreeLlmApiMediaGenerationProvider } from "../providers/media/freellmapi/freellmapi-media.js";
 import { OpenAIMediaGenerationProvider } from "../providers/media/openai/openai-media.js";
 import { OpenRouterMediaGenerationProvider } from "../providers/media/openrouter/openrouter-media.js";
 import {
@@ -12,7 +13,7 @@ export function createMediaGenerationProvider(
   const kind = env.MEDIA_GENERATION_PROVIDER?.trim().toLowerCase();
   if (!kind || kind === "disabled") return undefined;
   if (kind === "fake") return new FakeMediaGenerationProvider();
-  if (kind !== "fal" && kind !== "openai" && kind !== "openrouter")
+  if (kind !== "fal" && kind !== "openai" && kind !== "openrouter" && kind !== "freellmapi")
     throw new Error("Unknown media generation provider");
   const apiKey = env.MEDIA_GENERATION_API_KEY?.trim();
   const imageModel = env.MEDIA_GENERATION_IMAGE_MODEL?.trim();
@@ -21,6 +22,15 @@ export function createMediaGenerationProvider(
   const baseUrl = env.MEDIA_GENERATION_BASE_URL?.trim() || undefined;
   if (!apiKey || (!imageModel && !videoModel))
     throw new Error("Media generation requires credentials and at least one model");
+  if (kind === "freellmapi") {
+    // The free router beside the server; its own address unless one is given.
+    return new FreeLlmApiMediaGenerationProvider({
+      apiKey,
+      baseUrl: baseUrl ?? "http://freellmapi:3001/v1",
+      imageModel,
+      videoModel,
+    });
+  }
   if (kind === "openai") {
     if (videoModel || !imageModel)
       throw new Error("This media generation provider makes images only; set an image model");

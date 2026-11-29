@@ -424,7 +424,7 @@ MEDIA_GENERATION_VIDEO_MODEL=google/veo-3.1-fast
 
 The video model must accept a four-second duration.
 
-`MEDIA_GENERATION_PROVIDER` accepts `disabled` (the default), `fal`, `openai`, `openrouter`, or `fake`
+`MEDIA_GENERATION_PROVIDER` accepts `disabled` (the default), `fal`, `openai`, `openrouter`, `freellmapi` (images and video through FreeLLMAPI, free, set by `docker-compose.freellmapi.yml`), or `fake`
 (for offline testing only). The base URL is optional and defaults to the provider's URL above.
 Only set the image/video model fields for capabilities you want enabled; `openai` takes an
 image model only. Compatible servers can use the same connection fields; models must support

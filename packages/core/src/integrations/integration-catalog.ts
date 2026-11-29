@@ -28,13 +28,36 @@ export const MCP_SOURCE_PRESETS: SourcePreset[] = [
   },
   { id: "linear", name: "Linear", url: "https://mcp.linear.app/mcp", signIn: true, featured: true },
   { id: "notion", name: "Notion", url: "https://mcp.notion.com/mcp", signIn: true, featured: true },
+  // Free, open MCP servers: no account, no key and no paid plan, so they work for everyone.
   {
-    id: "postiz",
-    name: "Postiz",
-    url: "https://api.postiz.com/mcp-oauth-dynamic",
-    signIn: true,
-    signInOrigins: ["https://app.rakazo.com"],
+    id: "deepwiki",
+    name: "DeepWiki",
+    url: "https://mcp.deepwiki.com/mcp",
+    noAuth: true,
+    featured: true,
   },
+  {
+    id: "context7",
+    name: "Context7",
+    url: "https://mcp.context7.com/mcp",
+    noAuth: true,
+    featured: true,
+  },
+  {
+    id: "huggingface",
+    name: "Hugging Face",
+    url: "https://huggingface.co/mcp",
+    noAuth: true,
+    featured: true,
+  },
+  { id: "gitmcp", name: "GitMCP Docs", url: "https://gitmcp.io/docs", noAuth: true, featured: true },
+  {
+    id: "cloudflare-docs",
+    name: "Cloudflare Docs",
+    url: "https://docs.mcp.cloudflare.com/mcp",
+    noAuth: true,
+  },
+  { id: "fetch", name: "Fetch", url: "https://remote.mcpservers.org/fetch/mcp", noAuth: true },
   // A self-hosted Executor serves the same endpoint at its own origin, so the URL stays editable.
   { id: "executor", name: "Executor", defaultUrl: "https://mcp.executor.sh/mcp", signIn: true },
 ];

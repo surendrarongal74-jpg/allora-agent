@@ -7,9 +7,8 @@ DIR="$HOME/allora-server"
 mkdir -p "$DIR" && cd "$DIR"
 ORIGIN="https://${CODESPACE_NAME}-5173.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}"
 HOST="${CODESPACE_NAME}-5173.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}"
-if [ ! -f install-images.sh ]; then
-  curl -fsSLO https://raw.githubusercontent.com/elie222/rakazo/main/infra/compose/install-images.sh
-fi
+# This repo's own installer: it layers the FreeLLMAPI override and generates its keys.
+cp "$REPO/infra/compose/install-images.sh" install-images.sh
 if [ ! -f .env ]; then bash install-images.sh --prepare-only; fi
 setenv() { if grep -q "^$1=" .env; then sed -i "s|^$1=.*|$1=$2|" .env; else echo "$1=$2" >> .env; fi; }
 for key in FREELLMAPI_UNIFIED_KEY FREELLMAPI_ENCRYPTION_KEY; do
