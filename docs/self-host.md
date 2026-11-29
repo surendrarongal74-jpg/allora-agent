@@ -184,6 +184,11 @@ For source development in WSL, keep the checkout and `data` directory in the Lin
 
 Compose bot homes mount only their own subdirectory of the application volume using Docker volume semantics. Docker's internal volume paths are never used as host bind mounts.
 
+## Try it in GitHub Codespaces
+
+To test ALLORA without a server of your own, start a codespace on this repository; it builds and
+runs the server for you. See [Run ALLORA in GitHub Codespaces](./self-host-codespaces.md).
+
 ## Configure and operate
 
 - [Configuration](./self-host-configuration.md): how settings reach each service, run limits, the
