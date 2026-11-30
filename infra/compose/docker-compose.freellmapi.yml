@@ -6,7 +6,9 @@
 # or save it as docker-compose.override.yml next to docker-compose.images.yml, which
 # install-images.sh picks up by itself.
 #
-# The router runs beside the api and worker on the private Compose network and publishes no port.
+# The router runs beside the api and worker on the private Compose network. Its port 3001 is
+# published on 127.0.0.1 only (FREELLMAPI_BIND/FREELLMAPI_PORT), so the operator can open its
+# dashboard through a private tunnel (a Codespace's Ports tab, `ssh -L`); never bind it publicly.
 # On its first start it turns on the providers that need no account (Kilo Gateway, OVH AI
 # Endpoints, AI Horde and the others its catalog lists), and the model "auto" routes each request
 # across them with failover. Its own access key and encryption key come from .env
@@ -26,8 +28,10 @@ x-freellmapi-default-model: &freellmapi-default-model
   RAKAZO_LOCAL_MODELS_API_KEY: ${FREELLMAPI_UNIFIED_KEY:?Set FREELLMAPI_UNIFIED_KEY in .env (openssl rand -hex 32)}
   RAKAZO_LOCAL_CONTEXT_WINDOW: ${RAKAZO_LOCAL_CONTEXT_WINDOW:-32768}
   RAKAZO_LOCAL_MAX_TOKENS: ${RAKAZO_LOCAL_MAX_TOKENS:-4096}
-  # Images and video through the same free router.
-  MEDIA_GENERATION_PROVIDER: freellmapi
+  # Images and video through the same free router. Off unless FREELLMAPI_MEDIA_PROVIDER=freellmapi:
+  # the published upstream images (ghcr.io/elie222/rakazo/app) do not know the "freellmapi" media
+  # provider and refuse to start with it, so turn it on only on images built from this repo.
+  MEDIA_GENERATION_PROVIDER: ${FREELLMAPI_MEDIA_PROVIDER:-disabled}
   MEDIA_GENERATION_BASE_URL: http://freellmapi:3001/v1
   MEDIA_GENERATION_API_KEY: ${FREELLMAPI_UNIFIED_KEY:?Set FREELLMAPI_UNIFIED_KEY in .env (openssl rand -hex 32)}
   MEDIA_GENERATION_IMAGE_MODEL: ${FREELLMAPI_IMAGE_MODEL:-auto}
@@ -73,6 +77,8 @@ services:
         "
         echo "freellmapi: access key pinned from FREELLMAPI_UNIFIED_KEY"
         wait $$server
+    ports:
+      - "${FREELLMAPI_BIND:-127.0.0.1}:${FREELLMAPI_PORT:-3001}:3001"
     volumes:
       - freellmapi-data:/app/server/data
     networks:

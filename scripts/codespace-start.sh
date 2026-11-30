@@ -30,4 +30,6 @@ for key in GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET; do
 done
 bash install-images.sh
 gh codespace ports visibility 5173:public -c "$CODESPACE_NAME" || true
+# FreeLLMAPI's dashboard (127.0.0.1:3001) stays private: open it from the Ports tab only.
+gh codespace ports visibility 3001:private -c "$CODESPACE_NAME" >/dev/null 2>&1 || true
 echo "ALLORA server URL: $ORIGIN"
