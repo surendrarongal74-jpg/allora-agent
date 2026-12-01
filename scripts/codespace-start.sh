@@ -23,6 +23,8 @@ setenv API_URL "$ORIGIN"
 setenv RAKAZO_HOST "$HOST"
 setenv RAKAZO_ALLOWED_HOSTS "$HOST,localhost,127.0.0.1"
 setenv RAKAZO_COMPUTER_MEMORY "2g"
+# Codespaces cannot install the host egress rules, so restricted computers never boot.
+setenv SANDBOX_COMPUTER_EGRESS open
 
 # Built-in free model: the router runs beside the stack and is the default model for everyone
 # without a model of their own (an admin can still pick another in Settings). Provider keys
