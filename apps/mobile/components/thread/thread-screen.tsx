@@ -4,10 +4,10 @@ import type { AgentSkillCatalogEntry } from "@rakazo/contracts";
 import {
   buildComposerMentionOptions,
   channelMessageSender,
-  chatUserBubbleColors,
   isRunWaitingOnUser,
   isRunWorking,
   liveActivityLine,
+  liveBrowsing,
   liveMessageComposing,
   newClientId,
   newestPageCards,
@@ -80,11 +80,15 @@ import {
 import { liveEndRunError } from "../../lib/thread/thread-window";
 import { RunErrorSheet } from "../cards/run-error-sheet";
 import { ThreadComposer } from "../composer/thread-composer";
+import { BrowserLiveCard } from "../computers/browser-live-card";
 import { SelectTextSheet } from "../messages/select-text-sheet";
+import { FreeUsageChatNotice } from "../settings/free-model-usage";
+import { GlassBackdrop } from "../ui/glass-backdrop";
 import { FailedSendBubble } from "./failed-send-bubble";
 import { createThreadHeaderStyles } from "./header/thread-header-styles";
 import { QuoteSheet } from "./quote-sheet";
 import { SelectionBar } from "./selection-bar";
+import { SuggestionChips } from "./suggestion-chips";
 import { ThreadComposerDock } from "./thread-composer-dock";
 import { ThreadEdgeFade } from "./thread-edge-fade";
 import { ThreadErrorNotice, ThreadFetchErrorNotice } from "./thread-error-notice";
@@ -291,10 +295,8 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
   );
   const activityLine = liveActivityLine(snap?.messages ?? []);
   const workingRoutine = workingRoutineName(snap?.activeRuns ?? (snap?.run ? [snap.run] : []));
-  const userBubble = useMemo(
-    () => (!inGroup && titleBot ? chatUserBubbleColors(titleBot.color, titleBot.id) : undefined),
-    [inGroup, titleBot?.color, titleBot?.id],
-  );
+  // Your bubbles are always the brand orange glass, in every chat.
+  const userBubble = undefined;
   const activeGroupBots = useMemo(() => {
     if (!inGroup) return [];
     const seen = new Set<string>();
@@ -558,18 +560,30 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
             status: bot.status,
           }))
         : [];
+  // Once the bot opens a page this run, its live view stays until the run ends.
+  const botRunning = !inGroup && Boolean(botId) && isRunWorking(currentBotStatus);
+  const [watchingPage, setWatchingPage] = useState(false);
+  if (botRunning && !watchingPage && liveBrowsing(snap?.messages ?? [])) setWatchingPage(true);
+  if (!botRunning && watchingPage) setWatchingPage(false);
+  const browserCard =
+    watchingPage && botId ? (
+      <BrowserLiveCard key={botId} botId={botId} name={titleBot?.name} step={activityLine} />
+    ) : null;
   const workingFooter = (
-    <ThreadWorkingFooter
-      bots={workingBots.map((bot) => ({
-        ...bot,
-        composing: composingBots.split(",").includes(bot.id),
-      }))}
-      atBottom={!scroll.state.detached}
-      label={
-        activityLine ??
-        (workingRoutine ? t`Running ${ph({ name: workingRoutine })}…` : t`Thinking…`)
-      }
-    />
+    <>
+      {browserCard}
+      <ThreadWorkingFooter
+        bots={workingBots.map((bot) => ({
+          ...bot,
+          composing: composingBots.split(",").includes(bot.id),
+        }))}
+        atBottom={!scroll.state.detached}
+        label={
+          activityLine ??
+          (workingRoutine ? t`Running ${ph({ name: workingRoutine })}…` : t`Thinking…`)
+        }
+      />
+    </>
   );
 
   const loadEarlierControl =
@@ -605,7 +619,8 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
   );
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, backgroundColor: tokens.background }}>
+      <GlassBackdrop />
       <KeyboardAvoidingView
         enabled={!rootAvoidsKeyboard && keyboard.avoiding}
         // Padding always settles to zero. "height" stays shrunk when the keyboard hides without
@@ -616,10 +631,7 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
           floatingHeader: threadHeaderFloats(),
           nativeHeaderHeight,
         })}
-        style={{
-          flex: 1,
-          backgroundColor: tokens.background,
-        }}
+        style={{ flex: 1 }}
       >
         {/* The keyboard's padding shrinks this, so the floating composer rides above it. */}
         <View style={{ flex: 1 }}>
@@ -655,7 +667,15 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
             hidden={readOnly}
             keyboardProgress={keyboard.progress}
             columnPadding={columnPadding}
-            notice={<ThreadFetchErrorNotice error={error} showingSaved={showingSaved} />}
+            notice={
+              <>
+                {snap && visibleMessages.length === 0 && !readOnly ? (
+                  <SuggestionChips onPick={(text) => composer.composerRef.current?.insert(text)} />
+                ) : null}
+                <ThreadFetchErrorNotice error={error} showingSaved={showingSaved} />
+                {readOnly ? null : <FreeUsageChatNotice />}
+              </>
+            }
             onHeight={setDockHeight}
             replyTarget={replyTarget}
             replyAuthor={

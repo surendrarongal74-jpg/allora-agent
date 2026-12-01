@@ -10,6 +10,7 @@ import { ExportManifestSchema } from "./account-export.js";
 import { AiConsentQuerySchema, AiConsentStatusSchema } from "./ai-consent.js";
 import { AnalyticsModelSignInStepInput, AnalyticsScreenInput } from "./analytics.js";
 import { AuditEventListInputSchema, AuditEventPageSchema } from "./audit-events.js";
+import { FreeModelUsageSchema } from "./free-model-usage.js";
 import { AppBootstrapSchema, MeSchema, SignupSurveySchema } from "./me.js";
 import {
   AccountChatPreferencesPatchSchema,
@@ -50,6 +51,8 @@ export const accountRpc = {
       .output(AiConsentStatusSchema),
     revoke: oc.input(z.object({ key: z.string().nullable() })).output(AiConsentStatusSchema),
   },
+  /** The person's use of the deployment's free built-in model against its limits. */
+  freeModelUsage: oc.output(FreeModelUsageSchema),
   health: oc.output(z.object({ ok: z.literal(true), version: z.string() })),
   me: oc.output(MeSchema),
   preferences: {

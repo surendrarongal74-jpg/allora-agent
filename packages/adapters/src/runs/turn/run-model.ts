@@ -37,6 +37,7 @@ import {
   cloudflareProviderEnv,
 } from "../../models/endpoints/cloudflare-ai-gateway.js";
 import { assertAllowedOpenAiCompatibleUrl } from "../../models/endpoints/openai-compatible-url.js";
+import { assertFreeModelAllowance } from "../../models/free-model-allowance.js";
 import {
   kickModelCredentialRefresh,
   persistRefreshedModelCredential,
@@ -233,6 +234,8 @@ export async function resolveModelKey(...args: Parameters<typeof resolveModelKey
       : undefined);
   if (callObserver || fundingOfferingId) material.billing = modelBilling({ credits: true });
   material.billing ??= modelBilling({});
+  if (material.billing === "deployment" && !operatorFunded)
+    await assertFreeModelAllowance(deps.prisma, userId);
   return {
     ...material,
     apiKey,

@@ -43,6 +43,25 @@ For example, a bot comparing three options can delegate their research, answer a
 Subagents inherit the originating conversation's context, tool permissions and privacy boundaries in app, group and connected messaging chats.
 Approvals and results return to that conversation; delegation never grants access to private context that the parent could not use there.
 
+## Chief
+
+Status: a bot template with built-in instructions; the bot-creation limit is enforced on the server, and the per-job team size is a default the user can change in chat. The bot a new account starts with is this Chief, created with the template's instructions, so an account never holds two Chiefs.
+
+Chief is the bot for big jobs, such as building an app or a website, running a campaign or a long research project, which need more than one kind of work and a result someone has checked.
+It is created from the bot templates in every app like any other template, and it uses the same bot tools any bot has, so a team it builds is made of ordinary bots the user can open, talk to and keep.
+For a big job Chief plans the deliverable and its acceptance checks, asks only what changes the plan, splits the work into roles, reuses fitting bots before creating new ones, and puts the team in one group chat with the plan.
+Every team has a Reviewer and a Tester, and neither checks work it made, because inspection is only worth something when it is independent.
+Builders work on the shared Team Computer in one project folder, so the Reviewer reads their changes and the Tester runs what they built in place.
+Each deliverable goes through review and then testing; failures go back to their owner with the findings and are checked again, until review is clean and every check passes, and a failure that keeps returning makes Chief change course or ask the user.
+Chief hands over only a result that passed, with a short report of what was built, what was checked and fixed, and what is known not to work, then asks whether to keep the team and archives the bots it created for the job unless the user keeps them.
+Small requests stay with Chief alone, because a team for a quick answer only adds waiting.
+Chief adds at most six bots per job unless the user sets another number, and any bot can have at most twenty unarchived bots it created, so a planning loop cannot fill the roster.
+Delegation never adds authority: every teammate follows the owner's approval mode, and spending, publishing, deploying, sending and deleting still ask as they would for Chief.
+
+For example, asked to "build me a website" for a bakery, Chief confirms the pages and whether it should go live, then creates an Architect, a Designer, a Frontend developer, a Reviewer and a Tester. The Architect sets up the project and plan, the Designer and Frontend developer build the pages, the Reviewer reads each change, and the Tester builds the site, runs its tests and walks every page in the browser at desktop and phone sizes. Chief hands over the site with the checks that passed and the issues review found and fixed; publishing it waits for the user's approval.
+
+Asked to "build me an app" for tracking habits, Chief settles the platform and whether accounts are needed, then adds a Backend developer for data and sign-in alongside the Architect, Designer, Frontend developer, Reviewer and Tester. Frontend and backend work run in parallel against the Architect's interfaces, the Tester installs and runs the app and its test suite and walks sign-up, adding a habit and the daily check-in, and Chief hands over the repository and a run guide once every check passes.
+
 ## Routines
 
 A routine runs either in its chat, as a turn with the whole conversation that waits for work already under way there, or alongside it, as its own run that starts on time even while the bot is busy and posts its result in the chat.
@@ -117,3 +136,13 @@ Signup order, email address, and workspace ownership do not grant deployment pri
 The only admins are verified accounts the operator lists in `RAKAZO_ADMIN_EMAILS`; nothing in the app can add one, and they can only review plugin submissions, add stdio MCP servers, and give capped credits or free own-key months, never change the server or read other accounts.
 Operators configure the server through environment variables and manage updates, logs, and shared credentials through deployment tooling.
 Desktop host access is a separate local capability that requires native confirmation, is restricted to the app-managed local instance, and can be revoked locally.
+
+## Free built-in AI
+
+Status: operator configuration. A deployment can run a free model router beside the server and make it the deployment model, so a new account can chat and code without adding a key; the Codespace start script sets this up.
+It can also make images with no key through Pollinations.ai's free keyless image host, which allows about one image every 45 seconds per server address, so the server queues requests and waits out the host's limit. Video needs a Pollinations key on the server; without one, bots have no video tool and say in one line that video is not available on the free AI yet, offering an image or an animated scene instead.
+People can still connect their own providers and keys, and nothing on their own connections is counted against the free budget.
+An operator can turn on one shared daily budget per person, counted in credits: chat and coding tokens, free images and free videos all spend the same credits, and an image or video costs more than a message. Every number is an environment variable with a default, and the day resets at one UTC hour for everyone.
+The server checks the budget before each free model call and each free image or video. When it is used up the run ends with one short line saying how long until it resets; an image or video that does not fit what is left is refused and the bot says so.
+People see their day as "% of daily usage left, resets in X h": in Usage settings on web and Models settings on mobile, and as a small note above the mobile chat input once 10% or less is left or the day is used up.
+Bots build websites to a high bar (a planned design system, real copy, accessible, responsive, fast, with working links and forms) and fill them with real generated images saved into the project, never broken or placeholder links.

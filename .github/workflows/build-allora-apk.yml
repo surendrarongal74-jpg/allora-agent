@@ -23,12 +23,12 @@ jobs:
     timeout-minutes: 90
     env:
       CI: "1"
-      EXPO_PUBLIC_API_URL: "https://legendary-space-disco-jjw6gwg9547v3p96g-5173.app.github.dev"
+      # The server a fresh install signs up on. Set the repo variable ALLORA_SERVER_URL to change it.
+      EXPO_PUBLIC_DEFAULT_SERVER_URL: ${{ vars.ALLORA_SERVER_URL || 'https://legendary-space-disco-jjw6gwg9547v3p96g-5173.app.github.dev' }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-          
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
@@ -73,6 +73,6 @@ jobs:
           else
             gh release create android "$RUNNER_TEMP/allora.apk" --repo "$GITHUB_REPOSITORY" \
               --target "$GITHUB_SHA" --title "ALLORA for Android" \
-              --notes "Install allora.apk on your Android phone. On first launch, enter your ALLORA server URL." \
+              --notes "Install allora.apk on your Android phone, open it, and sign up or sign in." \
               --latest=false
           fi

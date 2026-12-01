@@ -9,6 +9,7 @@ import {
 } from "@rakazo/contracts";
 import { expectLinearTime } from "@rakazo/contracts/test-timing";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { freeUsageLimitError } from "../models/free-usage-budget.js";
 import {
   APPROVED_ACTION_NOT_RUN_ERROR,
   HOSTED_MODEL_CREDITS_REQUIRED_ERROR,
@@ -1025,4 +1026,18 @@ it("reads a reset date after spacing and a separator, and stays fast on long spa
   expectLinearTime(() =>
     normalizeRunError(`429: weekly limit reached, resets${" \t".repeat(100_000)}x`),
   );
+});
+
+describe("free usage budget errors", () => {
+  it("says the day's free usage is used up and how long until it resets", () => {
+    const now = Date.parse("2026-11-29T19:00:00.000Z");
+    const resetsAt = new Date("2026-11-30T00:00:00.000Z");
+    expect(normalizeRunError(freeUsageLimitError(resetsAt), undefined, "en-US", now)).toMatchObject(
+      {
+        summary: "You've used today's free usage. It resets in 5 h.",
+        recovery: "connection",
+        resetAt: resetsAt.getTime(),
+      },
+    );
+  });
 });

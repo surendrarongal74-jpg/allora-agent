@@ -40,6 +40,7 @@ import { floatingHeaderOptions, glassHeaderOptions } from "../components/native/
 import { NativeSymbol } from "../components/native/native-symbol";
 import { chatRouteHeader } from "../components/thread/header/chat-route-header";
 import { AppErrorBoundary } from "../components/ui/app-error-boundary";
+import { WelcomeIntro } from "../components/ui/welcome-intro";
 import {
   currentApiBase,
   rpc,
@@ -59,7 +60,9 @@ import {
   sessionOnlyInMemory,
   subscribeSessionGeneration,
 } from "../lib/api/session";
+import { applyAppFont } from "../lib/appearance/app-font";
 import { loadAppearancePreference, mobileTokens } from "../lib/appearance/appearance";
+import { useReduceMotion } from "../lib/appearance/motion";
 import { capTextScaling } from "../lib/appearance/text-scale";
 import { replaceWithSignIn } from "../lib/auth/auth-routing";
 import { useReferral } from "../lib/billing/referral";
@@ -118,6 +121,7 @@ import { InboxPane } from "./index";
 
 // Before anything renders: text grows with the iOS text size only up to a fixed maximum.
 capTextScaling();
+applyAppFont();
 configureForegroundNotifications();
 registerSessionDiskCache(clearSavedChats);
 registerSessionDiskCache(clearQueries);
@@ -134,7 +138,14 @@ void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 const DIVIDER_GRAB_WIDTH = 24;
 // Screens that take the whole window even when it is wide enough for the chat list beside them.
-const FULL_WINDOW_ROUTES = new Set(["/sign-in", "/server", "/image", "/computer", "/share"]);
+const FULL_WINDOW_ROUTES = new Set([
+  "/sign-in",
+  "/server",
+  "/image",
+  "/computer",
+  "/browser",
+  "/share",
+]);
 
 /** On a wide window the chat list stays on the left and the stack shows the open chat beside it. */
 function SplitFrame({ children }: { children: ReactNode }) {
@@ -291,7 +302,8 @@ function LayoutContent() {
   const { split, inboxHidden, foldActive } = useSplitView();
   const canInvite = Boolean(useReferral());
   const router = useRouter();
-  const chatAnimation = split ? "none" : undefined;
+  const reduceMotion = useReduceMotion();
+  const chatAnimation = split || reduceMotion ? "none" : undefined;
   const [ready, setReady] = useState(false);
   useNavigatorMounted(ready);
   useNotificationResponses(ready);
@@ -466,6 +478,12 @@ function LayoutContent() {
                         headerShadowVisible: false,
                         headerBackButtonDisplayMode: "minimal",
                         contentStyle: { backgroundColor: String(native.page) },
+                        // Screens glide in; reduce motion swaps them without movement.
+                        animation: reduceMotion
+                          ? "none"
+                          : Platform.OS === "android"
+                            ? "fade_from_bottom"
+                            : "default",
                       }}
                     >
                       <Stack.Screen
@@ -658,6 +676,10 @@ function LayoutContent() {
                       <Stack.Screen name="board" options={glassHeaderOptions(t`Board`)} />
                       <Stack.Screen name="computer" options={{ title: t`Computer` }} />
                       <Stack.Screen
+                        name="browser"
+                        options={{ headerShown: false, gestureEnabled: false }}
+                      />
+                      <Stack.Screen
                         name="image"
                         options={{
                           headerShown: false,
@@ -686,6 +708,7 @@ function LayoutContent() {
         ) : (
           <View style={{ flex: 1, backgroundColor: String(native.page) }} />
         )}
+        <WelcomeIntro started={appearanceReady && ready} />
       </KeyboardProvider>
     </GestureHandlerRootView>
   );
