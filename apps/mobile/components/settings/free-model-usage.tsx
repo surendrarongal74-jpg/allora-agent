@@ -7,6 +7,25 @@ import { native, useThemedStyles } from "../../lib/native/native";
 import { accountRpcQuery, queryClient } from "../../lib/query/query";
 import { resetsIn } from "../../lib/usage/free-usage";
 
+// Lingui shows a message with a placeholder raw ("{left}% left") when that message is not in the
+// compiled catalog, so the numbers here are joined in plain code instead.
+function resetText(resetsAt: string): { inText: string; atText: string } {
+  const reset = resetsIn(resetsAt);
+  const inText = reset.unit === "h" ? `${reset.value} h` : `${reset.value} min`;
+  let atText = "";
+  try {
+    atText = new Date(resetsAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  } catch {
+    atText = "";
+  }
+  return { inText, atText };
+}
+
+function resetLine(resetsAt: string): string {
+  const { inText, atText } = resetText(resetsAt);
+  return atText ? `Comes back at ${atText} (in ${inText})` : `Comes back in ${inText}`;
+}
+
 /** The share of today's free AI budget left, shared by chat, images and videos. */
 export function FreeModelUsage() {
   const { t } = useLingui();
@@ -17,16 +36,17 @@ export function FreeModelUsage() {
   );
   if (!data?.limited) return null;
   const left = data.percentLeft;
-  const reset = resetsIn(data.resetsAt);
-  const when = reset.unit === "h" ? t`${reset.value} h` : t`${reset.value} min`;
   const used = 100 - left;
+  const comesBack = resetLine(data.resetsAt);
+  const usedLine = `Used ${data.credits.used.toLocaleString()} of ${data.credits.limit.toLocaleString()} credits today (${used}%)`;
+  const spentLine = `Chat ${data.spent.chat.toLocaleString()} · Images ${data.spent.images.toLocaleString()} · Videos ${data.spent.videos.toLocaleString()}`;
   return (
     <View style={styles.card} accessibilityLabel={t`Free AI today`}>
       <Text style={styles.title} accessibilityRole="header">{t`Free AI today`}</Text>
       <View style={styles.meter}>
         <View style={styles.row}>
           <Text style={styles.label}>{t`Chat, images and videos`}</Text>
-          <Text style={styles.value}>{t`${left}% left`}</Text>
+          <Text style={styles.value}>{`${left}% left`}</Text>
         </View>
         <View
           style={styles.track}
@@ -42,10 +62,12 @@ export function FreeModelUsage() {
           />
         </View>
       </View>
+      <Text style={styles.value}>{usedLine}</Text>
+      <Text style={styles.note}>{spentLine}</Text>
+      <Text style={data.exhausted ? styles.alert : styles.value}>
+        {data.exhausted ? `Used up for today. ${comesBack}.` : `${comesBack}.`}
+      </Text>
       <Text style={styles.note}>
-        {data.exhausted
-          ? t`Today's free usage is used up. It resets in ${when}.`
-          : t`${left}% of daily usage left, resets in ${when}.`}{" "}
         {t`Images and videos use more than messages. Your own model keys are not limited.`}
       </Text>
     </View>
@@ -66,6 +88,7 @@ function createStyles() {
     low: { backgroundColor: tokens.warning },
     full: { backgroundColor: tokens.destructive },
     note: { ...typeScale.footnote, color: native.secondaryLabel },
+    alert: { ...typeScale.secondary, color: tokens.destructive },
   });
 }
 
@@ -81,8 +104,7 @@ export function FreeUsageChatNotice() {
     queryClient,
   );
   if (!data?.limited || !(data.low || data.exhausted)) return null;
-  const reset = resetsIn(data.resetsAt);
-  const when = reset.unit === "h" ? t`${reset.value} h` : t`${reset.value} min`;
+  const comesBack = resetLine(data.resetsAt);
   return (
     <View
       style={styles.notice}
@@ -91,8 +113,8 @@ export function FreeUsageChatNotice() {
     >
       <Text style={styles.text}>
         {data.exhausted
-          ? t`You've used today's free usage. It resets in ${when}.`
-          : t`${data.percentLeft}% of daily usage left · resets in ${when}`}
+          ? `Today's free usage is used up. ${comesBack}.`
+          : `${data.percentLeft}% of today's free usage left · ${comesBack}`}
       </Text>
     </View>
   );

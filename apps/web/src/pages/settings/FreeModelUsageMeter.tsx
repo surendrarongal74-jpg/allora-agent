@@ -22,7 +22,12 @@ export function FreeModelUsageMeter() {
   if (!data?.limited) return null;
   const left = data.percentLeft;
   const resets = resetsInLabel(data.resetsAt);
-  const resetsIn = resets.unit === "h" ? t`${resets.value} h` : t`${resets.value} min`;
+  // Plain strings: Lingui shows placeholder messages raw when they are missing from the catalog.
+  const resetsIn = resets.unit === "h" ? `${resets.value} h` : `${resets.value} min`;
+  const resetsAt = new Date(data.resetsAt).toLocaleTimeString([], {
+    hour: "numeric",
+    minute: "2-digit",
+  });
   return (
     <section
       data-testid="free-model-usage"
@@ -37,18 +42,15 @@ export function FreeModelUsageMeter() {
             <Trans>Chat, images and videos</Trans>
           </span>
           <span className="tabular-nums text-foreground">
-            <Trans>{left}% left</Trans>
+            {`${left}% left`}
           </span>
         </div>
       </Progress>
       <p className="text-body-sm text-muted-foreground">
-        {data.exhausted ? (
-          <Trans>Today's free usage is used up. It resets in {resetsIn}.</Trans>
-        ) : (
-          <Trans>
-            {left}% of daily usage left, resets in {resetsIn}.
-          </Trans>
-        )}{" "}
+        {`Used ${data.credits.used.toLocaleString()} of ${data.credits.limit.toLocaleString()} credits today (${100 - left}%). Chat ${data.spent.chat.toLocaleString()}, images ${data.spent.images.toLocaleString()}, videos ${data.spent.videos.toLocaleString()}. `}
+        {data.exhausted
+          ? `Used up for today. Comes back at ${resetsAt} (in ${resetsIn}).`
+          : `${left}% left. Comes back at ${resetsAt} (in ${resetsIn}).`}{" "}
         <Trans>
           Images and videos use more than messages. Your own model keys are not limited.
         </Trans>
