@@ -16,6 +16,9 @@ services:
     cap_drop:
       - ALL
     mem_limit: 512m
+    # The API and worker sit on the "app" network; free-llm must join it or "free-llm" never resolves.
+    networks:
+      - app
     environment:
       FREE_LLM_HOME: /data
       FREE_LLM_HOST: 0.0.0.0
