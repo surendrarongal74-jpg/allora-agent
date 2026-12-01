@@ -1,5 +1,12 @@
-import { StyleSheet, View } from "react-native";
-import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from "react-native-svg";
+import { useState } from "react";
+import { type LayoutChangeEvent, StyleSheet, View } from "react-native";
+import Svg, {
+  Defs,
+  LinearGradient,
+  RadialGradient,
+  Rect,
+  Stop,
+} from "react-native-svg";
 import { glassGradient } from "../../lib/appearance/glass";
 import { useResolvedAppearance } from "../../lib/native/native";
 
@@ -7,23 +14,52 @@ import { useResolvedAppearance } from "../../lib/native/native";
 export function GlassBackdrop() {
   const appearance = useResolvedAppearance();
   const { stops, glow, glowOpacity } = glassGradient(appearance);
+  // Android's SVG view keeps the size it first drew at when its parent grows (a chat pane going
+  // full screen), leaving part of the screen bare. Draw at the measured size and redraw on change.
+  const [size, setSize] = useState<{ width: number; height: number } | null>(
+    null,
+  );
+  const onLayout = (event: LayoutChangeEvent) => {
+    const { width, height } = event.nativeEvent.layout;
+    setSize((prev) =>
+      prev && prev.width === width && prev.height === height
+        ? prev
+        : { width, height },
+    );
+  };
   return (
-    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-      <Svg width="100%" height="100%">
-        <Defs>
-          <LinearGradient id="glass-backdrop" x1="0" y1="0" x2="0.35" y2="1">
-            <Stop offset="0" stopColor={stops[0]} />
-            <Stop offset="0.5" stopColor={stops[1]} />
-            <Stop offset="1" stopColor={stops[2]} />
-          </LinearGradient>
-          <RadialGradient id="glass-backdrop-glow" cx="0.85" cy="0.12" rx="0.7" ry="0.45">
-            <Stop offset="0" stopColor={glow} stopOpacity={glowOpacity} />
-            <Stop offset="1" stopColor={glow} stopOpacity={0} />
-          </RadialGradient>
-        </Defs>
-        <Rect width="100%" height="100%" fill="url(#glass-backdrop)" />
-        <Rect width="100%" height="100%" fill="url(#glass-backdrop-glow)" />
-      </Svg>
+    <View
+      pointerEvents="none"
+      style={StyleSheet.absoluteFill}
+      onLayout={onLayout}
+    >
+      {size ? (
+        <Svg
+          key={`${size.width}x${size.height}`}
+          width={size.width}
+          height={size.height}
+        >
+          <Defs>
+            <LinearGradient id="glass-backdrop" x1="0" y1="0" x2="0.35" y2="1">
+              <Stop offset="0" stopColor={stops[0]} />
+              <Stop offset="0.5" stopColor={stops[1]} />
+              <Stop offset="1" stopColor={stops[2]} />
+            </LinearGradient>
+            <RadialGradient
+              id="glass-backdrop-glow"
+              cx="0.85"
+              cy="0.12"
+              rx="0.7"
+              ry="0.45"
+            >
+              <Stop offset="0" stopColor={glow} stopOpacity={glowOpacity} />
+              <Stop offset="1" stopColor={glow} stopOpacity={0} />
+            </RadialGradient>
+          </Defs>
+          <Rect width="100%" height="100%" fill="url(#glass-backdrop)" />
+          <Rect width="100%" height="100%" fill="url(#glass-backdrop-glow)" />
+        </Svg>
+      ) : null}
     </View>
   );
 }
