@@ -30,7 +30,9 @@ export function GlassBackdrop() {
   return (
     <View
       pointerEvents="none"
-      style={StyleSheet.absoluteFill}
+      // The middle stop fills the view natively, so any area the SVG has not redrawn yet still
+      // matches the gradient instead of showing a bare strip.
+      style={[StyleSheet.absoluteFill, { backgroundColor: stops[1] }]}
       onLayout={onLayout}
     >
       {size ? (
@@ -38,6 +40,7 @@ export function GlassBackdrop() {
           key={`${size.width}x${size.height}`}
           width={size.width}
           height={size.height}
+          style={StyleSheet.absoluteFill}
         >
           <Defs>
             <LinearGradient id="glass-backdrop" x1="0" y1="0" x2="0.35" y2="1">
@@ -56,8 +59,8 @@ export function GlassBackdrop() {
               <Stop offset="1" stopColor={glow} stopOpacity={0} />
             </RadialGradient>
           </Defs>
-          <Rect width="100%" height="100%" fill="url(#glass-backdrop)" />
-          <Rect width="100%" height="100%" fill="url(#glass-backdrop-glow)" />
+          <Rect x={0} y={0} width={size.width} height={size.height} fill="url(#glass-backdrop)" />
+          <Rect x={0} y={0} width={size.width} height={size.height} fill="url(#glass-backdrop-glow)" />
         </Svg>
       ) : null}
     </View>

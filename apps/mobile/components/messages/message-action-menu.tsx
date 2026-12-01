@@ -14,7 +14,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { messageMenuPlacement } from "../../lib/messages/message-menu-placement";
 import { hapticImpact } from "../../lib/native/haptics";
-import { useMobileTokens } from "../../lib/native/native";
+import { useMobileTokens, useResolvedAppearance } from "../../lib/native/native";
 
 export type MessageMenuItem = {
   name: string;
@@ -57,6 +57,12 @@ const MENU_MAX_WIDTH = 340;
 export function MessageMenuHost() {
   const menu = useSyncExternalStore(subscribe, getMenu, getMenu);
   const tokens = useMobileTokens();
+  // The glass card colors are see-through, which let the chat show through the menu. The menu
+  // is drawn solid so its text stays readable over any message.
+  const dark = useResolvedAppearance() === "dark";
+  const menuFill = dark ? "#2A1F19" : "#FFFFFF";
+  const menuPressed = dark ? "#3A2C23" : "#F2E6DA";
+  const scrim = dark ? "rgba(0, 0, 0, 0.6)" : "rgba(0, 0, 0, 0.35)";
   const { t } = useLingui();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
@@ -83,7 +89,7 @@ export function MessageMenuHost() {
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t`Cancel`}
-        style={[StyleSheet.absoluteFill, { backgroundColor: tokens.overlay }]}
+        style={[StyleSheet.absoluteFill, { backgroundColor: scrim }]}
         onPress={close}
       />
       <View
@@ -107,7 +113,7 @@ export function MessageMenuHost() {
                 gap: 4,
                 padding: 8,
                 borderRadius: 28,
-                backgroundColor: tokens.card,
+                backgroundColor: menuFill,
               }}
             >
               {menu.reactions.map((reaction) => (
@@ -122,7 +128,7 @@ export function MessageMenuHost() {
                     borderRadius: 22,
                     alignItems: "center",
                     justifyContent: "center",
-                    backgroundColor: pressed ? tokens.accent : tokens.muted,
+                    backgroundColor: pressed ? menuPressed : "transparent",
                   })}
                 >
                   <Text style={{ fontSize: 24 }}>{reaction.emoji}</Text>
@@ -135,7 +141,7 @@ export function MessageMenuHost() {
             .map((group, groupIndex) => (
               <View
                 key={`${groupIndex}-${group[0]?.name}`}
-                style={{ borderRadius: 18, overflow: "hidden", backgroundColor: tokens.card }}
+                style={{ borderRadius: 18, overflow: "hidden", backgroundColor: menuFill }}
               >
                 {group.map((item, index) => (
                   <Pressable
@@ -148,7 +154,7 @@ export function MessageMenuHost() {
                       gap: 14,
                       paddingHorizontal: 18,
                       paddingVertical: 14,
-                      backgroundColor: pressed ? tokens.muted : undefined,
+                      backgroundColor: pressed ? menuPressed : undefined,
                       borderTopWidth: index > 0 ? StyleSheet.hairlineWidth : 0,
                       borderTopColor: tokens.border,
                     })}

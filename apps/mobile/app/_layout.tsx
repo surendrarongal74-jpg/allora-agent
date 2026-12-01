@@ -205,7 +205,11 @@ function SplitFrame({ children }: { children: ReactNode }) {
         </Animated.View>
       ) : null}
       {/* Keeps its place among the children so the navigation stack survives folding. */}
-      <View style={{ flex: 1, marginLeft: showsInbox ? foldGap : 0 }}>
+      {/* The app background, so a screen still settling to a new width (the list hiding for
+          full screen) never shows a grey strip beside it. */}
+      <View
+        style={{ flex: 1, marginLeft: showsInbox ? foldGap : 0, backgroundColor: tokens.background }}
+      >
         <InboxBesideContext.Provider value={showsInbox}>{children}</InboxBesideContext.Provider>
       </View>
       {showsInbox && !foldActive ? (
