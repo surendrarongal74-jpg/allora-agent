@@ -7,6 +7,7 @@ import type { Voice } from "expo-speech";
 import { Platform } from "react-native";
 import { getActiveUiLocale } from "../i18n/i18n";
 import { pickUnusedVoice } from "./voice-assignment";
+import { isPresetVoice, VOICE_PRESETS, voicePreset } from "./voice-presets";
 
 // Assignments stay on this device.
 function assignmentsFile(): File {
@@ -125,8 +126,25 @@ export async function deviceVoices(): Promise<Voice[]> {
     .sort((a, b) => a.identifier.localeCompare(b.identifier));
 }
 
+/**
+ * Every voice the picker offers: the named keyless voices first (Telugu, Hindi, Indian, US and UK
+ * English, each female and male), then the phone's own offline voices for its language.
+ */
+export async function voiceChoices(): Promise<Voice[]> {
+  const presets: Voice[] = VOICE_PRESETS.map((preset) => ({
+    identifier: preset.identifier,
+    name: preset.name,
+    language: preset.language,
+    quality: "Default" as unknown as Voice["quality"],
+  }));
+  const device = await deviceVoices().catch(() => [] as Voice[]);
+  return [...presets, ...device];
+}
+
 /** "en-us-x-iol-local" reads as "iol (en-US)": the engine's names are ids, not labels. */
 export function voiceLabel(voice: Voice): string {
+  const preset = voicePreset(voice.identifier);
+  if (preset) return preset.name;
   const code = voice.identifier.match(/-x-([a-z0-9]+)-/i)?.[1];
   const name = code ?? (voice.name !== voice.identifier ? voice.name : voice.identifier);
   return voice.language ? `${name} (${voice.language})` : name;
@@ -137,9 +155,11 @@ export function voiceForBot(botId: string): Promise<string | undefined> {
   return serialized(async () => {
     const available = await deviceVoices();
     const voices = available.map((voice) => voice.identifier);
-    if (voices.length === 0) return undefined;
     const assignments = await loadAssignments();
     const current = assignments[botId];
+    // A named voice needs no installed voice of its own: the engine speaks its language.
+    if (current && isPresetVoice(current) && voicePreset(current)) return current;
+    if (voices.length === 0) return undefined;
     if (current && voices.includes(current)) return current;
     const taken = new Set(
       Object.entries(assignments)

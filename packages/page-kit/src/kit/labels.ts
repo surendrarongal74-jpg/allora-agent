@@ -13,6 +13,7 @@ import { nl } from "./locales/nl.js";
 import { pl } from "./locales/pl.js";
 import { ptBR } from "./locales/pt-BR.js";
 import { ru } from "./locales/ru.js";
+import { te } from "./locales/te.js";
 import { th } from "./locales/th.js";
 import { tr } from "./locales/tr.js";
 import { zhCN } from "./locales/zh-CN.js";
@@ -39,6 +40,7 @@ export const PAGE_LOCALES = [
   "pl",
   "pt-BR",
   "ru",
+  "te",
   "th",
   "tr",
   "zh-CN",
@@ -58,6 +60,7 @@ export const PAGE_MESSAGES: Record<PageLocale, Messages> = {
   pl,
   "pt-BR": ptBR,
   ru,
+  te,
   th,
   tr,
   "zh-CN": zhCN,

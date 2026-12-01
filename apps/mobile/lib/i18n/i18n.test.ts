@@ -56,6 +56,7 @@ describe("mobile i18n", () => {
     ["de", "Konto", "Scout löschen?"],
     ["pl", "Konto", "Usunąć Scout?"],
     ["th", "บัญชี", "ลบ Scout ไหม?"],
+    ["te", "ఖాతా", "Scoutని తొలగించాలా?"],
   ] as const)(
     "translates from the shared %s catalog and keeps interpolations",
     async (locale, account, del) => {
@@ -242,6 +243,9 @@ describe("plural rules without Intl.PluralRules", () => {
     expect(pluralCategory("zh-CN", 1)).toBe("other");
     expect(pluralCategory("ja", 3)).toBe("other");
     expect(pluralCategory("th", 3)).toBe("other");
+    expect(pluralCategory("te", 1)).toBe("one");
+    expect(pluralCategory("te", 0)).toBe("other");
+    expect(pluralCategory("te", 2)).toBe("other");
     expect(pluralCategory("de", 1)).toBe("one");
     expect(pluralCategory("es", 2)).toBe("other");
   });

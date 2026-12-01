@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="rakazo_channel_live">లైవ్ ఏజెంట్ స్థితి</string>
+  <string name="rakazo_channel_messages">ఏజెంట్ సందేశాలు</string>
+  <string name="rakazo_channel_scheduled">షెడ్యూల్ చేసిన పనులు</string>
+  <string name="rakazo_channel_attention">శ్రద్ధ అవసరం</string>
+
+  <string name="rakazo_live_one">%1$s పని చేస్తోంది</string>
+  <string name="rakazo_live_many">%1$s మరియు మరో %2$d పని చేస్తున్నాయి</string>
+  <string name="rakazo_live_working">పని జరుగుతోంది</string>
+
+  <string name="rakazo_scheduled_title">%1$s · షెడ్యూల్ చేసిన పని</string>
+  <string name="rakazo_replied_group">%2$sలో %1$s సమాధానం ఇచ్చింది</string>
+  <string name="rakazo_replied">%1$s సమాధానం ఇచ్చింది</string>
+
+  <string name="rakazo_attention_failed">%1$sకు సమస్య ఎదురైంది</string>
+  <string name="rakazo_attention_takeover">%1$sకు స్క్రీన్‌పై మీ సహాయం కావాలి</string>
+  <string name="rakazo_attention_input">%1$sకు మీ ఇన్‌పుట్ కావాలి</string>
+</resources>

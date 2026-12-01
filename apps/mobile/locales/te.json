@@ -1,0 +1,11 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "బాట్‌కు పంపే సందేశంలో ఫోటోలు జోడించడానికి ALLORA కెమెరాను ఉపయోగిస్తుంది.",
+    "NSPhotoLibraryUsageDescription": "బాట్‌కు పంపే సందేశంలో చిత్రాలు జోడించడానికి ALLORA మీ ఫోటో లైబ్రరీని ఉపయోగిస్తుంది.",
+    "NSPhotoLibraryAddUsageDescription": "ఆర్టిఫ్యాక్ట్‌ల నుండి డౌన్‌లోడ్ చేసిన ఫోటోలు మరియు వీడియోలను ALLORA మీ ఫోటో లైబ్రరీలో సేవ్ చేస్తుంది.",
+    "NSLocalNetworkUsageDescription": "ALLORA మీ లోకల్ నెట్‌వర్క్‌లోని సెల్ఫ్-హోస్టెడ్ ALLORA సర్వర్‌కు కనెక్ట్ అవుతుంది.",
+    "NSMicrophoneUsageDescription": "మీ బాట్‌లతో వాయిస్ కాల్‌ల కోసం ALLORA మైక్రోఫోన్‌ను ఉపయోగిస్తుంది.",
+    "NSSpeechRecognitionUsageDescription": "వాయిస్ కాల్‌ల సమయంలో ALLORA మీ మాటలను సందేశాలుగా మారుస్తుంది.",
+    "NSFaceIDUsageDescription": "Face ID ఉపయోగించడానికి ALLORAను అనుమతించండి."
+  }
+}

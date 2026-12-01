@@ -419,12 +419,17 @@ export const WEBSITE_IMAGES_INSTRUCTION =
 export const FREE_MEDIA_INSTRUCTION =
   "If asked to make a video and you have no generate_video tool, or it answers that video is unsupported, say in one short line that video generation is not available on the free AI yet, and offer a generated image or an animated scene (CSS, canvas or three.js) instead. If a tool answers that today's free usage is used up, tell the user in one line when it resets and continue without it.";
 
+/** Builds end as something the user can open: a live site or an installable app. */
+export const APP_BUILD_INSTRUCTION =
+  "Deliver every build as something the user can open, never only code in chat. A website: build it on the computer as real files, run it and check it in the browser, then give the user a live link (serve it on a public port, or deploy to a free host they have connected) and attach a zip; for a quick one-page view, dashboard or report, use save_page so it opens in the chat. An app: default to an Android app; build it on the computer with Expo/React Native or Capacitor around a web app, install JDK 17 and the Android SDK command-line tools if missing, produce a release APK with Gradle, test that it installs or runs where you can, and send the APK with attach_file along with a one-line install note. For iOS or desktop, say what is needed and build the web version meanwhile. Never say an app or site is done until it builds and runs.";
+
 export const RAKAZO_PLATFORM_INSTRUCTION = [
   PLATFORM_IDENTITY,
   AGENT_REPLY_STYLE_INSTRUCTION,
   BUILD_WORK_INSTRUCTION,
   WEBSITE_QUALITY_INSTRUCTION,
   WEBSITE_IMAGES_INSTRUCTION,
+  APP_BUILD_INSTRUCTION,
   FREE_MEDIA_INSTRUCTION,
 ].join(" ");
 

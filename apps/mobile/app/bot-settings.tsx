@@ -53,7 +53,8 @@ import { native, useMobileTokens } from "../lib/native/native";
 import { formRead, rpcQuery, useSave } from "../lib/query/query";
 import { useScreenQuery } from "../lib/query/screen-query";
 import { notifyConversationCleared } from "../lib/thread/conversation-cleared";
-import { deviceVoices, setVoiceForBot, voiceForBot, voiceLabel } from "../lib/voice/bot-voices";
+import { setVoiceForBot, voiceChoices, voiceForBot, voiceLabel } from "../lib/voice/bot-voices";
+import { voicePreset } from "../lib/voice/voice-presets";
 import { loadDeviceVoiceEnabled } from "../lib/voice/device-voice";
 import { stopVoicePlayback } from "../lib/voice/voice";
 
@@ -257,7 +258,7 @@ function BotSettings() {
   useEffect(() => {
     if (!botId || !deviceVoiceEnabled) return;
     let current = true;
-    void Promise.all([deviceVoices(), voiceForBot(botId)])
+    void Promise.all([voiceChoices(), voiceForBot(botId)])
       .then(([available, assigned]) => {
         if (!current) return;
         applyVoices(available, assigned);
@@ -294,6 +295,12 @@ function BotSettings() {
       if (choice !== voiceChoice.current) return;
       await Speech.stop();
       if (choice !== voiceChoice.current) return;
+      const preset = voicePreset(voice.identifier);
+      if (preset) {
+        // A named voice previews in its own language through the engine's voice for it.
+        Speech.speak(preset.sample, { language: preset.language, pitch: preset.pitch });
+        return;
+      }
       const sampleName = nameSetting.value.trim();
       Speech.speak(
         sampleName ? t`Hi, I'm ${ph({ name: sampleName })}.` : t`Hi, this is how I'll sound.`,
@@ -310,7 +317,7 @@ function BotSettings() {
   async function retryDeviceVoices() {
     if (!botId) return;
     try {
-      const [available, assigned] = await Promise.all([deviceVoices(), voiceForBot(botId)]);
+      const [available, assigned] = await Promise.all([voiceChoices(), voiceForBot(botId)]);
       applyVoices(available, assigned);
     } catch {
       failVoices();

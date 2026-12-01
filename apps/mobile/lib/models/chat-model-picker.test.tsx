@@ -326,6 +326,7 @@ vi.mock("../api/api", () => ({
 vi.mock("../voice/bot-voices", () => ({
   voiceLabel: () => "",
   deviceVoices: async () => [],
+  voiceChoices: async () => [],
   voiceForBot: async () => undefined,
   setVoiceForBot: async () => undefined,
 }));

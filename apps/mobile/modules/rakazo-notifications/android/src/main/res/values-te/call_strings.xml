@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="rakazo_call_channel">కొనసాగుతున్న కాల్</string>
+  <string name="rakazo_call_title">ALLORA కాల్</string>
+  <string name="rakazo_call_text">మైక్రోఫోన్ ఆన్‌లో ఉంది</string>
+  <string name="rakazo_call_answer">సమాధానం ఇవ్వండి</string>
+  <string name="rakazo_call_decline">తిరస్కరించండి</string>
+</resources>

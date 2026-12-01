@@ -28,6 +28,7 @@ import { subscribeSessionGeneration } from "../api/session";
 import { errorText, voiceAccountErrorText } from "../api/user-error";
 import { promptAiConsent } from "../settings/ai-consent";
 import { voiceForBot } from "./bot-voices";
+import { engineVoiceForPreset, scriptLanguage, voicePreset } from "./voice-presets";
 import { loadDeviceVoiceEnabled, subscribeDeviceVoiceChoice } from "./device-voice";
 
 /** Who is speaking, for the dock: it is mounted outside any one thread's bot list. */
@@ -624,11 +625,75 @@ async function loadExpoSpeech(): Promise<typeof ExpoSpeech> {
   return Speech as typeof ExpoSpeech;
 }
 
-function speakOneUtterance(Speech: typeof ExpoSpeech, text: string, voice?: string): Promise<void> {
+let installedVoices: Promise<{ identifier: string; language: string; name?: string }[]> | undefined;
+function listInstalledVoices(Speech: typeof ExpoSpeech) {
+  installedVoices ??= Speech.getAvailableVoicesAsync().catch(() => {
+    installedVoices = undefined;
+    return [];
+  });
+  return installedVoices;
+}
+
+/**
+ * Engine options for one utterance. A named voice speaks its own language and pitch, through an
+ * installed voice of that language when there is one. Text in a script the chosen voice cannot
+ * read (a Telugu or Hindi reply with an English voice) switches to that script's language.
+ */
+async function utteranceOptions(
+  Speech: typeof ExpoSpeech,
+  text: string,
+  voice?: string,
+): Promise<{ voice?: string; language?: string; pitch?: number; rate?: number }> {
+  const preset = voicePreset(voice);
+  const installed =
+    preset || scriptLanguage(text) ? await listInstalledVoices(Speech).catch(() => []) : [];
+  const spoken = scriptLanguage(text);
+  if (preset) {
+    if (spoken && spoken.split("-")[0] !== preset.language.split("-")[0]) {
+      const engineVoice = installed.find(
+        (candidate) => candidate.language.replace(/_/g, "-").toLowerCase() === spoken.toLowerCase(),
+      )?.identifier;
+      return {
+        language: spoken,
+        pitch: preset.pitch,
+        ...(engineVoice ? { voice: engineVoice } : {}),
+      };
+    }
+    const engineVoice = engineVoiceForPreset(preset, installed);
+    return {
+      language: preset.language,
+      pitch: preset.pitch,
+      ...(preset.rate ? { rate: preset.rate } : {}),
+      ...(engineVoice ? { voice: engineVoice } : {}),
+    };
+  }
+  if (spoken) {
+    const current = voice
+      ? installed.find((candidate) => candidate.identifier === voice)
+      : undefined;
+    const currentLanguage = current?.language.replace(/_/g, "-").split("-")[0]?.toLowerCase();
+    if (!current || currentLanguage !== spoken.split("-")[0]) {
+      const engineVoice = installed.find(
+        (candidate) => candidate.language.replace(/_/g, "-").toLowerCase() === spoken.toLowerCase(),
+      )?.identifier;
+      return { language: spoken, ...(engineVoice ? { voice: engineVoice } : {}) };
+    }
+  }
+  return voice ? { voice } : {};
+}
+
+async function speakOneUtterance(
+  Speech: typeof ExpoSpeech,
+  text: string,
+  voice?: string,
+): Promise<void> {
+  const options = await utteranceOptions(Speech, text, voice).catch(() =>
+    voice && !voicePreset(voice) ? { voice } : {},
+  );
   return new Promise<void>((resolve, reject) => {
-    // Only offline voices are assigned; without one, use the engine default.
+    // Only offline voices and named voices are assigned; without one, use the engine default.
     Speech.speak(text, {
-      ...(voice ? { voice } : {}),
+      ...options,
       onDone: () => resolve(),
       // Speech.stop() reports onStopped, not onDone.
       onStopped: () => resolve(),

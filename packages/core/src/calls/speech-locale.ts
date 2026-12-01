@@ -19,6 +19,7 @@ const SPEECH_LOCALE_TAGS = {
   pl: "pl-PL",
   "pt-BR": "pt-BR",
   ru: "ru-RU",
+  te: "te-IN",
   th: "th-TH",
   tr: "tr-TR",
   "zh-CN": "zh-CN",
