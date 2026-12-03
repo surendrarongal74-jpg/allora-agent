@@ -422,6 +422,11 @@ if [[ -f "$OVERRIDE_FILE" ]]; then
   override_present=1
   echo "Using ${OVERRIDE_FILE}."
 fi
+# A second layer for host-specific additions (a Codespace's dev tools), beside the override.
+if [[ -f docker-compose.extra.yml ]]; then
+  compose_files+=(-f docker-compose.extra.yml)
+  echo "Using docker-compose.extra.yml."
+fi
 
 if [[ -e "$ENV_FILE" ]]; then
   echo "Keeping existing .env."

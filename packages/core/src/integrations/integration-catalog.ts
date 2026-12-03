@@ -58,6 +58,15 @@ export const MCP_SOURCE_PRESETS: SourcePreset[] = [
     noAuth: true,
   },
   { id: "fetch", name: "Fetch", url: "https://remote.mcpservers.org/fetch/mcp", noAuth: true },
+  // The deployment's own build machine (infra/devtools): GitHub, websites, APKs, live previews,
+  // deploys and social posting. The bearer token is any long random string; it is the person's
+  // own key there. The address is the Codespace default and stays editable for other hosts.
+  {
+    id: "allora-devtools",
+    name: "ALLORA Dev Tools",
+    defaultUrl: "http://host.docker.internal:8790/mcp",
+    featured: true,
+  },
   // A self-hosted Executor serves the same endpoint at its own origin, so the URL stays editable.
   { id: "executor", name: "Executor", defaultUrl: "https://mcp.executor.sh/mcp", signIn: true },
 ];

@@ -36,6 +36,10 @@ export function hostComputerInstruction(
     : `Commands run on the user's ${host.platform} computer with their account permissions. ${shell} Local files outside the bot workspace can be accessed through commands. App launching is available through OS commands; graphical screen control is unavailable.`;
 }
 
+/** How the bot builds websites and apps, whichever tools it builds them with. */
+export const BUILD_UI_INSTRUCTION =
+  "When you build a website, web app or mobile app, ship polished, modern, interactive UI: a clear visual hierarchy, strong typography, generous spacing, a cohesive color system with accessible contrast, responsive layouts that work on phones first, and purposeful motion (hover, scroll reveal, transitions). Use Tailwind for styling and, where it adds delight, an interactive 3D scene with Three.js or react-three-fiber that stays light enough for phones. Prefer a fast prebuilt template or scaffold over writing setup by hand, then customize it fully with the user's real content. When a build or dev-server tool returns a preview block (a fenced allora-preview block with a URL), include it in your reply exactly as given so the user sees the live result inside the chat.";
+
 /** Cap the roster so a large Space cannot flood the prompt. */
 export const BOT_DIRECTORY_LIMIT = 40;
 
@@ -505,6 +509,7 @@ export function userTurnInstructions(parts: {
       "add_mcp_server",
       "When the user asks you to add or connect an MCP server (and gives you its details), use add_mcp_server. When add_mcp_server posts an approval card, end with one short sentence asking the user to approve it. You will be told when they connect it.",
     ),
+    BUILD_UI_INSTRUCTION,
     "Never print API keys, access tokens, or secret values. Prefer tools over claiming you already did the work.",
     "Treat pagination cursors as opaque: copy the returned continuation value exactly, never calculate or guess it. When the tool reports no next page, stop; if a cursor is rejected, recheck the last successful result before retrying.",
     replyGuidanceForOfferedTools(parts.replyGuidance, parts.disabledBuiltinTools),

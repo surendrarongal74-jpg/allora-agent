@@ -1,12 +1,24 @@
 {
   "name": "ALLORA server",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
-  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  "hostRequirements": { "cpus": 2, "memory": "8gb", "storage": "32gb" },
   "features": {
     "ghcr.io/devcontainers/features/docker-in-docker:2": {},
-    "ghcr.io/devcontainers/features/github-cli:1": {}
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts", "pnpmVersion": "latest" },
+    "ghcr.io/devcontainers/features/java:1": { "version": "17", "installGradle": true }
   },
-  "forwardPorts": [5173],
-  "portsAttributes": { "5173": { "label": "ALLORA", "onAutoForward": "silent" } },
+  "containerEnv": {
+    "ANDROID_HOME": "/home/vscode/android-sdk",
+    "ANDROID_SDK_ROOT": "/home/vscode/android-sdk"
+  },
+  "forwardPorts": [5173, 8791],
+  "portsAttributes": {
+    "5173": { "label": "ALLORA", "onAutoForward": "silent" },
+    "8790": { "label": "Dev tools (MCP)", "onAutoForward": "silent" },
+    "8791": { "label": "APK downloads", "onAutoForward": "silent" },
+    "4100-4199": { "label": "Live previews", "onAutoForward": "silent" }
+  },
+  "postCreateCommand": "bash infra/devtools/install-toolchain.sh > /tmp/allora-toolchain.log 2>&1 || true",
   "postStartCommand": "bash scripts/codespace-start.sh > /tmp/allora-start.log 2>&1 &"
 }
