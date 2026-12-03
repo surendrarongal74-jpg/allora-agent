@@ -19,6 +19,10 @@ on:
       - "apps/www/**"
       - "docs/**"
       - "**/*.md"
+      # Host-side start files: not part of what the images run.
+      - ".devcontainer/**"
+      - "scripts/codespace-start.sh"
+      - "infra/compose/docker-compose.*.yml"
   workflow_dispatch:
 
 permissions:
@@ -27,7 +31,8 @@ permissions:
 
 concurrency:
   group: build-server-images-${{ github.ref }}
-  cancel-in-progress: true
+  # Let a running build finish and publish; a newer push queues behind it.
+  cancel-in-progress: false
 
 jobs:
   build:

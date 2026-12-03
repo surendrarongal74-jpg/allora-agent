@@ -102,7 +102,10 @@ fi
 # The computer service only pulls when missing; refresh it explicitly so a new build lands.
 docker pull "$COMPUTER_IMAGE:$(grep "^RAKAZO_COMPUTER_IMAGE_TAG=" .env | cut -d= -f2)" >/dev/null 2>&1 || true
 # Everything is local now: start (or recreate on new images) without pulling again.
-bash install-images.sh --local --pull-never
+# --wait fails when any one service is slow to report healthy; that must not stop the rest.
+bash install-images.sh --local --pull-never || echo "install-images.sh reported a problem; starting every service anyway." >&2
+# Start every service, whatever the step above did (a no-op for ones already running).
+compose up -d --pull never --remove-orphans || compose up -d
 echo "Running app image built from commit: $(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$APP_IMAGE:$IMAGE_TAG" 2>/dev/null || echo unknown)"
 echo "ALLORA server URL: $ORIGIN"
 echo "Dev tools: connect an MCP server at http://host.docker.internal:8790/mcp (any long random token)."
