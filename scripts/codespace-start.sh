@@ -2,6 +2,26 @@
 # Starts the ALLORA server stack inside a GitHub Codespace and makes port 5173 public.
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# Port visibility. The app (web + API, which the web server proxies at /api) is all on 5173, so
+# that is the one public app port; 8791 serves APK downloads and social sign-in redirects. The
+# FreeLLMAPI dashboard (3001) and the dev tools MCP port (8790) stay private. Runs on every exit,
+# success or failure, and retries because gh and the port forwarder can lag right after a wake.
+set_port_visibility() {
+  [ -n "${CODESPACE_NAME:-}" ] || return 0
+  local attempt
+  for attempt in 1 2 3 4 5 6; do
+    if gh codespace ports visibility 5173:public 8791:public -c "$CODESPACE_NAME" >/dev/null 2>&1; then
+      gh codespace ports visibility 3001:private -c "$CODESPACE_NAME" >/dev/null 2>&1 || true
+      echo "Port 5173 is public."
+      return 0
+    fi
+    sleep 10
+  done
+  # One port at a time, in case a port that is not forwarded yet failed the combined call.
+  gh codespace ports visibility 5173:public -c "$CODESPACE_NAME" || true
+  gh codespace ports visibility 8791:public -c "$CODESPACE_NAME" >/dev/null 2>&1 || true
+}
+trap set_port_visibility EXIT
 for i in $(seq 1 60); do docker info >/dev/null 2>&1 && break; sleep 2; done
 DIR="$HOME/allora-server"
 mkdir -p "$DIR" && cd "$DIR"
@@ -84,10 +104,5 @@ docker pull "$COMPUTER_IMAGE:$(grep "^RAKAZO_COMPUTER_IMAGE_TAG=" .env | cut -d=
 # Everything is local now: start (or recreate on new images) without pulling again.
 bash install-images.sh --local --pull-never
 echo "Running app image built from commit: $(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$APP_IMAGE:$IMAGE_TAG" 2>/dev/null || echo unknown)"
-gh codespace ports visibility 5173:public -c "$CODESPACE_NAME" || true
-# FreeLLMAPI's dashboard (127.0.0.1:3001) stays private: open it from the Ports tab only.
-gh codespace ports visibility 3001:private -c "$CODESPACE_NAME" >/dev/null 2>&1 || true
-# APK downloads and social sign-in redirects are public; the MCP port 8790 stays private.
-gh codespace ports visibility 8791:public -c "$CODESPACE_NAME" >/dev/null 2>&1 || true
 echo "ALLORA server URL: $ORIGIN"
 echo "Dev tools: connect an MCP server at http://host.docker.internal:8790/mcp (any long random token)."
