@@ -24,6 +24,7 @@ import {
   AnswerTooLongError,
   answerToolQuestion,
   appendEventInTransaction,
+  assertDailyCredits,
   createExternalConversationRepos,
   createThreadMessageInTransaction,
   IsolationError,
@@ -155,6 +156,8 @@ export function threadsRoutes(ctx: RouterContext) {
     if (noModel && !isStopMessage(input)) {
       throw new ORPCError("BAD_REQUEST", { message: MODEL_REQUIRED_SEND_ERROR });
     }
+    // Stopping work is always allowed; anything else spends today's credits.
+    if (!isStopMessage(input)) await assertDailyCredits(deps.prisma, actor.userId);
     if (target.kind === "bot") {
       await assertTeachingSendAllowed(deps.prisma, actor.spaceId, target.botId);
     }

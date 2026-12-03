@@ -45,6 +45,7 @@ import {
   newestVoiceCredentialOrder,
   Prisma,
   pageChangesScope,
+  readDailyCredits,
   readEffectiveApprovalRules,
   removeApprovalRule,
   runAsSystem,
@@ -142,6 +143,9 @@ export function accountRoutes(ctx: RouterContext) {
       }),
     },
     billing: {
+      dailyCredits: authed.billing.dailyCredits.handler(async ({ context }) =>
+        readDailyCredits(deps.prisma, context.actor.userId),
+      ),
       selectFunding: authed.billing.selectFunding.handler(async ({ context, input }) => {
         const billing = requireBilling(deps);
         const started =
