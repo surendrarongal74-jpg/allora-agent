@@ -25,8 +25,15 @@ import {
   sanitizeMarkdownUrl,
   useLinkFavicons,
 } from "../markdown";
+import { isLivePreviewFence, livePreviewUrl } from "../live-preview";
 import { isMermaidFence } from "../mermaid";
-import { CodeFence, MermaidDiagramContext, MermaidFence, ProseFence } from "./code";
+import {
+  CodeFence,
+  LivePreviewContext,
+  MermaidDiagramContext,
+  MermaidFence,
+  ProseFence,
+} from "./code";
 import { RemoteMarkdownImage } from "./images";
 import type { FenceStyles } from "./styles";
 
@@ -207,6 +214,7 @@ export function NativeMarkdown({
 
   const loadRemote = useContext(RemoteImagesContext);
   const Diagram = useContext(MermaidDiagramContext);
+  const LivePreview = useContext(LivePreviewContext);
   const renderers = useMemo(
     () => ({
       // Code stays native; only a diagram the app can draw and a plain-text fence, which wraps in
@@ -214,6 +222,10 @@ export function NativeMarkdown({
       code: ({ code, language }: MarkdownCodeBlock): ReactElement | undefined => {
         if (isProseFence(language)) {
           return <ProseFence code={code} language={language} styles={fenceStyles} />;
+        }
+        if (isLivePreviewFence(language)) {
+          const url = livePreviewUrl(code);
+          if (LivePreview && url && !streaming) return <LivePreview url={url} />;
         }
         if (!Diagram || streaming || !isMermaidFence(language) || !code.trim()) return undefined;
         return (
@@ -244,7 +256,7 @@ export function NativeMarkdown({
         );
       },
     }),
-    [Diagram, streaming, colorScheme, fenceStyles],
+    [Diagram, LivePreview, streaming, colorScheme, fenceStyles],
   );
   // Images inside text, lists, tables and links load only when the reader allowed remote
   // images; until then they keep their placeholder and the address is never requested.
