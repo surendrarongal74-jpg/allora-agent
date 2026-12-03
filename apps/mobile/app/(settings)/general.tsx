@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import type { AccountChatPreferencesPatch } from "@rakazo/contracts";
 import { APP_LOCALE_LABELS } from "@rakazo/core";
+import { appFont } from "@rakazo/ui-tokens";
 import * as Notifications from "expo-notifications";
 import { useFocusEffect, useIsFocused, useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -33,6 +34,7 @@ import {
   setComposerModelPicker,
   subscribeComposerModelPicker,
 } from "../../lib/composer/composer-model-picker-preference";
+import { useAppFont } from "../../lib/fonts/app-font";
 import { useUiLocale } from "../../lib/i18n/i18n";
 import { useSideInsets } from "../../lib/layout/side-insets";
 import {
@@ -75,6 +77,8 @@ export default function General() {
   const sideInsets = useSideInsets();
   const { t } = useLingui();
   const locale = useUiLocale();
+  const chosenFont = appFont(useAppFont());
+  const fontLabel = chosenFont.family ? chosenFont.label : t`System`;
   const router = useRouter();
   const styles = useThemedStyles(createSettingsPageStyles);
   const stacked = useStackedSettings();
@@ -279,6 +283,15 @@ export default function General() {
             onPress={() => router.push("/language")}
             title={t`Language`}
             value={APP_LOCALE_LABELS[locale]}
+          />
+          <SettingsRow
+            accessibilityRole="button"
+            accessibilityLabel={t`Font`}
+            accessibilityValue={{ text: fontLabel }}
+            chevron="right"
+            onPress={() => router.push("/font")}
+            title={t`Font`}
+            value={fontLabel}
           />
           <SettingsSwitch label={t`Haptics`} value={hapticsEnabled} onChange={updateHaptics} />
         </SettingsGroup>

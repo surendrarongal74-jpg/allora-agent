@@ -1,6 +1,6 @@
 import { linkLabel } from "@rakazo/contracts";
 import type { ColorTokens, ResolvedAppearance } from "@rakazo/ui-tokens";
-import { fontWeight, MAX_FONT_SCALE, typeScale } from "@rakazo/ui-tokens";
+import { activeAppFontFamily, fontWeight, MAX_FONT_SCALE, typeScale } from "@rakazo/ui-tokens";
 import type { ReactElement } from "react";
 import { useCallback, useContext, useMemo, useState } from "react";
 import { Platform } from "react-native";
@@ -58,7 +58,9 @@ function nativeMarkdownStyle(
   mentionColors: ReadonlyMap<string, string>,
   pagesOpen: boolean,
 ): MarkdownStyle {
-  const block = { marginTop: 0, marginBottom: BLOCK_GAP };
+  // The font chosen in Settings, so replies read in it too.
+  const family = activeAppFontFamily();
+  const block = { marginTop: 0, marginBottom: BLOCK_GAP, ...(family ? { fontFamily: family } : {}) };
   const text = { ...block, color: palette.foreground, fontSize: typeScale.body.fontSize };
   const minorHeading = {
     ...block,

@@ -62,6 +62,7 @@ import {
   subscribeSessionGeneration,
 } from "../lib/api/session";
 import { loadAppearancePreference, mobileTokens } from "../lib/appearance/appearance";
+import { loadAppFont } from "../lib/fonts/app-font";
 import { useReduceMotion } from "../lib/appearance/motion";
 import { capTextScaling } from "../lib/appearance/text-scale";
 import { replaceWithSignIn } from "../lib/auth/auth-routing";
@@ -428,9 +429,10 @@ function LayoutContent() {
     void Promise.all([
       Promise.all([
         trackMobileStartup("server", loadApiBase()),
-        trackMobileStartup("appearance", loadAppearancePreference()).finally(() =>
-          setAppearanceReady(true),
-        ),
+        trackMobileStartup(
+          "appearance",
+          Promise.all([loadAppearancePreference(), loadAppFont()]),
+        ).finally(() => setAppearanceReady(true)),
         trackMobileStartup("streaming", loadResponseStreamingPreference()),
         trackMobileStartup("images", loadRemoteImagesPreference()),
         trackMobileStartup("enterToSend", loadComposerEnterToSendPreference()),
