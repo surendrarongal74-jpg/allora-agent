@@ -56,6 +56,11 @@ import {
 } from "../../lib/notifications/live-notifications";
 import { registerPushToken } from "../../lib/notifications/push";
 import {
+  getPhoneStorageEnabled,
+  setPhoneStorageEnabled,
+  subscribePhoneStorage,
+} from "../../lib/preferences/phone-storage-preference";
+import {
   getCachedRemoteImagesEnabled,
   setRemoteImagesPreference,
   subscribeRemoteImages,
@@ -118,6 +123,11 @@ export default function General() {
     subscribeRemoteImages,
     getCachedRemoteImagesEnabled,
     () => false,
+  );
+  const keepDataOnPhone = useSyncExternalStore(
+    subscribePhoneStorage,
+    getPhoneStorageEnabled,
+    getPhoneStorageEnabled,
   );
   const deviceModelPicker = useSyncExternalStore(
     subscribeComposerModelPicker,
@@ -390,6 +400,11 @@ export default function General() {
             label={t`Load web images automatically`}
             value={loadRemoteImages}
             onChange={(checked) => void setRemoteImagesPreference(checked ? "on" : "off")}
+          />
+          <SettingsSwitch
+            label={t`Keep my data on this phone`}
+            value={keepDataOnPhone}
+            onChange={(checked) => void setPhoneStorageEnabled(checked)}
           />
           <SettingsRow
             accessibilityRole="button"

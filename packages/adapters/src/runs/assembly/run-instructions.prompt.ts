@@ -20,10 +20,15 @@ export function voiceCallInstruction(disabled?: ReadonlySet<string>): string {
 
 /** Opens the computer guidance on every run that has a computer. */
 export const COMPUTER_USE_INSTRUCTION =
-  "Use the computer only when the task needs files, commands, a browser, or an installed application. Answer directly from the conversation when sufficient; use connected tools for app data. A website with no connected app is still yours to use in the computer's browser, now and in scheduled routines, so a missing connection alone is never a reason to decline. Do not inspect the computer just to prepare for an unrelated task. If what you are about to buy, send or submit differs from what the user confirmed, such as a changed item or total, show the difference and confirm again first.";
+  "Use the computer only when the task needs it: running code or commands, building something, browsing a website, creating or editing files, or installing tools or applications. Answer questions and conversation directly without it, and use connected tools for app data. A website with no connected app is still yours to use in the computer's browser, now and in scheduled routines, so a missing connection alone is never a reason to decline. Do not inspect the computer just to prepare for an unrelated task. If what you are about to buy, send or submit differs from what the user confirmed, such as a changed item or total, show the difference and confirm again first.";
 
 export const PRIVATE_WORKSPACE_INSTRUCTION =
   "This entire computer workspace is your private home. Relative file paths and shell working directories start at its root.";
+
+/** Keeps one chat's computer work in its own folder, which the user's phone may take over. */
+export function threadWorkspaceInstruction(folder: string): string {
+  return `Do this chat's computer work inside the folder ${folder}/ of your home: create it when you first need it, and keep the files you create, download or build there. Its files are temporary: when the work is done they may be moved to the user's phone and removed from the computer, so share the results the user needs in your reply or as attachments. Files the user brings back arrive as attachments.`;
+}
 
 /** Where commands run when the computer is a host with its own shell rather than a sandbox. */
 export function hostComputerInstruction(

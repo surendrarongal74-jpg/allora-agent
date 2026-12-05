@@ -26,6 +26,7 @@ import type { InboxChatKind, InboxRowAction } from "../../lib/inbox/inbox-swipe"
 import { INBOX_ROW_ACTIONS, inboxRowActionList } from "../../lib/inbox/inbox-swipe";
 import { previewSnippet } from "../../lib/messages/preview";
 import { native, useThemedStyles } from "../../lib/native/native";
+import { keptPreview } from "../../lib/phone-store/kept-preview";
 import { BotAvatar } from "../bots/bot-avatar";
 import { GroupAvatar } from "../bots/group-avatar";
 import { NativeSymbol } from "../native/native-symbol";
@@ -473,7 +474,8 @@ export const BotRow = memo(function BotRow({
   onAction?: (action: InboxRowAction, bot: MobileBot | SpaceBot) => void;
 } & RowMenuProps) {
   const { t } = useLingui();
-  const preview = previewSnippet(bot.preview, 40) || t`No messages yet`;
+  const preview =
+    previewSnippet(bot.preview || keptPreview({ botId: bot.id }), 40) || t`No messages yet`;
   const time = useChatTime(bot, day, now, t`Woke`);
   const working = isRunWorking(bot.status);
   const waiting = useWaitingOnYou(bot);
@@ -559,7 +561,8 @@ export const GroupRow = memo(function GroupRow({
 } & RowMenuProps) {
   const { t } = useLingui();
   const preview =
-    previewSnippet(group.preview, 40) || group.members.map((member) => member.name).join(", ");
+    previewSnippet(group.preview || keptPreview({ groupId: group.id }), 40) ||
+    group.members.map((member) => member.name).join(", ");
   const time = useChatTime(group, day, now, t`Woke`);
   const runAction = (action: InboxRowAction) => onAction?.(action, group);
   const row = (

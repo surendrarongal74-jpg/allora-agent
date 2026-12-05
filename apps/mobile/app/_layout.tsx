@@ -62,7 +62,6 @@ import {
   subscribeSessionGeneration,
 } from "../lib/api/session";
 import { loadAppearancePreference, mobileTokens } from "../lib/appearance/appearance";
-import { loadAppFont } from "../lib/fonts/app-font";
 import { useReduceMotion } from "../lib/appearance/motion";
 import { capTextScaling } from "../lib/appearance/text-scale";
 import { replaceWithSignIn } from "../lib/auth/auth-routing";
@@ -73,6 +72,7 @@ import { useCallActive } from "../lib/calls/call-session";
 import { startIncomingCalls } from "../lib/calls/incoming-calls";
 import { loadComposerEnterToSendPreference } from "../lib/composer/composer-enter-to-send-preference";
 import { loadComposerModelPickerPreference } from "../lib/composer/composer-model-picker-preference";
+import { loadAppFont } from "../lib/fonts/app-font";
 import { bootstrapI18n, refreshDeviceDateFormat } from "../lib/i18n/i18n";
 import { clearLastBot } from "../lib/inbox/last-bot";
 import { clearSavedChats } from "../lib/inbox/saved-chats";
@@ -97,6 +97,7 @@ import {
 import { useNotificationResponses } from "../lib/notifications/open-notification";
 import { invalidateWatchChat } from "../lib/notifications/watch-chat";
 import { startWorkActivities } from "../lib/notifications/work-activity";
+import { restoreThreadForSend } from "../lib/phone-store/phone-hydrate";
 import { subscribeAppState } from "../lib/platform/app-foreground";
 import { setMobileMonitoringScreen } from "../lib/platform/monitoring";
 import {
@@ -104,6 +105,7 @@ import {
   markMobileStartupMounted,
   trackMobileStartup,
 } from "../lib/platform/startup";
+import { loadPhoneStoragePreference } from "../lib/preferences/phone-storage-preference";
 import {
   getCachedRemoteImagesEnabled,
   loadRemoteImagesPreference,
@@ -117,8 +119,12 @@ import {
   trustLinkSite,
   useTrustedLinkSites,
 } from "../lib/settings/trusted-link-sites";
+import { setThreadRestore } from "../lib/thread/send/thread-feedback";
 import { startUnsentSends } from "../lib/thread/send/unsent-sends";
 import { InboxPane } from "./index";
+
+// A chat moved to the phone sends its context back before its next run.
+setThreadRestore(restoreThreadForSend);
 
 // Before anything renders: text grows with the iOS text size only up to a fixed maximum.
 capTextScaling();
@@ -435,6 +441,7 @@ function LayoutContent() {
         ).finally(() => setAppearanceReady(true)),
         trackMobileStartup("streaming", loadResponseStreamingPreference()),
         trackMobileStartup("images", loadRemoteImagesPreference()),
+        loadPhoneStoragePreference(),
         trackMobileStartup("enterToSend", loadComposerEnterToSendPreference()),
         trackMobileStartup("modelPicker", loadComposerModelPickerPreference()),
         trackMobileStartup("inbox", loadInboxWidth()),
@@ -512,7 +519,10 @@ function LayoutContent() {
                       />
                       <Stack.Screen name="share" options={{ headerShown: false }} />
                       <Stack.Screen name="sign-in" options={{ headerShown: false }} />
-                      <Stack.Screen name="welcome" options={{ headerShown: false, animation: "fade" }} />
+                      <Stack.Screen
+                        name="welcome"
+                        options={{ headerShown: false, animation: "fade" }}
+                      />
                       <Stack.Screen
                         name="paywall"
                         options={{

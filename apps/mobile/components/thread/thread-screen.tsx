@@ -37,6 +37,7 @@ import { useThemedStyles } from "../../lib/native/native";
 import { NewestPageCards } from "../../lib/pages/page-card";
 import { useChatOnScreen } from "../../lib/pages/page-card-detail";
 import { useDeviceCalendar } from "../../lib/personal-calendar/use-device-calendar";
+import { usePhoneOffload } from "../../lib/phone-store/use-phone-offload";
 import { useAppForeground } from "../../lib/platform/app-foreground";
 import { rpcQuery } from "../../lib/query/query";
 import { useScreenQuery } from "../../lib/query/screen-query";
@@ -380,6 +381,8 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
     refreshMentionBots,
     markReadIfVisible,
   });
+
+  usePhoneOffload({ botId, groupId, snap, showingSaved, readOnly, foreground });
 
   const paging = useThreadPaging({
     history,

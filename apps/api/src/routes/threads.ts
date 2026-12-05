@@ -52,6 +52,7 @@ import {
   shouldForwardBackgroundThreadEvent,
   shouldForwardPeerThreadEvent,
 } from "../threads/thread-message-pages.js";
+import { hydrateThread, offloadThread, threadOffloadManifest } from "../threads/thread-offload.js";
 import { reactToThreadMessage } from "../threads/thread-reactions.js";
 import {
   markThreadRead,
@@ -712,6 +713,18 @@ export function threadsRoutes(ctx: RouterContext) {
           await setThreadUnreadState(deps.prisma, context.actor, target, true);
         }
         return { ok: true as const };
+      }),
+      offloadManifest: authed.threads.offloadManifest.handler(async ({ context, input }) => {
+        const target = await resolveThreadTarget(deps.prisma, context.actor, input);
+        return threadOffloadManifest(deps, context.actor, target);
+      }),
+      offload: authed.threads.offload.handler(async ({ context, input }) => {
+        const target = await resolveThreadTarget(deps.prisma, context.actor, input);
+        return offloadThread(deps, context.actor, target, input);
+      }),
+      hydrate: authed.threads.hydrate.handler(async ({ context, input }) => {
+        const target = await resolveThreadTarget(deps.prisma, context.actor, input);
+        return hydrateThread(deps, target, input);
       }),
       snooze: authed.threads.snooze.handler(async ({ context, input }) => {
         const target = await resolveThreadTarget(deps.prisma, context.actor, input);
