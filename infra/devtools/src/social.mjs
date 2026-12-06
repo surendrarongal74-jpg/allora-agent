@@ -1,6 +1,6 @@
 // Social media through each platform's official API, with accounts the user connects themselves
 // (OAuth or a token they create in the platform's developer settings). Posting, scheduling,
-// deleting and reading analytics only: this server never creates accounts on any platform.
+// deleting, reading analytics and comments, and replying: this server never creates accounts on any platform.
 import { createHash, randomBytes } from "node:crypto";
 import { readSecrets, readServerState, updateSecrets, userFromToken, writeServerState } from "./store.mjs";
 
@@ -44,7 +44,7 @@ const OAUTH = {
   youtube: {
     authorize: "https://accounts.google.com/o/oauth2/v2/auth",
     token: "https://oauth2.googleapis.com/token",
-    scope: "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube",
+    scope: "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.force-ssl",
     pkce: true,
     extra: { access_type: "offline", prompt: "consent" },
   },
@@ -58,13 +58,15 @@ const OAUTH = {
   facebook: {
     authorize: "https://www.facebook.com/v21.0/dialog/oauth",
     token: `${GRAPH}/oauth/access_token`,
-    scope: "pages_show_list,pages_manage_posts,pages_read_engagement,read_insights,instagram_basic,instagram_content_publish,instagram_manage_insights,business_management",
+    scope: "pages_show_list,pages_manage_posts,pages_read_engagement,pages_read_user_content,pages_manage_engagement,read_insights,instagram_basic,instagram_content_publish,instagram_manage_insights,instagram_manage_comments,business_management",
   },
 };
 OAUTH.instagram = OAUTH.facebook;
 
+const appKey = (platform) => (platform === "instagram" ? "FACEBOOK" : platform.toUpperCase());
+
 function oauthApp(platform) {
-  const key = platform === "instagram" ? "FACEBOOK" : platform.toUpperCase();
+  const key = appKey(platform);
   const id = process.env[`DEVTOOLS_${key}_CLIENT_ID`];
   const secret = process.env[`DEVTOOLS_${key}_CLIENT_SECRET`];
   return id && secret ? { id, secret } : null;
@@ -364,6 +366,108 @@ async function analytics(user, platform, id) {
   throw new Error(`Unknown platform ${platform}`);
 }
 
+/** Comments on one of the user's posts, newest first, so the agent can pick what to answer. */
+async function comments(user, platform, id) {
+  const account = accountFor(user, platform);
+  const token = await freshToken(user, platform, account);
+  switch (platform) {
+    case "x": {
+      const result = await call(
+        `https://api.x.com/2/tweets/search/recent?query=${encodeURIComponent(`conversation_id:${id}`)}&tweet.fields=author_id,created_at,in_reply_to_user_id&max_results=50`,
+        { headers: bearer(token) },
+      );
+      return result.data ?? [];
+    }
+    case "facebook":
+      return (
+        await call(
+          `${GRAPH}/${id}/comments?fields=id,message,from,created_time&order=reverse_chronological&access_token=${account.page_token || token}`,
+        )
+      ).data;
+    case "instagram":
+      return (
+        await call(
+          `${GRAPH}/${id}/comments?fields=id,text,username,timestamp,replies{id,text,username}&access_token=${token}`,
+        )
+      ).data;
+    case "youtube":
+      return (
+        await call(
+          `https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&videoId=${id}&maxResults=50&order=time`,
+          { headers: bearer(token) },
+        )
+      ).items?.map((item) => ({
+        id: item.id,
+        author: item.snippet.topLevelComment.snippet.authorDisplayName,
+        text: item.snippet.topLevelComment.snippet.textOriginal,
+        at: item.snippet.topLevelComment.snippet.publishedAt,
+      }));
+    case "reddit":
+      return call(`https://oauth.reddit.com/comments/${String(id).replace(/^t3_/, "")}?limit=50`, {
+        headers: bearer(token),
+      });
+  }
+  throw new Error(
+    `${platform} comments are not available through this server; use connected apps or the site in the computer's browser.`,
+  );
+}
+
+/** Reply to a post or comment (reply_to is the post or comment id on that platform). */
+async function reply(user, platform, replyTo, text) {
+  const account = accountFor(user, platform);
+  const token = await freshToken(user, platform, account);
+  switch (platform) {
+    case "x": {
+      const result = await call("https://api.x.com/2/tweets", {
+        method: "POST",
+        headers: { ...bearer(token), "Content-Type": "application/json" },
+        body: JSON.stringify({ text, reply: { in_reply_to_tweet_id: replyTo } }),
+      });
+      return { id: result.data.id, url: `https://x.com/i/web/status/${result.data.id}` };
+    }
+    case "facebook":
+      return call(`${GRAPH}/${replyTo}/comments`, {
+        method: "POST",
+        body: form({ message: text, access_token: account.page_token || token }),
+      });
+    case "instagram":
+      // A comment id gets a threaded reply; a media id gets a new top-level comment.
+      try {
+        return await call(`${GRAPH}/${replyTo}/replies`, {
+          method: "POST",
+          body: form({ message: text, access_token: token }),
+        });
+      } catch {
+        return call(`${GRAPH}/${replyTo}/comments`, {
+          method: "POST",
+          body: form({ message: text, access_token: token }),
+        });
+      }
+    case "youtube":
+      return call("https://www.googleapis.com/youtube/v3/comments?part=snippet", {
+        method: "POST",
+        headers: { ...bearer(token), "Content-Type": "application/json" },
+        body: JSON.stringify({ snippet: { parentId: replyTo, textOriginal: text } }),
+      });
+    case "reddit":
+      return call("https://oauth.reddit.com/api/comment", {
+        method: "POST",
+        headers: bearer(token),
+        body: form({ api_type: "json", thing_id: replyTo, text }),
+      });
+    case "telegram": {
+      const [chat, message] = String(replyTo).split(/:(?=[^:]+$)/);
+      return call(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: "POST",
+        body: form({ chat_id: chat, text, reply_to_message_id: message }),
+      });
+    }
+  }
+  throw new Error(
+    `${platform} replies are not available through this server; use connected apps or the site in the computer's browser.`,
+  );
+}
+
 // Scheduled posts: one server-wide sealed list, checked every 30 seconds.
 function schedule() {
   return readServerState("social-schedule", []);
@@ -424,7 +528,10 @@ export function socialTools(publicBase) {
           const url = oauthStart(context.token, args.platform, redirect);
           if (!url)
             return {
-              error: `No ${args.platform} sign-in app is set up on this server. Ask the user for an access token from the platform's developer settings instead${args.platform === "telegram" ? " (a bot token from @BotFather and the channel's chat_id)" : ""}.`,
+              error:
+                args.platform === "telegram"
+                  ? "Telegram connects with a bot token from @BotFather and the channel's chat_id (the bot must be a channel admin). Ask the user for them, then call social_connect with access_token and chat_id."
+                  : `No ${args.platform} sign-in app is set up on this server. Two ways to connect: the server operator sets DEVTOOLS_${appKey(args.platform)}_CLIENT_ID and DEVTOOLS_${appKey(args.platform)}_CLIENT_SECRET from the platform's developer app and registers ${redirect} as its redirect URI, or the user pastes an access token they created in the platform's developer settings.`,
             };
           return { sign_in_url: url, redirect_uri: redirect, note: "Send this link to the user; the account is saved when they finish." };
         }
@@ -520,6 +627,31 @@ export function socialTools(publicBase) {
         required: ["platform"],
       },
       handler: (user, { platform, post_id }) => analytics(user, platform, post_id),
+    },
+    {
+      name: "social_comments",
+      description: "Read the comments on one of the user's posts (x, facebook, instagram, youtube, reddit) so you can summarize or answer them.",
+      inputSchema: {
+        type: "object",
+        properties: { platform: { type: "string", enum: PLATFORMS }, post_id: { type: "string" } },
+        required: ["platform", "post_id"],
+      },
+      handler: (user, { platform, post_id }) => comments(user, platform, post_id),
+    },
+    {
+      name: "social_reply",
+      description:
+        "Reply publicly to a post or comment on a connected account (x, facebook, instagram, youtube, reddit, telegram). Confirm the exact reply text with the user first unless they approved replying on their behalf.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          platform: { type: "string", enum: PLATFORMS },
+          reply_to: { type: "string", description: "The post or comment id to answer." },
+          text: { type: "string" },
+        },
+        required: ["platform", "reply_to", "text"],
+      },
+      handler: (user, { platform, reply_to, text }) => reply(user, platform, reply_to, text),
     },
   ];
 }

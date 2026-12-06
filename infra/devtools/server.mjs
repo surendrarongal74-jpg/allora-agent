@@ -23,7 +23,7 @@ const INSTRUCTIONS = `ALLORA dev tools run on a build server with Node LTS, pnpm
 - Every time a site or app is running, put the show_in_chat block from the tool result in your reply exactly as given, so the user sees the live preview inside the chat.
 - Android apps: build_apk returns a job; poll job_status about once a minute and share download_url when it succeeds.
 - GitHub: set_github_token with a token the user gave, then github_clone / github_push.
-- Social: social_connect only the user's own existing accounts; confirm text, account and time before social_post or social_schedule. Never create accounts.`;
+- Social: social_connect only the user's own existing accounts (official OAuth link, or a token the user created); then social_post, social_schedule, social_analytics, social_comments and social_reply use them. Confirm text, account and time before posting or replying publicly. If social_connect says no sign-in app is set up, tell the user exactly which DEVTOOLS_<PLATFORM>_CLIENT_ID / _CLIENT_SECRET it names. Never create accounts, and never spend on ads without approval.`;
 
 const publicBase = async () => (await publicUrl(DOWNLOADS_PORT, "/")).replace(/\/$/, "");
 const tools = [...projectTools, ...builderTools, ...githubTools, ...socialTools(publicBase)];

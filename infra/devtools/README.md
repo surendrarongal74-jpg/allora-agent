@@ -16,7 +16,7 @@ seals their saved GitHub, hosting and social tokens.
 | `build_apk` + `job_status` | Expo app → `expo prebuild` + `gradlew assembleRelease` (or EAS), returns an APK download link |
 | `deploy_website`, `set_deploy_token` | Vercel, Netlify, Cloudflare Pages |
 | `set_github_token`, `github_clone`, `github_push` | Clone and push with the user's own token (sent per command, never written to `.git/config`) |
-| `social_connect`, `social_post`, `social_schedule`, `social_scheduled`, `social_cancel`, `social_delete_post`, `social_analytics`, `social_accounts`, `social_disconnect` | X, Facebook Pages, Instagram, LinkedIn, YouTube, Telegram, Reddit through their official APIs |
+| `social_connect`, `social_post`, `social_schedule`, `social_scheduled`, `social_cancel`, `social_delete_post`, `social_analytics`, `social_comments`, `social_reply`, `social_accounts`, `social_disconnect` | X, Facebook Pages, Instagram, LinkedIn, YouTube, Telegram, Reddit through their official APIs (post, schedule, insights, comments and replies) |
 
 Social sign-in uses the operator's OAuth apps: set `DEVTOOLS_<X|LINKEDIN|YOUTUBE|REDDIT|FACEBOOK>_CLIENT_ID`
 and `_CLIENT_SECRET`, and register `https://<public 8791 address>/oauth/callback` as the redirect URI.

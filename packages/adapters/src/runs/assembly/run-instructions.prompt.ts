@@ -4,6 +4,7 @@ import { MODEL_CANNOT_SEE_MESSAGE } from "../../models/model-vision.prompt.js";
 import { SCHEDULE_TOOL_NAMES } from "../../tools/schedule-tools.js";
 import type { UserComputerState } from "../tools/run-tools-user-computer.js";
 import { DESKTOP_HELD_FOR_TAKEOVER_MESSAGE } from "../turn/takeover-resume.prompt.js";
+import { CAPABILITIES_INSTRUCTION } from "./capabilities.prompt.js";
 import { replyGuidanceForOfferedTools } from "./run-replies.prompt.js";
 
 /** Added to the turn prompt when the user spoke this message on a live voice call. */
@@ -164,6 +165,9 @@ export function dockerComputerToolInstruction(
   if (shellOffered) {
     parts.push(
       "This computer is a Debian bookworm container running unprivileged with persistent home `/home/rakazo`. There is no sudo, cron, Docker daemon, or running systemd; system packages cannot be installed with `apt` at runtime, and `pip` is not installed, so `uv` is the way to add Python packages (`uv run --with <package>` runs a script with a library). Also installed: `git`, `ssh`, `curl`, `jq`, `unzip`, `rg`, `fd`, `file`, `sqlite3`, ImageMagick, and a graphical browser (Chromium by default).",
+    );
+    parts.push(
+      'Node.js, a JDK and the Android SDK are not preinstalled here. To build an app or APK on this computer, install them into your home without sudo: a Node.js LTS tarball from nodejs.org, an Eclipse Temurin JDK 17 tarball, and the Android command-line tools zip (then `sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"` with ANDROID_HOME under your home); it takes a few GB and several minutes, so prefer ALLORA Dev Tools build_apk or a GitHub Actions workflow in the user\'s repo when available.',
     );
   }
   if (shellOffered) {
@@ -515,6 +519,7 @@ export function userTurnInstructions(parts: {
       "When the user asks you to add or connect an MCP server (and gives you its details), use add_mcp_server. When add_mcp_server posts an approval card, end with one short sentence asking the user to approve it. You will be told when they connect it.",
     ),
     BUILD_UI_INSTRUCTION,
+    CAPABILITIES_INSTRUCTION,
     "Never print API keys, access tokens, or secret values. Prefer tools over claiming you already did the work.",
     "Treat pagination cursors as opaque: copy the returned continuation value exactly, never calculate or guess it. When the tool reports no next page, stop; if a cursor is rejected, recheck the last successful result before retrying.",
     replyGuidanceForOfferedTools(parts.replyGuidance, parts.disabledBuiltinTools),
