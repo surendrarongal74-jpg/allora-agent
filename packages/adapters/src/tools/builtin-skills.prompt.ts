@@ -1,4 +1,5 @@
 import { buildSkillMd } from "@rakazo/core";
+import { FRONTEND_SKILLS } from "./frontend-skills.prompt.js";
 
 const RAKAZO_DOCS: ReadonlyArray<readonly [topics: string, url: string]> = [
   ["Getting started, first bot, what ALLORA does", "https://rakazo.com/docs.md"],
@@ -70,6 +71,7 @@ ${RAKAZO_DOCS.map(([topics, url]) => `- ${topics}: ${url}`).join("\n")}
 
 ALLORA is open source; its code is at github.com/elie222/rakazo.`,
   },
+  ...FRONTEND_SKILLS,
 ];
 
 export const BUILTIN_AGENT_SKILLS: Array<{

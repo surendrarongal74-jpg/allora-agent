@@ -1,0 +1,535 @@
+#!/usr/bin/env -S uv run --quiet --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["playwright==1.64.1"]
+# ///
+"""Visual QA for a running web app.
+
+Opens the URL at phone, tablet and desktop widths, saves a full-page screenshot of each, and
+writes report.json listing horizontal overflow, content pushed outside the viewport, clipped
+text, overlapping or covered controls, small tap targets, broken images, console errors and
+failed requests. It then follows same-origin links and, on a local server, clicks buttons to
+find dead ones. Optional Lighthouse and Pa11y runs need Node (npx) on PATH.
+
+Exit status: 0 when no errors were found, 1 when the report lists errors, 2 when the page
+could not be loaded at all.
+"""
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from urllib.parse import urldefrag, urlsplit
+
+DEFAULT_VIEWPORTS = "mobile:390x844,tablet:768x1024,desktop:1440x900"
+LOCAL_HOSTS = {"localhost", "127.0.0.1", "0.0.0.0", "[::1]", "::1"}
+SYSTEM_BROWSERS = ("/usr/lib/chromium/chromium", "/usr/bin/chromium", "/usr/bin/google-chrome-stable", "/usr/bin/brave-browser")
+LIMIT = 25
+
+# Runs in the page. Returns layout findings for the current viewport.
+LAYOUT_CHECKS = r"""
+(limit) => {
+  const vw = document.documentElement.clientWidth;
+  const vh = window.innerHeight;
+  const path = (el) => {
+    const parts = [];
+    for (let node = el; node && node.nodeType === 1 && parts.length < 5; node = node.parentElement) {
+      let part = node.tagName.toLowerCase();
+      if (node.id) { parts.unshift(`${part}#${node.id}`); break; }
+      const cls = [...node.classList].slice(0, 2).join(".");
+      if (cls) part += `.${cls}`;
+      const parent = node.parentElement;
+      if (parent) {
+        const same = [...parent.children].filter((c) => c.tagName === node.tagName);
+        if (same.length > 1) part += `:nth-of-type(${same.indexOf(node) + 1})`;
+      }
+      parts.unshift(part);
+    }
+    return parts.join(" > ");
+  };
+  const label = (el) => (el.getAttribute("aria-label") || el.innerText ||
+    [...(el.labels || [])].map((l) => l.innerText).join(" ") || el.getAttribute("alt") ||
+    el.getAttribute("title") || el.getAttribute("placeholder") || el.getAttribute("value") || "")
+    .trim().replace(/\s+/g, " ").slice(0, 60);
+  const visible = (el) => {
+    if (el.closest("[aria-hidden=true], [inert]")) return false;
+    if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+    const s = getComputedStyle(el);
+    if (s.display === "none" || s.visibility === "hidden" || Number(s.opacity) === 0) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 1 && r.height > 1;
+  };
+  // The part of an element left after every clipping ancestor cuts it, in viewport coordinates.
+  const shownRect = (el) => {
+    const r = el.getBoundingClientRect();
+    let box = { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      const s = getComputedStyle(p);
+      if (s.overflowX === "visible" && s.overflowY === "visible" && s.clipPath === "none") continue;
+      const pr = p.getBoundingClientRect();
+      box = {
+        left: Math.max(box.left, pr.left), top: Math.max(box.top, pr.top),
+        right: Math.min(box.right, pr.right), bottom: Math.min(box.bottom, pr.bottom),
+      };
+    }
+    return box;
+  };
+  const clippedByAncestor = (el) => {
+    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      const s = getComputedStyle(p);
+      if (s.overflowX !== "visible" || s.position === "fixed") {
+        const r = p.getBoundingClientRect();
+        if (r.left >= -1 && r.right <= vw + 1) return true;
+      }
+    }
+    return false;
+  };
+  const all = [...document.body.querySelectorAll("*")].filter((el) =>
+    !["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE"].includes(el.tagName) && visible(el));
+
+  const outside = [];
+  for (const el of all) {
+    const r = el.getBoundingClientRect();
+    if ((r.right > vw + 1 || r.left < -1) && !clippedByAncestor(el)) {
+      const parent = el.parentElement;
+      const pr = parent?.getBoundingClientRect();
+      if (pr && (pr.right > vw + 1 || pr.left < -1) && parent !== document.body) continue;
+      outside.push({ selector: path(el), left: Math.round(r.left), right: Math.round(r.right), text: label(el) });
+      if (outside.length >= limit) break;
+    }
+  }
+
+  const clipped = [];
+  for (const el of all) {
+    const s = getComputedStyle(el);
+    if (!el.innerText || el.children.length > 3) continue;
+    if (el.clientWidth <= 1 || el.clientHeight <= 1 || s.clip !== "auto" || s.clipPath !== "none") continue;
+    const hidesX = s.overflowX === "hidden" || s.overflowX === "clip";
+    const hidesY = s.overflowY === "hidden" || s.overflowY === "clip";
+    const cutX = hidesX && el.scrollWidth > el.clientWidth + 1 && s.textOverflow !== "ellipsis";
+    const cutY = hidesY && el.scrollHeight > el.clientHeight + 2 && !s.webkitLineClamp?.match(/\d/);
+    if (cutX || cutY) {
+      clipped.push({ selector: path(el), text: label(el), axis: cutX ? "x" : "y" });
+      if (clipped.length >= limit) break;
+    }
+  }
+
+  const controls = [...document.querySelectorAll(
+    "a[href], button, input:not([type=hidden]), select, textarea, [role=button], [role=link], [tabindex]:not([tabindex='-1'])",
+  )].filter(visible);
+  const overlaps = [];
+  const covered = [];
+  const smallTargets = [];
+  const unnamed = [];
+  for (let i = 0; i < controls.length; i++) {
+    const a = controls[i];
+    const ra = a.getBoundingClientRect();
+    if (!label(a) && !a.querySelector("img[alt]:not([alt='']), svg title")) {
+      unnamed.push({ selector: path(a), tag: a.tagName.toLowerCase() });
+    }
+    const inline = a.tagName === "A" && getComputedStyle(a).display === "inline" && a.closest("p, li");
+    if (!inline && (ra.width < 24 || ra.height < 24)) {
+      smallTargets.push({ selector: path(a), width: Math.round(ra.width), height: Math.round(ra.height), text: label(a) });
+    }
+    const cx = ra.left + ra.width / 2;
+    const cy = ra.top + ra.height / 2;
+    if (cx >= 0 && cx < vw && cy >= 0 && cy < vh) {
+      const top = document.elementFromPoint(cx, cy);
+      if (top && top !== a && !a.contains(top) && !top.contains(a)) {
+        covered.push({ selector: path(a), text: label(a), coveredBy: path(top) });
+      }
+    }
+    for (let j = i + 1; j < controls.length; j++) {
+      const b = controls[j];
+      if (a.contains(b) || b.contains(a)) continue;
+      const sa = shownRect(a);
+      const rb = shownRect(b);
+      const w = Math.min(sa.right, rb.right) - Math.max(sa.left, rb.left);
+      const h = Math.min(sa.bottom, rb.bottom) - Math.max(sa.top, rb.top);
+      if (w <= 0 || h <= 0) continue;
+      const area = (box) => Math.max(0, box.right - box.left) * Math.max(0, box.bottom - box.top);
+      const smaller = Math.min(area(sa), area(rb));
+      if (smaller > 0 && (w * h) / smaller > 0.25) {
+        overlaps.push({ a: path(a), b: path(b), aText: label(a), bText: label(b) });
+      }
+    }
+  }
+
+  const brokenImages = [...document.images]
+    .filter((img) => img.complete && img.naturalWidth === 0 && (img.currentSrc || img.src))
+    .map((img) => ({ src: img.currentSrc || img.src, alt: img.alt }));
+  const missingAlt = [...document.images].filter((img) => !img.hasAttribute("alt")).map((img) => img.currentSrc || img.src);
+
+  const unlabeledFields = [...document.querySelectorAll("input:not([type=hidden]):not([type=submit]):not([type=button]), select, textarea")]
+    .filter(visible)
+    .filter((f) => !(f.labels?.length || f.getAttribute("aria-label") || f.getAttribute("aria-labelledby") || f.getAttribute("title")))
+    .map((f) => ({ selector: path(f), placeholder: f.getAttribute("placeholder") || "" }));
+
+  return {
+    viewportWidth: vw,
+    scrollWidth: document.documentElement.scrollWidth,
+    horizontalOverflow: document.documentElement.scrollWidth > vw + 1,
+    title: document.title,
+    hasMainLandmark: !!document.querySelector("main, [role=main]"),
+    hasH1: !!document.querySelector("h1"),
+    outsideViewport: outside,
+    clippedText: clipped.slice(0, limit),
+    overlappingControls: overlaps.slice(0, limit),
+    coveredControls: covered.slice(0, limit),
+    smallTapTargets: smallTargets.slice(0, limit),
+    unnamedControls: unnamed.slice(0, limit),
+    brokenImages: brokenImages.slice(0, limit),
+    imagesMissingAlt: missingAlt.slice(0, limit),
+    unlabeledFields: unlabeledFields.slice(0, limit),
+  };
+}
+"""
+
+SCROLL_THROUGH = """
+async () => {
+  const step = Math.max(200, window.innerHeight * 0.8);
+  for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+    window.scrollTo(0, y);
+    await new Promise((r) => setTimeout(r, 60));
+  }
+  window.scrollTo(0, 0);
+}
+"""
+
+
+WATCH_MUTATIONS = """
+() => {
+  window.__qaMutations = 0;
+  new MutationObserver((records) => { window.__qaMutations += records.length; })
+    .observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
+}
+"""
+
+
+def parse_viewports(spec):
+    viewports = []
+    for item in spec.split(","):
+        name, _, size = item.strip().partition(":")
+        width, _, height = size.partition("x")
+        viewports.append({"name": name, "width": int(width), "height": int(height)})
+    return viewports
+
+
+def find_browser(explicit):
+    if explicit:
+        return explicit
+    if os.environ.get("QA_BROWSER"):
+        return os.environ["QA_BROWSER"]
+    for candidate in SYSTEM_BROWSERS:
+        if os.path.exists(candidate):
+            return candidate
+    return None
+
+
+class Watcher:
+    """Collects console errors, uncaught exceptions and failed requests for one page."""
+
+    def __init__(self, page, origin):
+        self.console_errors = []
+        self.page_errors = []
+        self.failed_requests = []
+        page.on("console", self._console)
+        page.on("pageerror", lambda error: self.page_errors.append(str(error)[:500]))
+        page.on("requestfailed", self._request_failed)
+        page.on("response", self._response)
+        self.origin = origin
+
+    def _console(self, message):
+        if message.type == "error":
+            self.console_errors.append(message.text[:500])
+
+    def _request_failed(self, request):
+        failure = request.failure or "failed"
+        if "ERR_ABORTED" in failure:
+            return
+        self.failed_requests.append({"url": request.url[:300], "error": failure})
+
+    def _response(self, response):
+        if response.status >= 400:
+            self.failed_requests.append({"url": response.url[:300], "status": response.status})
+
+    def report(self):
+        return {
+            "consoleErrors": self.console_errors[:LIMIT],
+            "pageErrors": self.page_errors[:LIMIT],
+            "failedRequests": self.failed_requests[:LIMIT],
+        }
+
+
+def open_page(page, url, timeout_ms):
+    try:
+        response = page.goto(url, wait_until="networkidle", timeout=timeout_ms)
+    except Exception:
+        response = page.goto(url, wait_until="load", timeout=timeout_ms)
+    return response.status if response else None
+
+
+def check_viewport(browser, url, viewport, out_dir, timeout_ms):
+    mobile = viewport["width"] < 600
+    context = browser.new_context(
+        viewport={"width": viewport["width"], "height": viewport["height"]},
+        device_scale_factor=1,
+        is_mobile=mobile,
+        has_touch=mobile,
+    )
+    page = context.new_page()
+    watcher = Watcher(page, url)
+    status = open_page(page, url, timeout_ms)
+    page.evaluate(SCROLL_THROUGH)
+    page.wait_for_timeout(300)
+    layout = page.evaluate(LAYOUT_CHECKS, LIMIT)
+    shot = out_dir / f"{viewport['name']}-{viewport['width']}.png"
+    page.screenshot(path=str(shot), full_page=True)
+    result = {**viewport, "status": status, "screenshot": str(shot), **layout, **watcher.report()}
+    context.close()
+    return result
+
+
+def same_origin_links(page, base):
+    origin = urlsplit(base)
+    hrefs = page.eval_on_selector_all("a[href]", "els => els.map((a) => a.href)")
+    seen = []
+    for href in hrefs:
+        clean, _ = urldefrag(href)
+        parts = urlsplit(clean)
+        if parts.scheme not in ("http", "https") or parts.netloc != origin.netloc:
+            continue
+        if clean not in seen and clean != urldefrag(base)[0]:
+            seen.append(clean)
+    return seen
+
+
+def crawl(browser, url, max_links, click, timeout_ms):
+    context = browser.new_context(viewport={"width": 1440, "height": 900})
+    page = context.new_page()
+    open_page(page, url, timeout_ms)
+    links = same_origin_links(page, url)
+    hash_links = page.eval_on_selector_all(
+        "a[href^='#']", "els => els.map((a) => a.getAttribute('href')).filter((h) => h.length > 1)"
+    )
+    missing_anchors = page.evaluate(
+        "(ids) => ids.filter((h) => !document.getElementById(decodeURIComponent(h.slice(1))))",
+        hash_links,
+    )
+    visited = []
+    for link in links[:max_links]:
+        sub = context.new_page()
+        watcher = Watcher(sub, link)
+        try:
+            status = open_page(sub, link, timeout_ms)
+            visited.append({"url": link, "status": status, **watcher.report()})
+        except Exception as error:
+            visited.append({"url": link, "status": None, "error": str(error)[:300]})
+        sub.close()
+
+    buttons = []
+    if click:
+        count = page.locator("button:visible, [role=button]:visible").count()
+        for index in range(min(count, LIMIT)):
+            probe = context.new_page()
+            watcher = Watcher(probe, url)
+            open_page(probe, url, timeout_ms)
+            target = probe.locator("button:visible, [role=button]:visible").nth(index)
+            name = (target.get_attribute("aria-label") or target.inner_text() or "").strip()[:60]
+            if target.get_attribute("type") == "submit" or target.evaluate("el => !!el.closest('form')"):
+                buttons.append({"index": index, "text": name, "skipped": "form submit"})
+                probe.close()
+                continue
+            pages_before = len(context.pages)
+            url_before = probe.url
+            probe.evaluate(WATCH_MUTATIONS)
+            try:
+                target.click(timeout=3000)
+                probe.wait_for_timeout(400)
+                mutations = probe.evaluate("() => window.__qaMutations")
+                effect = bool(mutations) or probe.url != url_before or len(context.pages) > pages_before
+                buttons.append({"index": index, "text": name, "changedPage": effect, **watcher.report()})
+            except Exception as error:
+                buttons.append({"index": index, "text": name, "error": str(error).splitlines()[0][:200]})
+            probe.close()
+    context.close()
+    return {
+        "linksFound": len(links),
+        "linksVisited": visited,
+        "missingAnchorTargets": missing_anchors,
+        "buttons": buttons,
+    }
+
+
+def run_node_tool(args, timeout):
+    if not shutil.which("npx"):
+        return None, "npx is not installed"
+    try:
+        done = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return None, "timed out"
+    return done, None
+
+
+def lighthouse(url, browser_path, out_dir):
+    target = out_dir / "lighthouse.json"
+    env_args = ["npx", "--yes", "lighthouse@12", url, "--quiet", "--output=json", f"--output-path={target}",
+                "--only-categories=performance,accessibility,best-practices,seo",
+                "--chrome-flags=--headless=new --no-sandbox --disable-gpu"]
+    if browser_path:
+        os.environ["CHROME_PATH"] = browser_path
+    done, problem = run_node_tool(env_args, 240)
+    if problem or not target.exists():
+        return {"error": problem or (done.stderr.strip().splitlines() or ["no report"])[-1][:300]}
+    data = json.loads(target.read_text())
+    return {
+        "report": str(target),
+        "scores": {key: round((cat.get("score") or 0) * 100) for key, cat in data["categories"].items()},
+        "failedAudits": [
+            {"id": audit_id, "title": audit["title"]}
+            for audit_id, audit in data["audits"].items()
+            if audit.get("score") is not None and audit["score"] < 0.9 and audit.get("scoreDisplayMode") == "binary"
+        ][:LIMIT],
+    }
+
+
+def pa11y(url, browser_path, out_dir):
+    config = {"chromeLaunchConfig": {"args": ["--no-sandbox"]}, "standard": "WCAG2AA"}
+    if browser_path:
+        config["chromeLaunchConfig"]["executablePath"] = browser_path
+    config_file = Path(tempfile.mkstemp(suffix=".json")[1])
+    config_file.write_text(json.dumps(config))
+    done, problem = run_node_tool(["npx", "--yes", "pa11y@9", url, "--reporter", "json", "--config", str(config_file)], 180)
+    config_file.unlink(missing_ok=True)
+    if problem:
+        return {"error": problem}
+    try:
+        issues = json.loads(done.stdout or "[]")
+    except json.JSONDecodeError:
+        return {"error": (done.stderr.strip().splitlines() or ["unreadable output"])[-1][:300]}
+    (out_dir / "pa11y.json").write_text(json.dumps(issues, indent=2))
+    return {
+        "report": str(out_dir / "pa11y.json"),
+        "errors": len([i for i in issues if i.get("type") == "error"]),
+        "issues": [{"code": i.get("code"), "message": i.get("message"), "selector": i.get("selector")} for i in issues[:LIMIT]],
+    }
+
+
+def summarize(report):
+    """Splits findings into errors (must fix) and warnings (review)."""
+    errors, warnings = [], []
+    for v in report["viewports"]:
+        tag = f"{v['name']} {v['width']}px"
+        if v["horizontalOverflow"]:
+            errors.append(f"{tag}: page scrolls sideways (scrollWidth {v['scrollWidth']} > {v['viewportWidth']})")
+        for key, text, bucket in (
+            ("outsideViewport", "element(s) extend past the viewport", errors),
+            ("overlappingControls", "pair(s) of overlapping controls", errors),
+            ("coveredControls", "control(s) covered by another element", warnings),
+            ("clippedText", "element(s) with clipped text", warnings),
+            ("brokenImages", "broken image(s)", errors),
+            ("consoleErrors", "console error(s)", errors),
+            ("pageErrors", "uncaught exception(s)", errors),
+            ("failedRequests", "failed request(s)", errors),
+            ("unnamedControls", "control(s) without an accessible name", errors),
+            ("unlabeledFields", "form field(s) without a label", errors),
+            ("imagesMissingAlt", "image(s) without alt", warnings),
+            ("smallTapTargets", "tap target(s) under 24px", warnings if v["width"] >= 600 else errors),
+        ):
+            if v.get(key):
+                bucket.append(f"{tag}: {len(v[key])} {text}")
+    crawl_result = report.get("crawl") or {}
+    for link in crawl_result.get("linksVisited", []):
+        if not link.get("status") or link["status"] >= 400:
+            errors.append(f"link {link['url']} answered {link.get('status') or link.get('error')}")
+        elif link.get("consoleErrors") or link.get("pageErrors"):
+            errors.append(f"link {link['url']} logs errors")
+    for anchor in crawl_result.get("missingAnchorTargets", []):
+        errors.append(f"in-page link {anchor} has no target")
+    for button in crawl_result.get("buttons", []):
+        if button.get("error"):
+            errors.append(f"button '{button['text']}' could not be clicked: {button['error']}")
+        elif button.get("pageErrors"):
+            errors.append(f"button '{button['text']}' throws when clicked")
+        elif button.get("changedPage") is False:
+            warnings.append(f"button '{button['text']}' did nothing visible when clicked")
+    first = report["viewports"][0] if report["viewports"] else {}
+    if first and not first.get("hasMainLandmark"):
+        warnings.append("no <main> landmark")
+    if first and not first.get("hasH1"):
+        warnings.append("no <h1>")
+    lh = report.get("lighthouse") or {}
+    for key, score in (lh.get("scores") or {}).items():
+        if score < 90:
+            (errors if key == "accessibility" else warnings).append(f"lighthouse {key} {score}")
+    if (report.get("pa11y") or {}).get("errors"):
+        errors.append(f"pa11y: {report['pa11y']['errors']} WCAG2AA error(s)")
+    return errors, warnings
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Visual QA for a running web app.")
+    parser.add_argument("url")
+    parser.add_argument("--out", default="qa-report", help="folder for screenshots and report.json")
+    parser.add_argument("--viewports", default=DEFAULT_VIEWPORTS, help="name:WxH,...")
+    parser.add_argument("--max-links", type=int, default=10, help="same-origin links to open")
+    parser.add_argument("--click", choices=("auto", "yes", "no"), default="auto",
+                        help="click buttons to find dead ones (auto: only on a local server)")
+    parser.add_argument("--lighthouse", action="store_true", help="also run Lighthouse (needs npx)")
+    parser.add_argument("--pa11y", action="store_true", help="also run Pa11y WCAG2AA (needs npx)")
+    parser.add_argument("--browser", help="Chromium executable (default: system Chromium)")
+    parser.add_argument("--timeout", type=int, default=30, help="seconds per page load")
+    args = parser.parse_args(argv)
+
+    from playwright.sync_api import sync_playwright
+
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    browser_path = find_browser(args.browser)
+    click = args.click == "yes" or (args.click == "auto" and urlsplit(args.url).hostname in LOCAL_HOSTS)
+    timeout_ms = args.timeout * 1000
+    report = {"url": args.url, "viewports": []}
+
+    with sync_playwright() as p:
+        launch = {"headless": True, "args": ["--no-sandbox", "--disable-dev-shm-usage"]}
+        if browser_path:
+            launch["executable_path"] = browser_path
+        browser = p.chromium.launch(**launch)
+        try:
+            for viewport in parse_viewports(args.viewports):
+                report["viewports"].append(check_viewport(browser, args.url, viewport, out_dir, timeout_ms))
+        except Exception as error:
+            print(f"could not load {args.url}: {str(error).splitlines()[0]}", file=sys.stderr)
+            browser.close()
+            return 2
+        report["crawl"] = crawl(browser, args.url, args.max_links, click, timeout_ms)
+        browser.close()
+
+    if args.lighthouse:
+        report["lighthouse"] = lighthouse(args.url, browser_path, out_dir)
+    if args.pa11y:
+        report["pa11y"] = pa11y(args.url, browser_path, out_dir)
+
+    errors, warnings = summarize(report)
+    report["errors"] = errors
+    report["warnings"] = warnings
+    report["ok"] = not errors
+    (out_dir / "report.json").write_text(json.dumps(report, indent=2))
+
+    print(f"QA {'passed' if not errors else 'found problems'}: {args.url}")
+    for v in report["viewports"]:
+        print(f"  screenshot {v['name']} {v['width']}px: {v['screenshot']}")
+    for line in errors:
+        print(f"  error: {line}")
+    for line in warnings:
+        print(f"  warning: {line}")
+    print(f"  report: {out_dir / 'report.json'}")
+    return 0 if not errors else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

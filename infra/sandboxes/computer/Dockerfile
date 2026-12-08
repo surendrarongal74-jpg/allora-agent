@@ -221,6 +221,9 @@ COPY --chmod=755 rakazo-page-browser /usr/local/bin/rakazo-page-browser
 COPY --chmod=644 page_secrets.py /usr/local/lib/rakazo/page_secrets.py
 COPY --chmod=644 page_view.py /usr/local/lib/rakazo/page_view.py
 COPY --chmod=755 rakazo-cdp-broker /usr/local/bin/rakazo-cdp-broker
+# Visual QA for web apps the bot builds; uv fetches its pinned Playwright on first run and
+# it drives the image's own browser.
+COPY --chmod=755 rakazo-frontend-qa /usr/local/bin/rakazo-frontend-qa
 COPY --chmod=644 rakazo-browser.desktop /usr/share/applications/rakazo-browser.desktop
 # Every type start.sh would register for rakazo-browser, so a boot whose home does not
 # override them skips the slow xdg-mime and xdg-settings calls.
@@ -242,6 +245,7 @@ COPY --chmod=644 rakazo-local-bin.sh /etc/profile.d/rakazo-local-bin.sh
 # Strip CR so shebangs work even if the build context came from a CRLF checkout.
 RUN ldconfig \
   && sed -i 's/\r$//' /usr/local/bin/rakazo-computer /usr/local/lib/rakazo-user-env.sh /usr/local/bin/rakazo-computer-control /usr/local/bin/rakazo-browser /usr/local/bin/rakazo-focus-or-launch /usr/local/bin/rakazo-page-browser \
+    /usr/local/bin/rakazo-frontend-qa \
     /usr/local/lib/rakazo/page_secrets.py \
     /etc/rakazo/fluxbox/init /etc/rakazo/fluxbox/apps /etc/rakazo/fluxbox/menu \
     /etc/profile.d/rakazo-local-bin.sh /etc/xdg/mimeapps.list
