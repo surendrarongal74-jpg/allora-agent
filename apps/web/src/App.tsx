@@ -67,6 +67,9 @@ const PasswordResetPage = lazyComponent(() =>
 const OnboardingPage = lazyComponent(() =>
   import("./pages/onboarding/Onboarding").then((module) => module.OnboardingPage),
 );
+const DownloadPage = lazyComponent(() =>
+  import("./pages/download/DownloadPage").then((module) => module.DownloadPage),
+);
 const NotFoundPage = lazyComponent(() =>
   import("./pages/NotFound").then((module) => module.NotFoundPage),
 );
@@ -242,6 +245,7 @@ function SessionApp() {
                 }
               />
               <Route path="/reset-password" element={<PasswordResetPage />} />
+              <Route path="/download" element={<DownloadPage />} />
               <Route path="/p/:slugToken" element={<SharedPagePage />} />
               <Route
                 path="/review/:pageId?"

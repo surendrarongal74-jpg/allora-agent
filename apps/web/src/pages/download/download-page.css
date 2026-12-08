@@ -1,0 +1,289 @@
+/* The download page wears the ALLORA website's look: warm paper, ink, orange and a serif accent. */
+.allora-dl {
+  --paper: #f7f5f2;
+  --ink: #171717;
+  --muted: #69645f;
+  --orange: #f47735;
+  --line: rgba(23, 23, 23, 0.16);
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter Tight", "Inter", Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+.allora-dl em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+}
+.allora-dl__brand,
+.allora-dl__ghost,
+.allora-dl__footer a {
+  color: inherit;
+  text-decoration: none;
+}
+.allora-dl__nav {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(22px, 5.5vw, 88px);
+}
+.allora-dl__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-size: 17px;
+}
+.allora-dl__mark {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -0.1em;
+}
+.allora-dl__mark i {
+  position: absolute;
+  width: 36px;
+  height: 16px;
+  border: 1.5px solid var(--orange);
+  border-radius: 50%;
+  transform: rotate(-33deg);
+}
+.allora-dl__cta,
+.allora-dl__ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 19px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  transition:
+    transform 0.25s,
+    background 0.25s,
+    color 0.25s;
+}
+.allora-dl__cta {
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+}
+.allora-dl__cta:hover {
+  transform: translateY(-3px);
+  background: var(--orange);
+}
+.allora-dl__ghost {
+  border: 1px solid var(--line);
+}
+.allora-dl__ghost:hover {
+  transform: translateY(-3px);
+  border-color: var(--ink);
+}
+.allora-dl__hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: clamp(24px, 6vw, 90px);
+  padding: clamp(24px, 4vw, 56px) clamp(22px, 5.5vw, 88px) clamp(48px, 6vw, 90px);
+}
+.allora-dl__label {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #81786f;
+}
+.allora-dl__hero h1 {
+  margin: 22px 0 18px;
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 0.95;
+  letter-spacing: -0.07em;
+  font-weight: 600;
+}
+.allora-dl__hero h1 em {
+  color: #c45b32;
+}
+.allora-dl__lead {
+  max-width: 440px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0 0 30px;
+}
+.allora-dl__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.allora-dl__steps {
+  margin: 38px 0 0;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.allora-dl__steps li span {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--orange);
+  margin-bottom: 8px;
+}
+.allora-dl__steps li p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #45413c;
+}
+.allora-dl__stage {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 460px;
+  width: 100%;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+}
+.allora-dl__orbit {
+  position: absolute;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.allora-dl__orbit--one {
+  inset: 4%;
+}
+.allora-dl__orbit--two {
+  inset: 18%;
+  border-color: rgba(244, 119, 53, 0.45);
+}
+.allora-dl__stage img {
+  width: 64%;
+  position: relative;
+  animation: allora-dl-float 5s ease-in-out infinite;
+}
+.allora-dl__note {
+  position: absolute;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  padding: 8px 12px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(20, 25, 40, 0.08);
+}
+.allora-dl__note--left {
+  left: 0;
+  top: 22%;
+}
+.allora-dl__note--right {
+  right: 0;
+  bottom: 22%;
+}
+.allora-dl__band {
+  background: var(--orange);
+  text-align: center;
+  padding: clamp(48px, 6vw, 80px) 22px;
+}
+.allora-dl__band h2 {
+  margin: 0 0 22px;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  font-weight: 600;
+}
+.allora-dl__band-copy {
+  color: #563b2b;
+  max-width: 380px;
+  margin: 0 auto 26px;
+  font-size: 14px;
+}
+.allora-dl__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 26px clamp(22px, 5.5vw, 88px);
+  font-size: 11px;
+  color: #79716a;
+}
+@keyframes allora-dl-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@media (max-width: 760px) {
+  .allora-dl__nav {
+    height: 68px;
+    padding: 0 20px;
+  }
+  .allora-dl__hero {
+    grid-template-columns: 1fr;
+    padding: 12px 22px 56px;
+  }
+  .allora-dl__stage {
+    order: -1;
+    max-width: 280px;
+  }
+  .allora-dl__steps {
+    grid-template-columns: 1fr;
+  }
+  .allora-dl__footer {
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .allora-dl__stage img {
+    animation: none;
+  }
+  .allora-dl__cta,
+  .allora-dl__ghost {
+    transition: none;
+  }
+}
+
+/* The "Try app" pill in the agent's top corner. */
+.allora-try-app {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 99px;
+  background: #171717;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: auto;
+  text-decoration: none;
+  transition:
+    transform 0.25s,
+    background 0.25s;
+}
+.allora-try-app:hover {
+  transform: translateY(-2px);
+  background: #f47735;
+}
+@media (max-width: 420px) {
+  .allora-try-app {
+    padding: 0 11px;
+  }
+  .allora-try-app__label {
+    display: none;
+  }
+}
