@@ -34,6 +34,22 @@ describe("built-in skills", () => {
         name: "ALLORA",
         description: "What ALLORA is and how to use it: chat apps, computers, billing, hosting",
       },
+      {
+        name: "Build a website",
+        description: "Design and build a production-quality website or web app, then QA it",
+      },
+      {
+        name: "Visual QA",
+        description: "Check a web page at phone, tablet and desktop widths and fix what breaks",
+      },
+      {
+        name: "Build an Android app",
+        description: "Build a native Android app with Kotlin, Jetpack Compose and Material 3",
+      },
+      {
+        name: "Screenshot to code",
+        description: "Recreate a page from a screenshot or design image, then compare them",
+      },
     ]);
   });
 
