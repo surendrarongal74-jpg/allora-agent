@@ -373,6 +373,13 @@ button.button--secondary:focus-visible {
   margin-bottom: 28px;
 }
 
+.hero__mascot {
+  display: block;
+  width: 120px;
+  height: auto;
+  margin: 0 auto 20px;
+}
+
 .hero__pill {
   display: inline-flex;
   margin-bottom: 30px;
@@ -3821,6 +3828,11 @@ td:last-child .pricing-hint__tip {
 
   .hero h1 {
     font-size: clamp(2.375rem, 9vw, 3rem);
+  }
+
+  .hero__mascot {
+    width: 88px;
+    margin-bottom: 14px;
   }
 
   .hero__pill {

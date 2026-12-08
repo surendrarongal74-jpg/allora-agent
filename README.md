@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/allora-mascot.png" alt="ALLORA mascot" width="200">
+</p>
+
 ALLORA
 
 Intelligence Without Limits.
