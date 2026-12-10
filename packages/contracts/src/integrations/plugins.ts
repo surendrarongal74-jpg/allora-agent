@@ -1,5 +1,6 @@
 import * as z from "zod";
 import { SpaceAvailabilitySchema } from "../account/space-availability.js";
+import { alloraSiteUrl } from "../clients/allora-site.js";
 import { Id } from "../ids.js";
 
 export const CapabilityInstallSchema = z.object({
@@ -99,8 +100,13 @@ export const PLUGIN_SUBMISSIONS_PATH = "/api/v1/plugin-submissions";
 export const INTEGRATION_CLAIMS_PATH = "/api/v1/integration-claims";
 /** Opened from the email that proves a claimant reads mail at the app's domain. */
 export const INTEGRATION_CLAIM_CONFIRM_PATH = "/api/v1/integration-claims/confirm";
-export const SUBMIT_PLUGIN_URL = "https://rakazo.com/plugins/submit/";
-export const integrationPageUrl = (slug: string) => `https://rakazo.com/integrations/${slug}/`;
+export const SUBMIT_PLUGIN_URL = alloraSiteUrl("/plugins/submit/");
+/** The static site reads the slug from `?app=`, so any slug has a page. */
+export const integrationPageUrl = (slug: string) =>
+  alloraSiteUrl(`/integrations/?app=${encodeURIComponent(slug)}`);
+/** Where the claim-confirmation email link lands once the API has checked it. */
+export const integrationClaimResultUrl = (slug: string, result: "confirmed" | "expired") =>
+  `${integrationPageUrl(slug)}&claim=${result}`;
 
 /** People type a bare domain like `acme.com`, so a URL without a scheme gets `https://`. */
 const HttpsUrlSchema = z

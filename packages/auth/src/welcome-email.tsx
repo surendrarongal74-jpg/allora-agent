@@ -1,16 +1,18 @@
 /** @jsxRuntime automatic */
 import type { TransactionalEmail } from "@rakazo/adapter-kit";
-import { ANDROID_APP_STORE_URL, IOS_APP_STORE_URL } from "@rakazo/contracts";
+import { alloraSiteUrl } from "@rakazo/contracts";
 import { Link, Text } from "react-email";
 import { emailText, greeting, linkStyle, message, withNodes } from "./email.js";
 import { emailCopy } from "./email-copy/deployment-copy.js";
 
+// Every platform goes to ALLORA's download page, which lists what is available for each.
+const DOWNLOAD_URL = alloraSiteUrl("/download/");
 const APPS: Readonly<Record<string, string>> = {
-  iPhone: IOS_APP_STORE_URL,
-  Android: ANDROID_APP_STORE_URL,
-  Mac: "https://rakazo.com/api/download?platform=mac",
-  Windows: "https://rakazo.com/api/download?platform=windows",
-  Linux: "https://rakazo.com/api/download?platform=linux",
+  iPhone: DOWNLOAD_URL,
+  Android: DOWNLOAD_URL,
+  Mac: DOWNLOAD_URL,
+  Windows: DOWNLOAD_URL,
+  Linux: DOWNLOAD_URL,
 };
 
 const stepStyle = { margin: "20px 0 4px" };
@@ -76,6 +78,6 @@ export function welcomeEmail(
       <Text>{copy("signature")}</Text>
     </>,
     unsubscribeUrl,
-    { src: "https://rakazo.com/email/welcome.jpg", alt: "ALLORA" },
+    { src: alloraSiteUrl("/assets/world/allora-desktop-poster.png"), alt: "ALLORA" },
   );
 }
