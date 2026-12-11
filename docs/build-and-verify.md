@@ -38,6 +38,12 @@ pnpm test:site-checks url <served-url>   # verify an app that is already served
 
 `.github/workflows/site-checks.yml` builds the web app, serves it with `vite preview` and verifies it, then verifies a freshly scaffolded starter. It needs no secrets.
 
+## Deeper debugging with Chrome DevTools
+
+The built-in checks give a verdict. When a failure needs a closer look, an operator can give bots [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) as an optional MCP server: performance traces, console messages and network requests, screenshots, and an accessibility tree, all from a real Chrome. In Settings, add a server, choose STDIO and start from **Chrome DevTools**. It runs a pinned `chrome-devtools-mcp` through `npx`, headless, with a throwaway profile and usage statistics off.
+
+It is off by default and needs no secrets: the deployment sets `MCP_STDIO_ENABLED=true`, allows `npx` in `MCP_STDIO_ALLOWED_COMMANDS`, and has Chrome and Node 20.19 or newer where the API and worker run. Stdio servers run there, not in the bot's computer, so Chrome reaches a preview only through an address the server can open, such as a published page or a forwarded port. Use it alongside the Playwright, Lighthouse and Pa11y engines: they decide whether a build passes, and DevTools explains why one does not.
+
 ## Known gaps
 
 - The computer image does not include Node yet. The tools detect this and ask the agent to install it.
