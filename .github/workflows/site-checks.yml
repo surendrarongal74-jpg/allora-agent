@@ -1,7 +1,7 @@
 name: Site checks
 
-# Proves the web project build-and-verify pipeline end to end with the real check engines: the
-# product's own web build served by a preview server, and a freshly scaffolded starter project.
+# Proves the web project build-and-verify pipeline end to end with the real check engines on a
+# freshly scaffolded project, served and verified the way a bot's computer does it.
 on:
   pull_request:
     paths:
@@ -31,22 +31,5 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-workspace
-      - name: Build the web app
-        run: pnpm --filter @rakazo/web build
-      - name: Verify the web app's preview build
-        env:
-          # The preview server's proxies need runtime secrets; this throwaway server uses the dev ones.
-          RAKAZO_ALLOW_DEV_SECRETS: "1"
-        run: |
-          pnpm --filter @rakazo/web exec vite preview --port 4173 --strictPort > /tmp/web-preview.log 2>&1 &
-          for _ in $(seq 1 60); do
-            curl -fsS http://127.0.0.1:4173/ > /dev/null 2>&1 && break
-            sleep 1
-          done
-          curl -fsS http://127.0.0.1:4173/ > /dev/null || { echo "The preview server did not start." >&2; exit 1; }
-          pnpm test:site-checks url http://127.0.0.1:4173/
       - name: Verify a scaffolded starter project
         run: pnpm test:site-checks starter
-      - name: Preview server log
-        if: failure()
-        run: cat /tmp/web-preview.log || true

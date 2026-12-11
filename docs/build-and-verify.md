@@ -36,7 +36,7 @@ pnpm test:site-checks starter            # scaffold the starter, serve it and ve
 pnpm test:site-checks url <served-url>   # verify an app that is already served
 ```
 
-`.github/workflows/site-checks.yml` builds the web app, serves it with `vite preview` and verifies it, then verifies a freshly scaffolded starter. It needs no secrets.
+`.github/workflows/site-checks.yml` scaffolds a starter, serves it and verifies it with the real engines. It needs no secrets. The product's own web app is not verified there: served without its API, its API requests fail, so `url` mode is for apps that are served whole.
 
 ## Deeper debugging with Chrome DevTools
 
