@@ -86,6 +86,7 @@ function indexHtml(title: string): string {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
     <meta name="description" content="${safe}" />
     <title>${safe}</title>
   </head>
@@ -102,6 +103,7 @@ const PREVIEW_HTML = `<!doctype html>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
     <title>Component preview</title>
   </head>
   <body>
