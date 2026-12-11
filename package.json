@@ -37,6 +37,7 @@
     "test:evals:compare": "tsx packages/testkit/src/evals/compare.ts",
     "test:computer-replay": "tsx packages/testkit/src/cli/computer-replay.ts",
     "test:computer": "tsx packages/testkit/src/cli/computer.ts",
+    "test:site-checks": "tsx packages/testkit/src/cli/site-checks.ts",
     "test:flows": "tsx packages/testkit/src/cli/flows.ts",
     "perf:desktop": "tsx packages/testkit/src/performance/desktop-performance.ts",
     "perf:compare": "tsx packages/testkit/src/performance/compare-performance.ts",

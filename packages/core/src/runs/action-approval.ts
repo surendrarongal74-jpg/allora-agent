@@ -23,6 +23,10 @@ const APPROVAL_EXEMPT_TOOLS = new Set([
   "search_history",
   "write_file",
   "shell",
+  // Like shell and write_file, these act only inside the bot's own computer.
+  "web_project",
+  "web_project_visual_edit",
+  "web_project_verify",
   "open_path",
   "launch_app",
   "remember",

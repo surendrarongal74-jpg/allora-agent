@@ -8,7 +8,7 @@ describe("desktop sandbox path rules", () => {
     const roots = ["C:\\Users\\Owner\\ALLORA\\bot"];
 
     expect(
-      isAllowedDesktopPath("c:\\users\\owner\\rakazo\\BOT\\notes.txt", roots, path.win32),
+      isAllowedDesktopPath("c:\\users\\owner\\allora\\BOT\\notes.txt", roots, path.win32),
     ).toBe(true);
     expect(
       isAllowedDesktopPath("C:\\Users\\Owner\\ALLORA\\bot-other\\notes.txt", roots, path.win32),

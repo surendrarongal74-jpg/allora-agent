@@ -2,6 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import type { Bot, McpServer, McpTransport } from "@rakazo/contracts";
 import {
   deriveMcpSlug,
+  MCP_STDIO_PRESETS,
   mcpHeaderEditValid,
   mcpOAuthClientInput,
   mcpServerHeaders,
@@ -15,6 +16,7 @@ import {
   FieldLabel,
   FieldTitle,
   Input,
+  OptionSelect,
   SectionHeading,
   Tabs,
   TabsList,
@@ -130,6 +132,16 @@ export function duplicateEnvNames(envRows: EnvRow[]): Set<string> {
           ),
       )
       .map((row) => row.name),
+  );
+}
+
+/** The stdio preset a draft's command and arguments match, or custom. */
+function stdioPresetId(draft: McpServerDraft): string {
+  const args = draft.args.split(/\s+/).filter(Boolean).join(" ");
+  return (
+    MCP_STDIO_PRESETS.find(
+      (preset) => preset.command === draft.command.trim() && preset.args.join(" ") === args,
+    )?.id ?? "custom"
   );
 }
 
@@ -272,6 +284,33 @@ export function McpServerForm({
         </Tabs>
         {draft.transport === "stdio" ? (
           <>
+            {editing ? null : (
+              <Field>
+                <FieldLabel htmlFor="mcp-preset">
+                  <Trans>Start from</Trans>
+                </FieldLabel>
+                <OptionSelect
+                  id="mcp-preset"
+                  value={stdioPresetId(draft)}
+                  options={[
+                    { value: "custom", label: t`Custom` },
+                    ...MCP_STDIO_PRESETS.map(({ id, name }) => ({ value: id, label: name })),
+                  ]}
+                  onValueChange={(id) => {
+                    const preset = MCP_STDIO_PRESETS.find((entry) => entry.id === id);
+                    update(
+                      preset
+                        ? {
+                            name: draft.name.trim() ? draft.name : preset.name,
+                            command: preset.command,
+                            args: preset.args.join(" "),
+                          }
+                        : { command: "", args: "" },
+                    );
+                  }}
+                />
+              </Field>
+            )}
             <Field>
               <FieldLabel htmlFor="mcp-command">
                 <Trans>Command</Trans>
