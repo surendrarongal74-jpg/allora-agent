@@ -24,7 +24,10 @@ export async function run(ctx) {
     const key = issue.code + " " + issue.selector;
     if (seen.has(key)) continue;
     seen.add(key);
-    const impact = IMPACTS.has(issue.runnerExtras?.impact) ? issue.runnerExtras.impact : (TYPE_IMPACT[issue.type] ?? "minor");
+    // axe reports checks it could not decide (text over an image or SVG) as warnings that still
+    // carry the rule's impact, so only a confirmed error keeps it.
+    const confirmed = issue.type === "error" && IMPACTS.has(issue.runnerExtras?.impact);
+    const impact = confirmed ? issue.runnerExtras.impact : (TYPE_IMPACT[issue.type] ?? "minor");
     issues.push({
       code: String(issue.code).slice(0, 300),
       message: String(issue.message).slice(0, 600),
