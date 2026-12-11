@@ -5,6 +5,10 @@
  * in isolation as well as in the page.
  */
 
+import type { WebProjectTemplateId } from "./component-catalog.js";
+import { templatePackages } from "./component-catalog.js";
+import { componentTemplateFiles } from "./component-templates.js";
+
 export const WEB_PROJECT_DEV_PORT = 5173;
 /** Where the component preview lives, relative to the dev server's root. */
 export const WEB_PROJECT_PREVIEW_PATH = "/preview.html";
@@ -17,7 +21,7 @@ export function isWebProjectName(name: string): boolean {
   return PROJECT_NAME.test(name);
 }
 
-function packageJson(name: string): string {
+function packageJson(name: string, dependencies: Record<string, string>): string {
   return `${JSON.stringify(
     {
       name,
@@ -29,7 +33,11 @@ function packageJson(name: string): string {
         build: "vite build",
         preview: `vite preview --host 0.0.0.0 --port ${WEB_PROJECT_DEV_PORT + 1}`,
       },
-      dependencies: { react: "^19.3.0", "react-dom": "^19.3.0" },
+      dependencies: Object.fromEntries(
+        Object.entries({ react: "^19.3.0", "react-dom": "^19.3.0", ...dependencies }).sort(
+          ([a], [b]) => a.localeCompare(b),
+        ),
+      ),
       devDependencies: {
         "@tailwindcss/vite": "^4.3.0",
         "@types/react": "^19.3.0",
@@ -51,6 +59,7 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  resolve: { alias: { "@": resolve(import.meta.dirname, "src") } },
   server: { host: "0.0.0.0", port: ${WEB_PROJECT_DEV_PORT} },
   build: {
     rollupOptions: {
@@ -72,6 +81,7 @@ const TSCONFIG = `${JSON.stringify(
       skipLibCheck: true,
       noEmit: true,
       types: ["vite/client"],
+      paths: { "@/*": ["./src/*"] },
     },
     include: ["src"],
   },
@@ -213,15 +223,22 @@ dist
 .allora
 `;
 
-/** Every file of a new project, by path relative to its folder. */
-export function webProjectTemplate(name: string, title: string): Record<string, string> {
+/**
+ * Every file of a new project, by path relative to its folder. The starter has plain utility
+ * classes; the other templates come with the component libraries the catalog lists for them.
+ */
+export function webProjectTemplate(
+  name: string,
+  title: string,
+  template: WebProjectTemplateId = "starter",
+): Record<string, string> {
   if (!isWebProjectName(name)) {
     throw new Error(
       "A project name is lowercase letters, digits and hyphens, up to 64 characters.",
     );
   }
-  return {
-    "package.json": packageJson(name),
+  const base = {
+    "package.json": packageJson(name, templatePackages(template)),
     "vite.config.ts": VITE_CONFIG,
     "tsconfig.json": TSCONFIG,
     "index.html": indexHtml(title),
@@ -234,4 +251,8 @@ export function webProjectTemplate(name: string, title: string): Record<string, 
     "src/components/Button.stories.tsx": BUTTON_STORIES,
     "src/preview/main.tsx": PREVIEW_MAIN,
   };
+  if (template === "starter") return base;
+  // The component templates bring their own button, built on the component libraries.
+  const shared = Object.entries(base).filter(([path]) => !path.startsWith("src/components/Button"));
+  return { ...Object.fromEntries(shared), ...componentTemplateFiles(template, title) };
 }

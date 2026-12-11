@@ -2,6 +2,9 @@ import { applyTextEdits, redactSecrets } from "@rakazo/core";
 import type { VerificationCheckKind } from "@rakazo/core/web-projects";
 import {
   isWebProjectName,
+  isWebProjectTemplate,
+  searchComponentCatalog,
+  searchInteractionPatterns,
   VERIFICATION_CHECK_KINDS,
   verificationThresholdsSchema,
 } from "@rakazo/core/web-projects";
@@ -17,6 +20,11 @@ import {
   WEB_PROJECT_VERIFY_TOOL,
   WEB_PROJECT_VISUAL_EDIT_TOOL,
 } from "../../tools/builtin-web-project.tool-definition.js";
+import type { ComponentDiscoveryProvider } from "../../web-projects/component-discovery.js";
+import {
+  componentDiscoveryConfigFromEnv,
+  configuredComponentDiscovery,
+} from "../../web-projects/component-discovery.js";
 import { rgbaImageCodec } from "../../web-projects/image-codec.js";
 import {
   diffCheckpoint,
@@ -104,6 +112,27 @@ async function answer(ctx: RunContext, call: ToolCall, work: () => Promise<unkno
   }
 }
 
+let discovery: Promise<ComponentDiscoveryProvider | undefined> | undefined;
+
+/** The built-in catalog's matches, and a configured component index's when there is one. */
+async function findComponents(query: string, signal: AbortSignal) {
+  const patterns = searchInteractionPatterns(query);
+  const catalog = {
+    libraries: searchComponentCatalog(query),
+    ...(patterns.length ? { patterns } : {}),
+  };
+  discovery ??= configuredComponentDiscovery(componentDiscoveryConfigFromEnv(process.env));
+  const provider = await discovery;
+  if (!provider) return { catalog };
+  try {
+    return { catalog, more: await provider.search(query, { limit: 5, signal }) };
+  } catch (error) {
+    // The catalog still answers; the model learns the index did not.
+    getLogger().warn("component discovery failed", { error });
+    return { catalog, more: { error: "The component index did not answer." } };
+  }
+}
+
 /** Find-and-replace edits across files: every file is checked before any is written. */
 async function editFiles(computer: ProjectComputer, dir: string, args: Record<string, unknown>) {
   const raw = Array.isArray(args.edits) ? args.edits : [];
@@ -147,6 +176,7 @@ async function webProject(ctx: RunContext, call: ToolCall) {
   const { args } = call;
   const action = args.action as (typeof WEB_PROJECT_ACTIONS)[number];
   if (action === "guide") return { guide: WEB_PROJECT_GUIDE };
+  if (action === "components") return findComponents(text(args.query, "query"), ctx.context.signal);
   const dir = projectDir(ctx, args.project);
   const computer = await projectComputer(ctx, call);
   switch (action) {
@@ -154,9 +184,19 @@ async function webProject(ctx: RunContext, call: ToolCall) {
       const name = text(args.name, "name");
       if (!isWebProjectName(name))
         throw new InputError("name is lowercase letters, digits and hyphens.");
+      const template = args.template ?? "ui";
+      if (!isWebProjectTemplate(template))
+        throw new InputError("template is not one of the listed templates.");
       return {
         ok: true,
-        ...(await scaffoldWebProject(computer, dir, name, optionalText(args.title) ?? name)),
+        template,
+        ...(await scaffoldWebProject(
+          computer,
+          dir,
+          name,
+          optionalText(args.title) ?? name,
+          template,
+        )),
         next: "Call preview to install and start it.",
       };
     }
@@ -185,7 +225,7 @@ async function webProject(ctx: RunContext, call: ToolCall) {
       };
     default:
       throw new InputError(
-        `action must be one of guide, scaffold, preview, edit, checkpoint, history, diff, restore.`,
+        `action must be one of guide, components, scaffold, preview, edit, checkpoint, history, diff, restore.`,
       );
   }
 }
