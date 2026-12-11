@@ -1,5 +1,5 @@
 import { pollUntil } from "@rakazo/core";
-import type { ElementEdit, SourceElement } from "@rakazo/core/web-projects";
+import type { ElementEdit, SourceElement, WebProjectTemplateId } from "@rakazo/core/web-projects";
 import {
   applyElementEdit,
   ElementEditError,
@@ -41,8 +41,9 @@ export async function scaffoldWebProject(
   dir: string,
   name: string,
   title: string,
+  template?: WebProjectTemplateId,
 ) {
-  const files = webProjectTemplate(name, title);
+  const files = webProjectTemplate(name, title, template);
   await runOrThrow(
     computer,
     'if [ -d "$1" ] && [ -n "$(ls -A -- "$1")" ]; then echo "$1 is not empty. Pick a new folder." >&2; exit 3; fi; mkdir -p -- "$1"',

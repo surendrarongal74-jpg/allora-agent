@@ -31,5 +31,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-workspace
-      - name: Verify a scaffolded starter project
-        run: pnpm test:site-checks starter
+      - name: Verify each scaffolded project template
+        run: |
+          for template in starter ui landing dashboard; do
+            echo "::group::$template"
+            pnpm test:site-checks starter "$template"
+            echo "::endgroup::"
+          done

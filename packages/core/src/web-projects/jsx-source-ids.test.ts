@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { WEB_PROJECT_TEMPLATES } from "./component-catalog.js";
 import {
   applyElementEdit,
   ElementEditError,
@@ -66,11 +67,14 @@ describe("instrumentJsxSource", () => {
     expect(stripSourceIds(instrumentJsxSource(APP, "src/App.tsx").source)).toBe(APP);
   });
 
-  it("parses every file of the project starter", () => {
-    for (const [path, source] of Object.entries(webProjectTemplate("demo", "Demo"))) {
-      if (!path.endsWith(".tsx")) continue;
-      const { source: instrumented } = instrumentJsxSource(source, path);
-      expect(stripSourceIds(instrumented)).toBe(source);
+  it("parses every file of every project template", () => {
+    for (const template of WEB_PROJECT_TEMPLATES) {
+      for (const [path, source] of Object.entries(webProjectTemplate("demo", "Demo", template))) {
+        if (!path.endsWith(".tsx")) continue;
+        const { source: instrumented, added } = instrumentJsxSource(source, path);
+        expect(stripSourceIds(instrumented), `${template} ${path}`).toBe(source);
+        if (path === "src/App.tsx") expect(added, `${template} ${path}`).toBeGreaterThan(0);
+      }
     }
     expect(
       instrumentJsxSource(webProjectTemplate("demo", "Demo")["src/App.tsx"]!, "src/App.tsx").added,

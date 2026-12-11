@@ -1,5 +1,9 @@
 import type { ConnectorTool } from "@rakazo/adapter-kit";
-import { ISSUE_IMPACTS, VERIFICATION_CHECK_KINDS } from "@rakazo/core/web-projects";
+import {
+  ISSUE_IMPACTS,
+  VERIFICATION_CHECK_KINDS,
+  WEB_PROJECT_TEMPLATES,
+} from "@rakazo/core/web-projects";
 
 export const WEB_PROJECT_TOOL = "web_project";
 export const WEB_PROJECT_VISUAL_EDIT_TOOL = "web_project_visual_edit";
@@ -12,6 +16,7 @@ export const WEB_PROJECT_TOOL_NAMES = [
 
 export const WEB_PROJECT_ACTIONS = [
   "guide",
+  "components",
   "scaffold",
   "preview",
   "edit",
@@ -45,7 +50,7 @@ export const webProjectTools: ConnectorTool[] = [
   {
     name: WEB_PROJECT_TOOL,
     description:
-      'Build a web app in this bot\'s computer. Call {"action":"guide"} first for the workflow. scaffold creates a starter app; preview installs dependencies and starts its dev server, returning a URL to open with the page browser; edit applies find-and-replace edits across files as one change; checkpoint, history, diff and restore save, list, compare and roll back versions. Every edit and restore is saved as a checkpoint, so any change can be undone.',
+      'Build a web app in this bot\'s computer. Call {"action":"guide"} first for the workflow. components suggests which component library and items fit a need, with the command that adds them; scaffold creates an app from a template; preview installs dependencies and starts its dev server, returning a URL to open with the page browser; edit applies find-and-replace edits across files as one change; checkpoint, history, diff and restore save, list, compare and roll back versions. Every edit and restore is saved as a checkpoint, so any change can be undone.',
     inputSchema: {
       type: "object",
       properties: {
@@ -57,6 +62,18 @@ export const webProjectTools: ConnectorTool[] = [
           description: "scaffold: package name.",
         },
         title: { type: "string", maxLength: 200, description: "scaffold: the page title." },
+        template: {
+          type: "string",
+          enum: [...WEB_PROJECT_TEMPLATES],
+          description:
+            "scaffold: starter is plain utility classes; ui adds accessible components and icons; landing adds animated sections; dashboard adds KPI cards and charts. Default ui.",
+        },
+        query: {
+          type: "string",
+          minLength: 1,
+          maxLength: 300,
+          description: "components: what the interface needs, such as a pricing table.",
+        },
         port: { type: "integer", minimum: 1024, maximum: 65535, description: "preview: port." },
         edits: {
           type: "array",
