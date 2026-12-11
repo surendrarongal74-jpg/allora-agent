@@ -1,0 +1,48 @@
+name: Site checks
+
+# Proves the web project build-and-verify pipeline end to end with the real check engines: the
+# product's own web build served by a preview server, and a freshly scaffolded starter project.
+on:
+  pull_request:
+    paths:
+      - .github/workflows/site-checks.yml
+      - packages/core/src/web-projects/**
+      - packages/contracts/src/web-projects/**
+      - packages/adapters/src/web-projects/**
+      - packages/adapters/src/providers/site-check/**
+      - packages/testkit/src/cli/site-checks.ts
+      - pnpm-lock.yaml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site-checks:
+    name: Verify served sites
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workspace
+      - name: Build the web app
+        run: pnpm --filter @rakazo/web build
+      - name: Verify the web app's preview build
+        run: |
+          pnpm --filter @rakazo/web exec vite preview --port 4173 --strictPort > /tmp/web-preview.log 2>&1 &
+          for _ in $(seq 1 60); do
+            curl -fsS http://127.0.0.1:4173/ > /dev/null && break
+            sleep 1
+          done
+          pnpm test:site-checks url http://127.0.0.1:4173/
+      - name: Verify a scaffolded starter project
+        run: pnpm test:site-checks starter
+      - name: Preview server log
+        if: failure()
+        run: cat /tmp/web-preview.log || true

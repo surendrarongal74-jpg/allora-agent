@@ -266,6 +266,9 @@ export function describeToolActivity(
   if (toolName === "attach_file") return `Attaching ${detail(record.path)}`;
   if (toolName === "open_path") return `Opening ${detail(record.path)}`;
   if (toolName === "render_plot") return "Rendering a chart";
+  if (toolName === "web_project") return `Building the web app: ${detail(record.action)}`;
+  if (toolName === "web_project_visual_edit") return "Editing the web app's elements";
+  if (toolName === "web_project_verify") return "Checking the web app";
   if (toolName === "save_page") {
     return record.help === true ? "Reading the page kit reference" : "Writing the page code";
   }

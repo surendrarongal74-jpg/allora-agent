@@ -31,6 +31,11 @@
       "development": "./src/testing/timing.test-support.ts",
       "default": "./src/testing/timing.test-support.ts"
     },
+    "./web-projects": {
+      "types": "./src/web-projects/web-project-verification.ts",
+      "development": "./src/web-projects/web-project-verification.ts",
+      "default": "./src/web-projects/web-project-verification.ts"
+    },
     "./content-security-policy": {
       "types": "./src/clients/content-security-policy.ts",
       "development": "./src/clients/content-security-policy.ts",

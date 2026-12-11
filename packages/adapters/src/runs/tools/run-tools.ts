@@ -52,6 +52,7 @@ import {
   userComputerObserve,
   userComputerShell,
 } from "./run-tools-user-computer.js";
+import { webProjectHandlers } from "./run-tools-web-projects.js";
 
 /** The owner's own computer: its shell, screen and computer list. */
 const ownComputerResult = (tool: string) =>
@@ -89,6 +90,7 @@ const TOOL_HANDLERS = new Map<string, ToolHandler>([
   ...Object.entries(preferenceTools),
   ...Object.entries(feedbackTools),
   ...Object.entries(emailTools),
+  ...Object.entries(webProjectHandlers),
   ...personalCalendarTools.map(({ name }) => [name, calendarTool] as const),
   ...[...PAGE_BROWSER_TOOL_NAMES].map((name) => [name, pageBrowserTool] as const),
 ]);

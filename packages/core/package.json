@@ -65,6 +65,11 @@
       "development": "./src/node/test-runtime.ts",
       "default": "./src/node/test-runtime.ts"
     },
+    "./web-projects": {
+      "types": "./src/web-projects/web-projects.ts",
+      "development": "./src/web-projects/web-projects.ts",
+      "default": "./src/web-projects/web-projects.ts"
+    },
     "./plot": {
       "types": "./src/plot/plot-spec.ts",
       "development": "./src/plot/plot-spec.ts",
