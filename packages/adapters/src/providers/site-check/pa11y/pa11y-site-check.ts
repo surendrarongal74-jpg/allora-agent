@@ -14,6 +14,7 @@ export async function run(ctx) {
   const result = await pa11y(ctx.url, {
     runners: ["axe", "htmlcs"],
     includeWarnings: true,
+    levelCapWhenNeedsReview: "warning",
     timeout: 60000,
     viewport: ctx.viewport,
     chromeLaunchConfig: { executablePath: ctx.chromePath, args: ["--no-sandbox", "--disable-dev-shm-usage"] },
@@ -24,8 +25,8 @@ export async function run(ctx) {
     const key = issue.code + " " + issue.selector;
     if (seen.has(key)) continue;
     seen.add(key);
-    // axe reports checks it could not decide (text over an image or SVG) as warnings that still
-    // carry the rule's impact, so only a confirmed error keeps it.
+    // axe returns checks it could not decide (text over an image or SVG) as "incomplete", and pa11y
+    // reports them as errors unless capped above, so only a confirmed error keeps the rule's impact.
     const confirmed = issue.type === "error" && IMPACTS.has(issue.runnerExtras?.impact);
     const impact = confirmed ? issue.runnerExtras.impact : (TYPE_IMPACT[issue.type] ?? "minor");
     issues.push({
