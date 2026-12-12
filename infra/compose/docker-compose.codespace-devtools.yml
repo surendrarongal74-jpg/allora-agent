@@ -1,0 +1,12 @@
+# Codespace layer: the api and worker reach the dev tools MCP server that runs on the Codespace
+# itself (infra/devtools/start.sh) at http://host.docker.internal:8790/mcp. codespace-start.sh
+# saves this file as docker-compose.extra.yml, which install-images.sh layers after the override.
+services:
+  api:
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment:
+      MCP_ALLOW_PRIVATE_ENDPOINT: "true"
+  worker:
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment:
+      MCP_ALLOW_PRIVATE_ENDPOINT: "true"

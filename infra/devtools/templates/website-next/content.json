@@ -1,0 +1,14 @@
+{
+  "title": "Your next big idea",
+  "tagline": "Built in minutes, ready for millions.",
+  "description": "A fast, beautiful site with an interactive 3D hero. Edit src/content.json or the components to make it yours.",
+  "accent": "#7c5cff",
+  "font": "Inter",
+  "cta": { "label": "Get started", "url": "#features" },
+  "sections": [
+    { "heading": "Fast", "body": "Vite builds and hot reload keep every change instant." },
+    { "heading": "Interactive", "body": "A live Three.js scene that follows your pointer." },
+    { "heading": "Responsive", "body": "Looks sharp on phones, tablets and big screens." }
+  ],
+  "contact": { "email": "", "phone": "" }
+}

@@ -5,8 +5,10 @@ import { Image } from "react-native";
 import type { ApiRequestContext } from "../api/api";
 import { captureApiRequestContext, currentApiBase, rpc, selectedSpaceId } from "../api/api";
 import { currentSessionGeneration, loadSessionToken } from "../api/session";
+import { currentSavedChatsScope } from "../inbox/saved-chats";
 import type { ImageSize } from "../messages/inline-image";
 import { createKeyedPromiseCache } from "../messages/inline-image";
+import { keptArtifactFile } from "../phone-store/phone-store";
 import { artifactCacheSession } from "./artifact-cache-session";
 import { artifactCacheFileName, artifactShareFileName } from "./artifact-file";
 import { ARTIFACT_DOWNLOAD_TIMEOUT_MS } from "./artifacts";
@@ -129,6 +131,8 @@ async function cacheMobileArtifact(
       // A corrupt sidecar is a cache miss.
     }
   }
+  const kept = keptArtifactFile(currentSavedChatsScope(), target, artifactId);
+  if (kept) return kept;
   const artifact = await rpc(
     "artifacts/get",
     { ...target, artifactId },

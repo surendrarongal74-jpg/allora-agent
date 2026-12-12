@@ -25,7 +25,7 @@ import {
 import type { EndpointResult } from "./endpoint";
 import { defaultApiBase, normalizeApiBase } from "./endpoint";
 import { loadSavedServers, recordSavedServer } from "./saved-servers";
-import { API_BASE_STORAGE_KEY as ENDPOINT_KEY, isRetiredAlloraServer } from "./server-config";
+import { API_BASE_STORAGE_KEY as ENDPOINT_KEY } from "./server-config";
 import { loadServerHeaders, saveServerHeaders, serverHeaders } from "./server-headers";
 import {
   clearSessionToken,
@@ -51,15 +51,10 @@ function noteConfirmedSpaceSwitch(): void {
   for (const listener of [...confirmedSpaceSwitchListeners]) listener();
 }
 export async function loadApiBase() {
-  let apiBase = defaultApiBase();
+  const apiBase = defaultApiBase();
+  // ALLORA always uses its own server: forget any server an older build saved.
   try {
-    const stored = await SecureStore.getItemAsync(ENDPOINT_KEY);
-    if (stored && !isRetiredAlloraServer(stored)) {
-      const parsed = normalizeApiBase(stored);
-      if (parsed.ok) {
-        apiBase = parsed.url;
-      }
-    }
+    await SecureStore.deleteItemAsync(ENDPOINT_KEY);
   } catch {
     // SecureStore is unavailable in some test / web hosts.
   }

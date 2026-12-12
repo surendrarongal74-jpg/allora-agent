@@ -429,3 +429,68 @@ a.rk-chat-link:hover .rk-chat-link-label {
   outline-offset: 2px;
   border-radius: 2px;
 }
+
+/* A running site or app shown live in a reply (```allora-preview fence). */
+.rk-chat-live-preview {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.75em;
+  background: var(--card);
+  direction: ltr;
+}
+
+.rk-chat-live-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.4em 0.6em;
+  border-bottom: 1px solid var(--border);
+  background: var(--muted);
+  font-size: 0.85em;
+  color: var(--muted-foreground);
+}
+
+.rk-chat-live-preview-dot {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: var(--success, var(--primary));
+}
+
+.rk-chat-live-preview-host {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rk-chat-live-preview-action {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0.15em 0.4em;
+  border-radius: 0.4em;
+  text-decoration: none;
+}
+
+.rk-chat-live-preview-action:hover,
+.rk-chat-live-preview-action[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+.rk-chat-live-preview-frame {
+  display: block;
+  width: 100%;
+  height: min(70vh, 560px);
+  border: 0;
+  margin: 0 auto;
+  background: var(--background);
+}
+
+.rk-chat-live-preview-frame.rk-narrow {
+  width: min(100%, 390px);
+}

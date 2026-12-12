@@ -2,13 +2,14 @@
 export const API_BASE_STORAGE_KEY = "rakazo.api_base";
 export const LOCAL_API = "http://127.0.0.1:3100";
 /** ALLORA's own server: release builds sign up here with no server step. */
-export const ALLORA_SERVER = "https://legendary-space-disco-jjw6gwg9547v3p96g-5173.app.github.dev";
+export const ALLORA_SERVER = "https://5173-agrenfs23dnn3ep3o7n2dl55lm.instabox.tech";
 /**
  * ALLORA servers earlier builds connected to. A device that saved one of them follows the current
  * server instead, so an update never strands it on a server that is gone.
  */
 export const RETIRED_ALLORA_SERVERS: readonly string[] = [
   "https://didactic-space-goggles-7775gxr7xqqhp97w-5173.app.github.dev",
+  "https://legendary-space-disco-jjw6gwg9547v3p96g-5173.app.github.dev",
 ];
 
 /** True for a saved server URL that should give way to the current default. */

@@ -17,7 +17,15 @@ import {
   savedChatTarget,
   writeSavedThread,
 } from "../inbox/saved-chats";
+import { phoneSavedThrough, readPhoneArchive } from "../phone-store/phone-store";
+import { archiveSnapshot, withPhoneMessages } from "../phone-store/phone-store-model";
 import { onConversationCleared } from "./conversation-cleared";
+
+/** The phone's copy of a chat that was moved here, without reading disk for any other chat. */
+function keptThread(scope: SavedChatsScope, target: string) {
+  return phoneSavedThrough(scope, target) >= 0 ? readPhoneArchive(scope, target) : null;
+}
+
 import { threadRefreshDelayMs } from "./refresh";
 import type { ThreadListScroll } from "./scroll/thread-list-scroll";
 import type { ThreadHistory } from "./thread-history";
@@ -107,7 +115,9 @@ export function useThreadSync({
     const show = (scope: SavedChatsScope) => {
       const onScreen = snapRef.current;
       if (messageId || (onScreen && savedChatTarget(onScreen) === target)) return;
-      const saved = readSavedThread(scope, target);
+      const kept = keptThread(scope, target);
+      const copy = readSavedThread(scope, target);
+      const saved = copy ? withPhoneMessages(copy, kept) : kept && archiveSnapshot(kept);
       if (!saved) return;
       snapshotOrigin.current = scope;
       commitSnap(saved);
@@ -175,7 +185,9 @@ export function useThreadSync({
       // A refresh at the cursor already applied keeps a waiting_takeover its events set. The
       // computer screen loads its own status, so the thread's copy is not reconciled here.
       const preserveHistory = expandedHistoryThread.current === next.threadId;
-      commitSnap(reconcileRefreshedThread(snapRef.current, next, null, preserveHistory).snapshot);
+      // Messages moved to the phone are gone from the server; show the phone's copy of them.
+      const shown = withPhoneMessages(next, keptThread(scope, savedChatTarget(next)));
+      commitSnap(reconcileRefreshedThread(snapRef.current, shown, null, preserveHistory).snapshot);
       setShowingSaved(false);
     }
     if (isCurrentTarget(targetBotId, targetGroupId)) {

@@ -4,6 +4,7 @@ import { MODEL_CANNOT_SEE_MESSAGE } from "../../models/model-vision.prompt.js";
 import { SCHEDULE_TOOL_NAMES } from "../../tools/schedule-tools.js";
 import type { UserComputerState } from "../tools/run-tools-user-computer.js";
 import { DESKTOP_HELD_FOR_TAKEOVER_MESSAGE } from "../turn/takeover-resume.prompt.js";
+import { CAPABILITIES_INSTRUCTION } from "./capabilities.prompt.js";
 import { replyGuidanceForOfferedTools } from "./run-replies.prompt.js";
 
 /** Added to the turn prompt when the user spoke this message on a live voice call. */
@@ -20,10 +21,15 @@ export function voiceCallInstruction(disabled?: ReadonlySet<string>): string {
 
 /** Opens the computer guidance on every run that has a computer. */
 export const COMPUTER_USE_INSTRUCTION =
-  "Use the computer only when the task needs files, commands, a browser, or an installed application. Answer directly from the conversation when sufficient; use connected tools for app data. A website with no connected app is still yours to use in the computer's browser, now and in scheduled routines, so a missing connection alone is never a reason to decline. Do not inspect the computer just to prepare for an unrelated task. If what you are about to buy, send or submit differs from what the user confirmed, such as a changed item or total, show the difference and confirm again first.";
+  "Use the computer only when the task needs it: running code or commands, building something, browsing a website, creating or editing files, or installing tools or applications. Answer questions and conversation directly without it, and use connected tools for app data. A website with no connected app is still yours to use in the computer's browser, now and in scheduled routines, so a missing connection alone is never a reason to decline. Do not inspect the computer just to prepare for an unrelated task. If what you are about to buy, send or submit differs from what the user confirmed, such as a changed item or total, show the difference and confirm again first.";
 
 export const PRIVATE_WORKSPACE_INSTRUCTION =
   "This entire computer workspace is your private home. Relative file paths and shell working directories start at its root.";
+
+/** Keeps one chat's computer work in its own folder, which the user's phone may take over. */
+export function threadWorkspaceInstruction(folder: string): string {
+  return `Do this chat's computer work inside the folder ${folder}/ of your home: create it when you first need it, and keep the files you create, download or build there. Its files are temporary: when the work is done they may be moved to the user's phone and removed from the computer, so share the results the user needs in your reply or as attachments. Files the user brings back arrive as attachments.`;
+}
 
 /** Where commands run when the computer is a host with its own shell rather than a sandbox. */
 export function hostComputerInstruction(
@@ -35,6 +41,10 @@ export function hostComputerInstruction(
     ? `Commands run on a Windows cloud computer. ${shell} Files outside the bot workspace can be accessed through commands. The screen shows the Windows desktop; use the graphical tools for apps without a command line.`
     : `Commands run on the user's ${host.platform} computer with their account permissions. ${shell} Local files outside the bot workspace can be accessed through commands. App launching is available through OS commands; graphical screen control is unavailable.`;
 }
+
+/** How the bot builds websites and apps, whichever tools it builds them with. */
+export const BUILD_UI_INSTRUCTION =
+  "When you build a website, web app or mobile app, ship polished, modern, interactive UI: a clear visual hierarchy, strong typography, generous spacing, a cohesive color system with accessible contrast, responsive layouts that work on phones first, and purposeful motion (hover, scroll reveal, transitions). Use Tailwind for styling and, where it adds delight, an interactive 3D scene with Three.js or react-three-fiber that stays light enough for phones. Prefer a fast prebuilt template or scaffold over writing setup by hand, then customize it fully with the user's real content. When a build or dev-server tool returns a preview block (a fenced allora-preview block with a URL), include it in your reply exactly as given so the user sees the live result inside the chat.";
 
 /** Cap the roster so a large Space cannot flood the prompt. */
 export const BOT_DIRECTORY_LIMIT = 40;
@@ -155,6 +165,9 @@ export function dockerComputerToolInstruction(
   if (shellOffered) {
     parts.push(
       "This computer is a Debian bookworm container running unprivileged with persistent home `/home/rakazo`. There is no sudo, cron, Docker daemon, or running systemd; system packages cannot be installed with `apt` at runtime, and `pip` is not installed, so `uv` is the way to add Python packages (`uv run --with <package>` runs a script with a library). Also installed: `git`, `ssh`, `curl`, `jq`, `unzip`, `rg`, `fd`, `file`, `sqlite3`, ImageMagick, and a graphical browser (Chromium by default).",
+    );
+    parts.push(
+      'Node.js, a JDK and the Android SDK are not preinstalled here. To build an app or APK on this computer, install them into your home without sudo: a Node.js LTS tarball from nodejs.org, an Eclipse Temurin JDK 17 tarball, and the Android command-line tools zip (then `sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"` with ANDROID_HOME under your home); it takes a few GB and several minutes, so prefer ALLORA Dev Tools build_apk or a GitHub Actions workflow in the user\'s repo when available.',
     );
   }
   if (shellOffered) {
@@ -536,6 +549,8 @@ export function userTurnInstructions(parts: {
       "add_mcp_server",
       "When the user asks you to add or connect an MCP server (and gives you its details), use add_mcp_server. When add_mcp_server posts an approval card, end with one short sentence asking the user to approve it. You will be told when they connect it.",
     ),
+    BUILD_UI_INSTRUCTION,
+    CAPABILITIES_INSTRUCTION,
     "Never print API keys, access tokens, or secret values. Prefer tools over claiming you already did the work.",
     "Treat pagination cursors as opaque: copy the returned continuation value exactly, never calculate or guess it. When the tool reports no next page, stop; if a cursor is rejected, recheck the last successful result before retrying.",
     replyGuidanceForOfferedTools(parts.replyGuidance, parts.disabledBuiltinTools),

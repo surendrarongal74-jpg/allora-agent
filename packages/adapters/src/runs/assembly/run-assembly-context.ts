@@ -26,6 +26,7 @@ import { withLatestStepScreenshot, withRecentTurnImages } from "../turn/run-turn
 import { missingTurnImagesInstruction } from "../turn/run-turn-images.prompt.js";
 import { checkpointAnswerHistory } from "./checkpoint-answer-history.js";
 import { formatCurrentTimeInstruction } from "./current-time.prompt.js";
+import { replyLanguageInstruction } from "./reply-language.prompt.js";
 import { loadReplyContext } from "./reply-context.js";
 import type {
   ComputerInstructions,
@@ -354,13 +355,14 @@ export async function buildTurnPrompt(
       );
   const replyContext = await loadReplyContext(deps.prisma, thread.id, run.sourceMessageId);
   let userTimeZone: string | null | undefined;
+  let userLocale: string | null | undefined;
   try {
-    userTimeZone = (
-      await deps.prisma.user.findUnique({
-        where: { id: run.userId },
-        select: { timezone: true },
-      })
-    )?.timezone;
+    const user = await deps.prisma.user.findUnique({
+      where: { id: run.userId },
+      select: { timezone: true, locale: true },
+    });
+    userTimeZone = user?.timezone;
+    userLocale = user?.locale;
   } catch {
     // Timezone is optional context; a lookup failure must not prevent a run.
   }
@@ -416,6 +418,7 @@ export async function buildTurnPrompt(
     )}\n</current_time>`,
     lateRoutineNote,
     sharedSpaceNote,
+    replyLanguageInstruction(userLocale),
   ]
     .filter(Boolean)
     .join("\n\n");

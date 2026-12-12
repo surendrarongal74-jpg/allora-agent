@@ -80,11 +80,10 @@ describe("signInMcpServers", () => {
 describe("mcpSourcePresetsFor", () => {
   const ids = (webOrigin: string) => mcpSourcePresetsFor(webOrigin).map(({ id }) => id);
 
-  it("offers a service that limits sign-in origins only where it signs in", () => {
-    expect(ids("https://app.rakazo.com")).toContain("postiz");
-    expect(ids("http://127.0.0.1:5173")).toContain("postiz");
-    expect(ids("https://rakazo.self-hosted.example")).not.toContain("postiz");
-    expect(ids("https://rakazo.self-hosted.example")).toContain("linear");
+  it("offers every free preset on any deployment", () => {
+    for (const origin of ["https://app.rakazo.com", "https://rakazo.self-hosted.example"]) {
+      expect(ids(origin)).toEqual(expect.arrayContaining(["deepwiki", "context7", "linear"]));
+    }
   });
 });
 

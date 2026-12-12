@@ -1,6 +1,6 @@
 export type TextDirection = "ltr" | "rtl";
 
-const RTL_LANGUAGE_PREFIXES = ["ar", "fa", "he", "ur"] as const;
+const RTL_LANGUAGE_PREFIXES = ["ar", "fa", "he", "ur", "ks", "sd"] as const;
 
 function primaryLanguageTag(localeTag: string): string {
   const normalized = localeTag.trim().toLowerCase();

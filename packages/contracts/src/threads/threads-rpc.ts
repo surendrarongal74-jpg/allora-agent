@@ -23,6 +23,12 @@ import { MessageReactionSchema } from "./reactions.js";
 import { SEARCH_QUERY_MAX_LENGTH, SearchQueryOutputSchema } from "./search.js";
 import { ChatAlertSchema, ThreadMessagePageSchema, ThreadSnapshotSchema } from "./thread.js";
 import {
+  ThreadHydrateInput,
+  ThreadOffloadInput,
+  ThreadOffloadManifestSchema,
+  ThreadOffloadResultSchema,
+} from "./thread-offload.js";
+import {
   threadSendInput,
   threadSendOutput,
   threadSendWithRoutinesInput,
@@ -210,6 +216,17 @@ export const threadsRpc = {
     /** With `messageId`, the chat reads as unread from that message: the next open puts New above it. */
     markUnread: oc
       .input(threadTarget.and(z.object({ messageId: Id.optional() })))
+      .output(z.object({ ok: z.literal(true) })),
+    /** What a finished chat holds on the server, so the phone can keep its own copy. */
+    offloadManifest: oc.input(threadTarget).output(ThreadOffloadManifestSchema),
+    /**
+     * Removes the server copies the phone confirmed it saved: messages through `throughSeq`, the
+     * listed files, and the chat's computer folder. Refused while a run is working.
+     */
+    offload: oc.input(threadTarget.and(ThreadOffloadInput)).output(ThreadOffloadResultSchema),
+    /** Gives an offloaded chat's next run the recent conversation the phone kept. */
+    hydrate: oc
+      .input(threadTarget.and(ThreadHydrateInput))
       .output(z.object({ ok: z.literal(true) })),
     /** Hides the chat from the caller's list until `until`; null wakes it now. */
     snooze: oc

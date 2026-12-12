@@ -24,6 +24,7 @@ import {
   AnswerTooLongError,
   answerToolQuestion,
   appendEventInTransaction,
+  assertDailyCredits,
   createExternalConversationRepos,
   createThreadMessageInTransaction,
   IsolationError,
@@ -51,6 +52,7 @@ import {
   shouldForwardBackgroundThreadEvent,
   shouldForwardPeerThreadEvent,
 } from "../threads/thread-message-pages.js";
+import { hydrateThread, offloadThread, threadOffloadManifest } from "../threads/thread-offload.js";
 import { reactToThreadMessage } from "../threads/thread-reactions.js";
 import {
   markThreadRead,
@@ -155,6 +157,8 @@ export function threadsRoutes(ctx: RouterContext) {
     if (noModel && !isStopMessage(input)) {
       throw new ORPCError("BAD_REQUEST", { message: MODEL_REQUIRED_SEND_ERROR });
     }
+    // Stopping work is always allowed; anything else spends today's credits.
+    if (!isStopMessage(input)) await assertDailyCredits(deps.prisma, actor.userId);
     if (target.kind === "bot") {
       await assertTeachingSendAllowed(deps.prisma, actor.spaceId, target.botId);
     }
@@ -709,6 +713,18 @@ export function threadsRoutes(ctx: RouterContext) {
           await setThreadUnreadState(deps.prisma, context.actor, target, true);
         }
         return { ok: true as const };
+      }),
+      offloadManifest: authed.threads.offloadManifest.handler(async ({ context, input }) => {
+        const target = await resolveThreadTarget(deps.prisma, context.actor, input);
+        return threadOffloadManifest(deps, context.actor, target);
+      }),
+      offload: authed.threads.offload.handler(async ({ context, input }) => {
+        const target = await resolveThreadTarget(deps.prisma, context.actor, input);
+        return offloadThread(deps, context.actor, target, input);
+      }),
+      hydrate: authed.threads.hydrate.handler(async ({ context, input }) => {
+        const target = await resolveThreadTarget(deps.prisma, context.actor, input);
+        return hydrateThread(deps, target, input);
       }),
       snooze: authed.threads.snooze.handler(async ({ context, input }) => {
         const target = await resolveThreadTarget(deps.prisma, context.actor, input);

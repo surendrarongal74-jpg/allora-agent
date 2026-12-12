@@ -1,0 +1,8 @@
+{
+  "name": "allora-devtools",
+  "private": true,
+  "type": "module",
+  "description": "MCP server that gives the ALLORA agent a build machine: GitHub, websites, APKs, previews, deploys, social posting.",
+  "scripts": { "start": "node server.mjs", "prewarm": "bash prewarm.sh" },
+  "engines": { "node": ">=20" }
+}
