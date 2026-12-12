@@ -42,6 +42,10 @@ RUN set -eux; \
   gpg --batch --export "$fingerprint" > /google-chrome.gpg; \
   gpg --batch --show-keys --with-colons /google-chrome.gpg | grep -qx "fpr:::::::::$fingerprint:"
 
+# Node.js for the web projects ALLORA builds in this computer: web_project
+# scaffold, preview and verify run npm here and stop without it.
+FROM node:22-bookworm-slim AS node-runtime
+
 FROM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc
 COPY apt-security.sh /tmp/apt-security.sh
 RUN /tmp/apt-security.sh
@@ -258,6 +262,15 @@ ENV LD_PRELOAD=/usr/local/lib/libnss_wrapper.so \
 # All execs share the boot session bus. An absent socket gives a connection
 # error without triggering D-Bus autolaunch.
 ENV DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/rakazo/session-bus
+# Node.js and npm, copied from the official image, so builds can install,
+# run and verify web projects.
+COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
+COPY --from=node-runtime /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -sf ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+  && ln -sf ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx \
+  && ln -sf ../lib/node_modules/corepack/dist/corepack.js /usr/local/bin/corepack \
+  && node --version && npm --version
+
 USER 1000:1000
 # Start Bash without the wrapper; user-env enables it once both files exist.
 CMD ["/usr/bin/env", "-u", "LD_PRELOAD", "/usr/local/bin/rakazo-computer"]
