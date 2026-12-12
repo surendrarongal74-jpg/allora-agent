@@ -74,6 +74,7 @@ export * from "./integrations/integration-catalog.js";
 export * from "./integrations/mcp.js";
 export * from "./integrations/mcp-app.js";
 export * from "./integrations/mcp-server-update.js";
+export * from "./integrations/mcp-stdio-presets.js";
 export * from "./integrations/plugin-catalog.js";
 export * from "./integrations/vault.js";
 export * from "./locale/device-timezone.js";
@@ -100,6 +101,7 @@ export * from "./messaging/messaging-commands.js";
 export * from "./messaging/messaging-link-guard.js";
 export * from "./messaging/messaging-providers.js";
 export * from "./messaging/messaging-requests.js";
+export * from "./models/free-usage-budget.js";
 export * from "./models/model-connection-error.js";
 export * from "./models/model-connection-form.js";
 export * from "./models/model-marks.js";
@@ -129,6 +131,7 @@ export * from "./primitives/response-bytes.js";
 export * from "./primitives/retry.js";
 export * from "./primitives/retry-policy.js";
 export * from "./primitives/search.js";
+export * from "./primitives/text-edits.js";
 export {
   formatShortHistoryDate,
   isEndOfZonedDay,

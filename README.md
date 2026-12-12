@@ -1,61 +1,58 @@
 > **ALLORA** is a modified fork of [Rakazo](https://github.com/elie222/rakazo), used under the Apache License 2.0. See `LICENSE` and `NOTICE`. Changes: rebranded to ALLORA, new icons, and [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi) (model `auto`, no API key needed) as the default AI.
 
-# ALLORA
+Intelligence Without Limits.
 
-[English](./README.md) | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md)
+ALLORA is an autonomous AI agent platform designed to bring intelligence, tools, automation, and digital environments together in one unified ecosystem.
 
-[![GitHub stars](https://img.shields.io/github/stars/elie222/rakazo?labelColor=black&style=for-the-badge&color=2563EB)](https://github.com/elie222/rakazo/stargazers)
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?labelColor=black&style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/RWwKa2Sn7h)
-[![Download on the App Store](https://img.shields.io/badge/App%20Store-Download%20for%20iPhone-black?labelColor=black&style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/rakazo/id6801531099)
-[![Get Android on Google Play](https://img.shields.io/badge/Google%20Play-Get%20the%20app-black?labelColor=black&style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.rakazo.app)
+ALLORA aims to make powerful AI agents accessible to everyone, allowing users to interact with AI, execute tasks, connect services, automate workflows, and manage their digital activities through a single intelligent interface.
 
-![ALLORA — AI teammates you actually own](./docs/readme-hero.png)
+---
 
-ALLORA is an open source, self-hosted alternative to Grok Bot.
+What is ALLORA?
 
-Persistent AI teammates with their own memory, routines, apps, and computer. Run it on your own
-machine, with your own model.
+ALLORA is an AI-powered agent ecosystem built around a simple idea: AI should do more than answer questions. It should help users get things done.
 
-Use it on the [web](https://app.rakazo.com), [desktop](https://rakazo.com/download/), [iPhone](https://apps.apple.com/app/rakazo/id6801531099), and
-[Android](https://play.google.com/store/apps/details?id=com.rakazo.app).
+With ALLORA, users can interact with intelligent agents that can reason, use tools, access connected services, work with files, execute tasks, and operate within isolated digital environments.
 
-It is also an alternative to Meta Muse, OpenAI Dots, Instinct, OpenClaw, Hermes Agent, and Claude
-Duet.
+The platform is designed to support both everyday users and developers building advanced AI-powered workflows.
 
-Learn more at [rakazo.com](https://rakazo.com).
+Core Capabilities
 
-## Features
+AI Intelligence
 
-- Routines
-- Memory
-- Computer and browser use
-- Private or shared team computers
-- Sandboxes in Docker, the cloud, or on your own machine
-- Group chats
-- Delegation and subagents
-- Builds dashboards and docs you can share by link
-- Voice chat and calls
-- Any model, with your own keys
-- Thousands of app integrations, plus MCP
+- Conversational AI interactions
+- Multi-model AI provider support
+- Intelligent task reasoning and execution
+- Context-aware conversations
+- Extensible AI model architecture
 
-<table>
-<tr>
-<td width="50%" valign="top">
+Autonomous Agents
 
-### Every bot gets a computer
+- Task-oriented AI agents
+- Multi-agent orchestration
+- Custom agent instructions
+- Configurable capabilities
+- Tool-assisted task execution
 
-A browser, terminal, files, and a full desktop. Watch it work, take control to sign in, and hand it back.
+Digital Environments
 
-<img src="./docs/screenshots/readme/computer.png" alt="A bot's Team Computer with a browser open" width="100%">
+- Isolated execution environments
+- Browser and computer interaction capabilities
+- Container-based workloads
+- File and workspace operations
+- Scalable sandbox infrastructure
 
-</td>
-<td width="50%" valign="top">
+Integrations & Connectivity
 
-### Bots that work together
+- Model Context Protocol (MCP)
+- OpenAPI integrations
+- Composio
+- Pipedream Connect
+- Extensible third-party tool integrations
 
-Put bots in a group and @mention them. They split the work, check each other, and report back.
+Infrastructure & Runtime
 
-<img src="./docs/screenshots/readme/groups.png" alt="A group chat where three bots answer a request together" width="100%">
+ALLORA is designed to support multiple infrastructure providers and execution technologies:
 
 </td>
 </tr>
@@ -415,15 +412,88 @@ Chinese guides cover [self-hosting](./docs/zh-CN/self-host.md), [models](./docs/
 - Better Auth
 - Graphile Worker
 - Pi
-- Docker, E2B, Daytona, CreateOS, and Boat
-- Composio, Pipedream Connect, MCP, and OpenAPI integrations
 
-## Contributing
+These technologies can provide different capabilities for agent execution, computer environments, and infrastructure management.
 
-Contributions are welcome. Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull
-request. For security vulnerabilities, follow [SECURITY.md](./SECURITY.md) instead of filing a public
-issue.
+Architecture
 
-ALLORA is licensed under the [Apache License 2.0](./LICENSE).
+ALLORA follows a modular architecture designed to separate its major responsibilities:
 
-Questions and ideas are welcome in the [ALLORA Discord community](https://discord.gg/RWwKa2Sn7h).
+Layer| Responsibility
+User Interface| User interaction and agent experience
+AI Orchestration| Model selection and AI coordination
+Agent Runtime| Agent execution and task management
+Tool Integration| External services and APIs
+Execution Environment| Isolated workloads and computer environments
+Memory System| Context and persistent user information
+Backend Infrastructure| Authentication, data, and service management
+
+The architecture is intended to evolve as new models, tools, and infrastructure providers become available.
+
+Technology Ecosystem
+
+ALLORA is designed to integrate with modern AI and developer technologies, including:
+
+- AI model providers
+- Agent frameworks and runtimes
+- Container infrastructure
+- Cloud execution environments
+- MCP-compatible tools
+- REST APIs and OpenAPI specifications
+- Third-party automation platforms
+
+Integrations are selected based on compatibility, reliability, performance, and security.
+
+Security & Privacy
+
+Security and user isolation are important design principles of ALLORA.
+
+The platform aims to provide:
+
+- User-specific data isolation
+- Controlled agent permissions
+- Isolated execution environments
+- Secure authentication
+- Protected API credentials
+- User approval for sensitive actions
+
+Actual security guarantees depend on the implementation and deployment configuration.
+
+Development
+
+ALLORA is designed as an extensible platform. Its architecture supports ongoing improvements to AI orchestration, agent capabilities, integrations, and infrastructure.
+
+Developers can contribute by improving existing capabilities, adding integrations, fixing bugs, and proposing new features.
+
+Contributing
+
+We welcome contributions from developers and AI enthusiasts.
+
+Before submitting changes:
+
+1. Review the project's contribution guidelines.
+2. Follow the existing coding conventions.
+3. Test your changes.
+4. Submit a pull request with a clear description.
+
+License
+
+ALLORA is licensed under the Apache License 2.0.
+
+See the "LICENSE" file for the complete license terms.
+
+Community
+
+Have questions, ideas, or suggestions?
+
+Join the ALLORA community and participate in building the future of autonomous AI.
+
+---
+
+<p align="center">ALLORA
+
+Intelligence Without Limits.
+
+Building a world where AI doesn't just respond — it acts.
+
+</p>

@@ -83,6 +83,7 @@ import { RunErrorSheet } from "../cards/run-error-sheet";
 import { ThreadComposer } from "../composer/thread-composer";
 import { BrowserLiveCard } from "../computers/browser-live-card";
 import { SelectTextSheet } from "../messages/select-text-sheet";
+import { FreeUsageChatNotice } from "../settings/free-model-usage";
 import { GlassBackdrop } from "../ui/glass-backdrop";
 import { FailedSendBubble } from "./failed-send-bubble";
 import { createThreadHeaderStyles } from "./header/thread-header-styles";
@@ -675,6 +676,7 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
                   <SuggestionChips onPick={(text) => composer.composerRef.current?.insert(text)} />
                 ) : null}
                 <ThreadFetchErrorNotice error={error} showingSaved={showingSaved} />
+                {readOnly ? null : <FreeUsageChatNotice />}
               </>
             }
             onHeight={setDockHeight}

@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 # Starts the ALLORA server stack inside a GitHub Codespace and makes port 5173 public.
+# The stack includes the built-in free model, so a new account can chat without adding a key.
+# Set ALLORA_BUILD_FROM_SOURCE=0 in the Codespace to keep the prebuilt upstream app image
+# instead of building this checkout's server code.
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # Port visibility. The app (web + API, which the web server proxies at /api) is all on 5173, so

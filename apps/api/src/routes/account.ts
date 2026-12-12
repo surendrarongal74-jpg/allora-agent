@@ -58,6 +58,7 @@ import {
 } from "@rakazo/db";
 import { bestEffort, getLogger } from "@rakazo/logging";
 import { aiConsentStatus, allowAiConsent } from "../account/ai-consent.js";
+import { freeModelUsageStatus } from "../account/free-model-usage.js";
 import { createAccessGrant, listAccessGrants, revokeAccessGrant } from "../auth/access-grants.js";
 import { requireAdmin } from "../auth/admins.js";
 import type { BillingService } from "../billing/billing.js";
@@ -130,6 +131,9 @@ export function accountRoutes(ctx: RouterContext) {
         return { ok: true as const };
       }),
     },
+    freeModelUsage: authed.freeModelUsage.handler(({ context }) =>
+      freeModelUsageStatus(deps.prisma, context.actor.userId),
+    ),
     health: os.health.handler(async () => ({ ok: true as const, version: "0.1.0" })),
     me: authed.me.handler(async ({ context }): Promise<Me> => meDto(deps, context.actor)),
     cloudComputers: {

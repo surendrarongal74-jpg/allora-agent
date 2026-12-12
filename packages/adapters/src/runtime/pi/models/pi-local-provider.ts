@@ -129,6 +129,11 @@ function localApi(): ProviderStreams {
   };
 }
 
+/** What people see the local server called; operators running a shared one can name it. */
+export function localProviderName(env: NodeJS.ProcessEnv = process.env): string {
+  return env.RAKAZO_LOCAL_MODELS_NAME?.trim() || "Local (Ollama / LM Studio)";
+}
+
 export function localProvider(): Provider | undefined {
   const ids = localModelIds();
   if (!ids.length) return undefined;

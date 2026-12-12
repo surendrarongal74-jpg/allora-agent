@@ -45,7 +45,7 @@ Approvals and results return to that conversation; delegation never grants acces
 
 ## Chief
 
-Status: a bot template with built-in instructions; the bot-creation limit is enforced on the server, and the per-job team size is a default the user can change in chat. The bot a new account starts with is also named Chief but begins as a general bot; it gains this behavior only if the user gives it these instructions.
+Status: a bot template with built-in instructions; the bot-creation limit is enforced on the server, and the per-job team size is a default the user can change in chat. The bot a new account starts with is this Chief, created with the template's instructions, so an account never holds two Chiefs.
 
 Chief is the bot for big jobs, such as building an app or a website, running a campaign or a long research project, which need more than one kind of work and a result someone has checked.
 It is created from the bot templates in every app like any other template, and it uses the same bot tools any bot has, so a team it builds is made of ordinary bots the user can open, talk to and keep.
@@ -136,3 +136,13 @@ Signup order, email address, and workspace ownership do not grant deployment pri
 The only admins are verified accounts the operator lists in `RAKAZO_ADMIN_EMAILS`; nothing in the app can add one, and they can only review plugin submissions, add stdio MCP servers, and give capped credits or free own-key months, never change the server or read other accounts.
 Operators configure the server through environment variables and manage updates, logs, and shared credentials through deployment tooling.
 Desktop host access is a separate local capability that requires native confirmation, is restricted to the app-managed local instance, and can be revoked locally.
+
+## Free built-in AI
+
+Status: operator configuration. A deployment can run a free model router beside the server and make it the deployment model, so a new account can chat and code without adding a key; the Codespace start script sets this up.
+It can also make images with no key through Pollinations.ai's free keyless image host, which allows about one image every 45 seconds per server address, so the server queues requests and waits out the host's limit. Video needs a Pollinations key on the server; without one, bots have no video tool and say in one line that video is not available on the free AI yet, offering an image or an animated scene instead.
+People can still connect their own providers and keys, and nothing on their own connections is counted against the free budget.
+An operator can turn on one shared daily budget per person, counted in credits: chat and coding tokens, free images and free videos all spend the same credits, and an image or video costs more than a message. Every number is an environment variable with a default, and the day resets at one UTC hour for everyone.
+The server checks the budget before each free model call and each free image or video. When it is used up the run ends with one short line saying how long until it resets; an image or video that does not fit what is left is refused and the bot says so.
+People see their day as "% of daily usage left, resets in X h": in Usage settings on web and Models settings on mobile, and as a small note above the mobile chat input once 10% or less is left or the day is used up.
+Bots build websites to a high bar (a planned design system, real copy, accessible, responsive, fast, with working links and forms) and fill them with real generated images saved into the project, never broken or placeholder links.

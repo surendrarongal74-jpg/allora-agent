@@ -1,40 +1,41 @@
+import { alloraSiteUrl } from "@rakazo/contracts";
 import { buildSkillMd } from "@rakazo/core";
 
 const RAKAZO_DOCS: ReadonlyArray<readonly [topics: string, url: string]> = [
-  ["Getting started, first bot, what ALLORA does", "https://rakazo.com/docs.md"],
+  ["Getting started, first bot, what ALLORA does", alloraSiteUrl("/docs.md")],
   [
     "Creating bots, chatting, bot settings, sidebar, search",
-    "https://rakazo.com/docs/bots-and-chats.md",
+    alloraSiteUrl("/docs/bots-and-chats.md"),
   ],
   [
     "Importing an OpenClaw, Hermes, Grok Bot or ChatGPT agent",
-    "https://rakazo.com/docs/import-an-agent.md",
+    alloraSiteUrl("/docs/import-an-agent.md"),
   ],
   [
     "Connecting apps and integrations (Gmail, GitHub, MCP tools)",
-    "https://rakazo.com/docs/integrations.md",
+    alloraSiteUrl("/docs/integrations.md"),
   ],
-  ["Slack, Telegram, WhatsApp and other chat apps", "https://rakazo.com/docs/messaging-apps.md"],
-  ["Routines, schedules and triggers", "https://rakazo.com/docs/routines.md"],
-  ["The bot's computer, files, using your own computer", "https://rakazo.com/docs/computer.md"],
-  ["Memory", "https://rakazo.com/docs/memory.md"],
-  ["Skills", "https://rakazo.com/docs/skills.md"],
-  ["Approvals, Allow and Block lists", "https://rakazo.com/docs/approvals.md"],
-  ["Group chats, bots working together, subagents", "https://rakazo.com/docs/groups.md"],
-  ["Voice, calls, spoken replies", "https://rakazo.com/docs/voice-and-calls.md"],
-  ["Models, providers, API keys, fallbacks, usage", "https://rakazo.com/docs/models.md"],
-  ["Spaces", "https://rakazo.com/docs/spaces.md"],
-  ["Saved credentials and website logins", "https://rakazo.com/docs/bot-secrets.md"],
+  ["Slack, Telegram, WhatsApp and other chat apps", alloraSiteUrl("/docs/messaging-apps.md")],
+  ["Routines, schedules and triggers", alloraSiteUrl("/docs/routines.md")],
+  ["The bot's computer, files, using your own computer", alloraSiteUrl("/docs/computer.md")],
+  ["Memory", alloraSiteUrl("/docs/memory.md")],
+  ["Skills", alloraSiteUrl("/docs/skills.md")],
+  ["Approvals, Allow and Block lists", alloraSiteUrl("/docs/approvals.md")],
+  ["Group chats, bots working together, subagents", alloraSiteUrl("/docs/groups.md")],
+  ["Voice, calls, spoken replies", alloraSiteUrl("/docs/voice-and-calls.md")],
+  ["Models, providers, API keys, fallbacks, usage", alloraSiteUrl("/docs/models.md")],
+  ["Spaces", alloraSiteUrl("/docs/spaces.md")],
+  ["Saved credentials and website logins", alloraSiteUrl("/docs/bot-secrets.md")],
   [
     "Account, preferences, data export, credits, plans, billing",
-    "https://rakazo.com/docs/account.md",
+    alloraSiteUrl("/docs/account.md"),
   ],
-  ["Desktop app", "https://rakazo.com/docs/desktop-app.md"],
-  ["Mobile app", "https://rakazo.com/docs/mobile-app.md"],
-  ["Bots that create and manage bots", "https://rakazo.com/docs/fleet-management.md"],
-  ["Building a plugin", "https://rakazo.com/docs/build-a-plugin.md"],
-  ["Self-hosting", "https://rakazo.com/docs/self-host.md"],
-  ["Self-hosted server configuration", "https://rakazo.com/docs/self-host-configuration.md"],
+  ["Desktop app", alloraSiteUrl("/docs/desktop-app.md")],
+  ["Mobile app", alloraSiteUrl("/docs/mobile-app.md")],
+  ["Bots that create and manage bots", alloraSiteUrl("/docs/fleet-management.md")],
+  ["Building a plugin", alloraSiteUrl("/docs/build-a-plugin.md")],
+  ["Self-hosting", alloraSiteUrl("/docs/self-host.md")],
+  ["Self-hosted server configuration", alloraSiteUrl("/docs/self-host-configuration.md")],
 ];
 
 /** Fixed URLs, so fetching one can't carry anything out of a run. */
@@ -68,7 +69,7 @@ const SKILLS: Array<{ name: string; description: string; body: string }> = [
 
 ${RAKAZO_DOCS.map(([topics, url]) => `- ${topics}: ${url}`).join("\n")}
 
-ALLORA is open source; its code is at github.com/elie222/rakazo.`,
+ALLORA is open source; its code is at github.com/surendrarongal74-jpg/allora-agent.`,
   },
 ];
 

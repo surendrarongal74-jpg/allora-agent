@@ -1,0 +1,40 @@
+name: Site checks
+
+# Proves the web project build-and-verify pipeline end to end with the real check engines on a
+# freshly scaffolded project, served and verified the way a bot's computer does it.
+on:
+  pull_request:
+    paths:
+      - .github/workflows/site-checks.yml
+      - packages/core/src/web-projects/**
+      - packages/contracts/src/web-projects/**
+      - packages/adapters/src/web-projects/**
+      - packages/adapters/src/providers/site-check/**
+      - packages/testkit/src/cli/site-checks.ts
+      - pnpm-lock.yaml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site-checks:
+    name: Verify served sites
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workspace
+      - name: Verify each scaffolded project template
+        run: |
+          for template in starter ui landing dashboard; do
+            echo "::group::$template"
+            pnpm test:site-checks starter "$template"
+            echo "::endgroup::"
+          done

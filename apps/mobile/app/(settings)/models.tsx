@@ -23,6 +23,7 @@ import type {
   ModelConnectIntent,
 } from "../../components/models/model-role-settings";
 import { ModelRoleSettings } from "../../components/models/model-role-settings";
+import { FreeModelUsage } from "../../components/settings/free-model-usage";
 import { SpaceBotsModel } from "../../components/settings/space-bots-model";
 import { LoadFailure } from "../../components/ui/load-failure";
 import type { MobileBot, MobileModel, MobileModelCredential } from "../../lib/api/mobile-types";
@@ -314,6 +315,7 @@ export default function Models() {
         ) : null}
         {me ? (
           <>
+            {target.scope === "space" ? null : <FreeModelUsage />}
             <ModelRoleSettings
               {...shared}
               modelRole="main"

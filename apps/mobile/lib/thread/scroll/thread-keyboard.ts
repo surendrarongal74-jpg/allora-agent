@@ -49,6 +49,9 @@ export function useThreadKeyboard() {
   useTimeout(
     () => {
       if (progress.value === 0) return;
+      // Some Android keyboards (Samsung, tablets) never report a focused input. Never lower the
+      // composer while the keyboard is still up, or the keyboard covers the input bar.
+      if (KeyboardController.isVisible()) return;
       progress.value = 0;
       setAvoiding(false);
     },

@@ -1,0 +1,65 @@
+# ALLORA's built-in free model: an OpenAI-compatible router over free model APIs, run beside the
+# stack so a new account can chat without adding a key. It has no published port; only the API and
+# worker reach it on the Compose network, and it asks them for its own key.
+# Use: copy to docker-compose.override.yml next to docker-compose.images.yml (the Codespace start
+# script does this), and set the values from .env.example's "Built-in free model" section.
+services:
+  free-llm:
+    build:
+      # Free-LLM Router (MIT), pinned to a reviewed commit.
+      context: https://github.com/nejib1/Free-LLM.git#277177beb41b33cb8ce62ca2eea5d6103a18a815
+    image: allora/free-llm:277177b
+    restart: unless-stopped
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    # The API and worker sit on the "app" network; free-llm must join it or "free-llm" never resolves.
+    networks:
+      - app
+    environment:
+      FREE_LLM_HOME: /data
+      FREE_LLM_HOST: 0.0.0.0
+      FREE_LLM_PORT: "4000"
+      FREE_LLM_API_KEY: ${RAKAZO_LOCAL_MODELS_API_KEY:?Set RAKAZO_LOCAL_MODELS_API_KEY in .env}
+      # Optional free provider keys make it faster and steadier. Users never see them.
+      GROQ_API_KEY: ${FREE_MODEL_GROQ_API_KEY:-}
+      GEMINI_API_KEY: ${FREE_MODEL_GEMINI_API_KEY:-}
+      OPENROUTER_API_KEY: ${FREE_MODEL_OPENROUTER_API_KEY:-}
+    volumes:
+      - free-llm:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  api:
+    depends_on:
+      free-llm:
+        condition: service_started
+    environment: &free-model-environment
+      RAKAZO_LOCAL_MODELS_NAME: ${RAKAZO_LOCAL_MODELS_NAME:-ALLORA Free}
+      # One shared daily budget for the free AI: chat tokens, images and videos spend the same
+      # credits. Blank values use the defaults in .env.example.
+      RAKAZO_FREE_USAGE_LIMITS: ${RAKAZO_FREE_USAGE_LIMITS:-${RAKAZO_FREE_MODEL_LIMITS:-1}}
+      RAKAZO_FREE_DAILY_CREDITS: ${RAKAZO_FREE_DAILY_CREDITS:-}
+      RAKAZO_FREE_TOKENS_PER_CREDIT: ${RAKAZO_FREE_TOKENS_PER_CREDIT:-}
+      RAKAZO_FREE_IMAGE_CREDITS: ${RAKAZO_FREE_IMAGE_CREDITS:-}
+      RAKAZO_FREE_VIDEO_CREDITS: ${RAKAZO_FREE_VIDEO_CREDITS:-}
+      RAKAZO_FREE_USAGE_WARN_PERCENT: ${RAKAZO_FREE_USAGE_WARN_PERCENT:-}
+      RAKAZO_FREE_USAGE_RESET_HOUR_UTC: ${RAKAZO_FREE_USAGE_RESET_HOUR_UTC:-}
+      # Free images with no key from Pollinations.ai; a Pollinations key adds video.
+      MEDIA_GENERATION_PROVIDER: ${MEDIA_GENERATION_PROVIDER:-disabled}
+      MEDIA_GENERATION_KEYLESS_INTERVAL_SECONDS: ${MEDIA_GENERATION_KEYLESS_INTERVAL_SECONDS:-}
+
+  worker:
+    depends_on:
+      free-llm:
+        condition: service_started
+    environment: *free-model-environment
+
+volumes:
+  free-llm:

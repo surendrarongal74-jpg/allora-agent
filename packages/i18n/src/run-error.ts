@@ -224,6 +224,12 @@ export const translateRunError: RunErrorTranslator = (message, values) => {
         message: "Something went wrong. Try again.",
         values,
       });
+    case "You've used today's free usage. It resets in {time}.":
+      return i18n._({
+        id: "You've used today's free usage. It resets in {time}.",
+        message: "You've used today's free usage. It resets in {time}.",
+        values,
+      });
     default:
       return message;
   }

@@ -9,6 +9,7 @@ import {
   isComputerAllowanceUsed,
   providerQuotaResetAt,
 } from "@rakazo/contracts";
+import { formatResetsIn, parseFreeUsageLimitError } from "../models/free-usage-budget.js";
 import { stuckWorkStatusMessages } from "./stuck-work.js";
 
 export const MISSING_TOOL_FINAL_RESPONSE_ERROR =
@@ -279,6 +280,17 @@ export function normalizeRunError(
       details,
       recovery: "model",
       kind: "model",
+    };
+  }
+  const freeLimit = parseFreeUsageLimitError(trimmed);
+  if (freeLimit) {
+    return {
+      summary: translate("You've used today's free usage. It resets in {time}.", {
+        time: formatResetsIn(freeLimit.resetsAt, new Date(now)),
+      }),
+      details,
+      recovery: "connection",
+      resetAt: freeLimit.resetsAt.getTime(),
     };
   }
   // "429: {...}", "429 {...}", or the model runtime's "<provider> API error (429): {...}".

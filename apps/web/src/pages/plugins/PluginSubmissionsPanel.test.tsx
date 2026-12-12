@@ -161,13 +161,13 @@ it("shows the page a claim is for", async () => {
     );
   });
   await vi.waitFor(() => {
-    if (!container.querySelector('a[href="https://rakazo.com/integrations/notes/"]'))
-      throw new Error("Loading");
+    const page = 'a[href="https://allora-agent-flame.vercel.app/integrations/?app=notes"]';
+    if (!container.querySelector(page)) throw new Error("Loading");
   });
   const row = container.querySelector('[data-testid="plugin-submission"]');
   const links = [...(row?.querySelectorAll("a") ?? [])].map((link) => link.getAttribute("href"));
   expect(links).toEqual([
-    "https://rakazo.com/integrations/notes/",
+    "https://allora-agent-flame.vercel.app/integrations/?app=notes",
     submission.website,
     "mailto:owner@notes.example.test",
   ]);
