@@ -9,6 +9,7 @@ import type {
 import {
   aggregateVerification,
   compareImages,
+  lintDesign,
   parseVerificationLog,
   recordVerificationAttempt,
   resolveThresholds,
@@ -103,6 +104,31 @@ function shellWord(value: string): string {
   return `'${value.replaceAll("'", `'"'"'`)}'`;
 }
 
+const DESIGN_FILES_MAX = 400;
+const DESIGN_FILE_MAX_BYTES = 200_000;
+
+/** The page's own source, leaving out dependencies, stories, tests and generated output. */
+const LIST_DESIGN_FILES = `cd "$1" || exit 0
+find index.html src -type f \\( -name '*.tsx' -o -name '*.jsx' -o -name '*.css' -o -name '*.html' \\) \\
+  -not -path '*/node_modules/*' -not -name '*.stories.*' -not -name '*.test.*' 2>/dev/null | head -n ${DESIGN_FILES_MAX}
+`;
+
+async function designCheck(computer: ProjectComputer, dir: string): Promise<CheckResult> {
+  const listed = await computer.run(LIST_DESIGN_FILES, [dir], 60_000);
+  const paths = listed.stdout.split("\n").filter(Boolean);
+  const decoder = new TextDecoder();
+  const files = await Promise.all(
+    paths.map(async (path) => ({
+      path,
+      content: decoder.decode(await computer.readFile(`${dir}/${path}`, DESIGN_FILE_MAX_BYTES)),
+    })),
+  );
+  if (files.length === 0) {
+    return { kind: "design", error: "No page source was found under src or index.html." };
+  }
+  return { kind: "design", files: files.length, issues: lintDesign(files).slice(0, 500) };
+}
+
 /** The URL of the component preview, on the same server as the page unless given. */
 export function previewUrlFor(url: string, previewUrl?: string): string {
   return previewUrl ?? new URL(WEB_PROJECT_PREVIEW_PATH, url).href;
@@ -154,7 +180,9 @@ export async function verifyWebProject(
 ): Promise<VerifyOutcome> {
   const checks = [...new Set(request.checks)];
   const visual = checks.includes("visual") && request.reference !== undefined;
-  const engineKinds: VerificationCheckKind[] = checks.filter((kind) => kind !== "visual");
+  const engineKinds: VerificationCheckKind[] = checks.filter(
+    (kind) => kind !== "visual" && kind !== "design",
+  );
   if (visual && !engineKinds.includes("smoke")) engineKinds.push("smoke");
   const plan = planEngines(engines, engineKinds);
   const outDir = `${request.dir}/.allora/verify/${now.getTime()}`;
@@ -206,6 +234,16 @@ export async function verifyWebProject(
     );
   } else if (checks.includes("visual")) {
     results.push({ kind: "visual", error: "A visual check needs a reference image." });
+  }
+  if (checks.includes("design")) {
+    results.push(
+      await designCheck(computer, request.dir).catch(
+        (error: unknown): CheckResult => ({
+          kind: "design",
+          error: error instanceof Error ? error.message : String(error),
+        }),
+      ),
+    );
   }
   const report = aggregateVerification(checks, results, request.thresholds);
   const logPath = `${request.dir}/.allora/verification-log.json`;

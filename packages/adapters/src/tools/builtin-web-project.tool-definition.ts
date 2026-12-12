@@ -127,7 +127,7 @@ export const webProjectTools: ConnectorTool[] = [
   {
     name: WEB_PROJECT_VERIFY_TOOL,
     description:
-      "Check a running web app the way a user and an auditor would, from inside this bot's computer: smoke loads it in a browser (errors, blank page, screenshot, scripted interactions); audit scores performance, accessibility, best practices and SEO; accessibility lists rule violations; components renders each *.stories.tsx example on its own; visual compares the render with a reference image. Returns a verdict, failures and next. A web app is not done until this passes: fix the failures and verify again while next is fix or complete_checks.",
+      "Check a running web app the way a user and an auditor would, from inside this bot's computer: smoke loads it in a browser (errors, blank page, screenshot, scripted interactions); audit scores performance, accessibility, best practices and SEO; accessibility lists rule violations; components renders each *.stories.tsx example on its own; visual compares the render with a reference image; design flags what makes a page look generated (emoji as icons, fixed inline styles, the template's untouched theme, no chosen typeface, leftover placeholders). Returns a verdict, failures and next. A web app is not done until this passes: fix the failures and verify again while next is fix or complete_checks.",
     inputSchema: {
       type: "object",
       properties: {
@@ -136,7 +136,7 @@ export const webProjectTools: ConnectorTool[] = [
         checks: {
           type: "array",
           items: { type: "string", enum: [...VERIFICATION_CHECK_KINDS] },
-          description: "Default smoke, audit, accessibility and components.",
+          description: "Default smoke, audit, accessibility, components and design.",
         },
         reference: {
           type: "string",

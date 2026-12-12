@@ -50,7 +50,13 @@ import { verificationNextStep, WEB_PROJECT_GUIDE } from "../../web-projects/web-
 import type { RunContext } from "../assembly/run-context.js";
 import type { ToolCall, ToolHandlers } from "./run-tool-gate.js";
 
-const DEFAULT_CHECKS: VerificationCheckKind[] = ["smoke", "audit", "accessibility", "components"];
+const DEFAULT_CHECKS: VerificationCheckKind[] = [
+  "smoke",
+  "audit",
+  "accessibility",
+  "components",
+  "design",
+];
 const SOURCE_MAX_BYTES = 2_000_000;
 
 class InputError extends Error {}

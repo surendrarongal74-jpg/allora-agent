@@ -34,7 +34,7 @@ const COMPONENTS_JSON = `${JSON.stringify(
   2,
 )}\n`;
 
-const THEME_CSS = `@import "tailwindcss";
+export const THEME_CSS = `@import "tailwindcss";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));

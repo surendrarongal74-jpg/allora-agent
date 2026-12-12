@@ -7,6 +7,7 @@ export const VERIFICATION_CHECK_KINDS = [
   "accessibility",
   "components",
   "visual",
+  "design",
 ] as const;
 export type VerificationCheckKind = (typeof VERIFICATION_CHECK_KINDS)[number];
 
@@ -91,6 +92,28 @@ export const visualResultSchema = z.object({
   diffImage: text.optional(),
 });
 
+export const DESIGN_RULES = [
+  "emoji-icon",
+  "inline-style",
+  "placeholder",
+  "default-theme",
+  "default-font",
+] as const;
+
+export const designIssueSchema = z.object({
+  rule: z.enum(DESIGN_RULES),
+  file: text.optional(),
+  line: z.number().int().positive().optional(),
+  message: text,
+});
+
+/** Source patterns that make a page look generated rather than designed. */
+export const designResultSchema = z.object({
+  kind: z.literal("design"),
+  files: z.number().int().nonnegative(),
+  issues: z.array(designIssueSchema).max(500),
+});
+
 /** A check its engine could not run: a missing tool, a crash, a page that never answered. */
 export const erroredCheckSchema = z.object({
   kind: z.enum(VERIFICATION_CHECK_KINDS),
@@ -103,6 +126,7 @@ export const checkResultSchema = z.union([
   accessibilityResultSchema,
   componentResultSchema,
   visualResultSchema,
+  designResultSchema,
   erroredCheckSchema,
 ]);
 export type CheckResult = z.infer<typeof checkResultSchema>;
@@ -111,6 +135,8 @@ export type AuditResult = z.infer<typeof auditResultSchema>;
 export type AccessibilityResult = z.infer<typeof accessibilityResultSchema>;
 export type ComponentResult = z.infer<typeof componentResultSchema>;
 export type VisualResult = z.infer<typeof visualResultSchema>;
+export type DesignResult = z.infer<typeof designResultSchema>;
+export type DesignIssue = z.infer<typeof designIssueSchema>;
 
 /** What the in-computer runner prints as its last line. */
 export const runnerOutputSchema = z.object({ checks: z.array(checkResultSchema).max(20) });
