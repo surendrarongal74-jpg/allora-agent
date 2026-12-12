@@ -136,6 +136,41 @@ it("reports a check no engine provides as missing instead of passing it", async 
   expect(outcome.report.verdict).toBe("incomplete");
 });
 
+it("reads the page's source in the computer for the design check, without starting an engine", async () => {
+  const files = new Map<string, Uint8Array>([
+    ["site/src/App.tsx", new TextEncoder().encode("<span>🤖</span>")],
+    ["site/src/index.css", new TextEncoder().encode('@import "@fontsource/fraunces";')],
+  ]);
+  const scripts: string[] = [];
+  const computer: ProjectComputer = {
+    async run(script) {
+      scripts.push(script);
+      return { code: 0, stdout: "src/App.tsx\nsrc/index.css\n", stderr: "" };
+    },
+    async readFile(path) {
+      const file = files.get(path);
+      if (!file) throw new Error(`missing ${path}`);
+      return file;
+    },
+    async writeFile(path, content) {
+      files.set(path, content);
+    },
+  };
+  const outcome = await verifyWebProject(
+    computer,
+    [browser],
+    codec,
+    { dir: "site", url: "http://localhost:5173/", checks: ["design"] },
+    new Date(1),
+  );
+  expect(scripts).toHaveLength(1);
+  expect(outcome.report.checks[0]).toMatchObject({
+    kind: "design",
+    status: "failed",
+    failures: [expect.stringMatching(/^emoji-icon at src\/App\.tsx:1/)],
+  });
+});
+
 it("finds the component preview on the page's own server", () => {
   expect(previewUrlFor("http://localhost:5173/app/")).toBe("http://localhost:5173/preview.html");
 });

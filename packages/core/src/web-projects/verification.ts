@@ -4,6 +4,7 @@ import type {
   AuditResult,
   CheckResult,
   ComponentResult,
+  DesignResult,
   IssueImpact,
   SmokeResult,
   VerificationCheckKind,
@@ -156,6 +157,20 @@ function summarizeVisual(result: VisualResult, limits: ReturnType<typeof resolve
   };
 }
 
+function summarizeDesign(result: DesignResult) {
+  return {
+    failures: result.issues
+      .slice(0, 15)
+      .map((issue) =>
+        issue.file
+          ? `${issue.rule} at ${issue.file}${issue.line ? `:${issue.line}` : ""}: ${issue.message}`
+          : `${issue.rule}: ${issue.message}`,
+      ),
+    metrics: { files: result.files, issues: result.issues.length },
+    screenshots: [],
+  };
+}
+
 function summarize(
   result: CheckResult,
   limits: ReturnType<typeof resolveThresholds>,
@@ -174,6 +189,8 @@ function summarize(
       return summarizeComponents(result, limits);
     case "visual":
       return summarizeVisual(result, limits);
+    case "design":
+      return summarizeDesign(result);
   }
 }
 

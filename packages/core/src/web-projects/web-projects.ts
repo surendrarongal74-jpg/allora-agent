@@ -1,5 +1,6 @@
 export * from "@rakazo/contracts/web-projects";
 export * from "./component-catalog.js";
+export * from "./design-lint.js";
 export * from "./interaction-patterns.js";
 export * from "./jsx-source-ids.js";
 export * from "./project-template.js";
