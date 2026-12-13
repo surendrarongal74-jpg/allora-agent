@@ -16,6 +16,27 @@ import { messages as th } from "@rakazo/i18n/locales/th/messages.po";
 import { messages as tr } from "@rakazo/i18n/locales/tr/messages.po";
 import { messages as zhCN } from "@rakazo/i18n/locales/zh-CN/messages.po";
 import { messages as zhTW } from "@rakazo/i18n/locales/zh-TW/messages.po";
+import { messages as asMessages } from "@rakazo/i18n/locales/as/messages.po";
+import { messages as bnMessages } from "@rakazo/i18n/locales/bn/messages.po";
+import { messages as brxMessages } from "@rakazo/i18n/locales/brx/messages.po";
+import { messages as doiMessages } from "@rakazo/i18n/locales/doi/messages.po";
+import { messages as guMessages } from "@rakazo/i18n/locales/gu/messages.po";
+import { messages as knMessages } from "@rakazo/i18n/locales/kn/messages.po";
+import { messages as ksMessages } from "@rakazo/i18n/locales/ks/messages.po";
+import { messages as kokMessages } from "@rakazo/i18n/locales/kok/messages.po";
+import { messages as maiMessages } from "@rakazo/i18n/locales/mai/messages.po";
+import { messages as mlMessages } from "@rakazo/i18n/locales/ml/messages.po";
+import { messages as mniMessages } from "@rakazo/i18n/locales/mni/messages.po";
+import { messages as mrMessages } from "@rakazo/i18n/locales/mr/messages.po";
+import { messages as neMessages } from "@rakazo/i18n/locales/ne/messages.po";
+import { messages as orMessages } from "@rakazo/i18n/locales/or/messages.po";
+import { messages as paMessages } from "@rakazo/i18n/locales/pa/messages.po";
+import { messages as saMessages } from "@rakazo/i18n/locales/sa/messages.po";
+import { messages as satMessages } from "@rakazo/i18n/locales/sat/messages.po";
+import { messages as sdMessages } from "@rakazo/i18n/locales/sd/messages.po";
+import { messages as taMessages } from "@rakazo/i18n/locales/ta/messages.po";
+import { messages as teMessages } from "@rakazo/i18n/locales/te/messages.po";
+import { messages as urMessages } from "@rakazo/i18n/locales/ur/messages.po";
 import { bestEffort } from "@rakazo/logging/best-effort";
 import { useSyncExternalStore } from "react";
 import { installPluralRules } from "./plural-rules";
@@ -39,6 +60,27 @@ const catalogs: Record<UiLocale, Messages> = {
   "pt-BR": ptBR,
   tr,
   th,
+  as: asMessages,
+  bn: bnMessages,
+  brx: brxMessages,
+  doi: doiMessages,
+  gu: guMessages,
+  kn: knMessages,
+  ks: ksMessages,
+  kok: kokMessages,
+  mai: maiMessages,
+  ml: mlMessages,
+  mni: mniMessages,
+  mr: mrMessages,
+  ne: neMessages,
+  or: orMessages,
+  pa: paMessages,
+  sa: saMessages,
+  sat: satMessages,
+  sd: sdMessages,
+  ta: taMessages,
+  te: teMessages,
+  ur: urMessages,
 };
 
 installPluralRules();

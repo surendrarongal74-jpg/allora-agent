@@ -25,6 +25,8 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@rakazo/ui-web";
+import type { AppFontId } from "@rakazo/ui-tokens";
+import { APP_FONTS } from "@rakazo/ui-tokens";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useRef, useState } from "react";
 import { AccountAccess, LinkSsoRow } from "../../components/account/AccountAccess";
@@ -61,6 +63,7 @@ import {
 import { remoteImagesPreference } from "../../lib/preferences/remote-images-preference";
 import type { AppearancePreference } from "../../lib/preferences/ui-appearance";
 import { getUiAppearancePreference, setUiAppearance } from "../../lib/preferences/ui-appearance";
+import { getUiFontPreference, setUiFont } from "../../lib/preferences/ui-font";
 import { useQueryUserId, useSave, useSpaceQueries } from "../../lib/query/query";
 import type { RpcClient } from "../../lib/query/rpc";
 import { authErrorText } from "../../lib/query/user-error";
@@ -405,6 +408,7 @@ export function GeneralSettingsPanels({
           label={<Trans>Language</Trans>}
           control={<UiLocalePicker value={locale} onChange={chooseLocale} />}
         />
+        <SettingsRow label={<Trans>Font</Trans>} control={<UiFontPicker />} />
         {onTimezoneChange ? (
           <div data-testid="timezone-settings">
             <SettingsRow
@@ -841,6 +845,27 @@ function AppearancePicker({
         </ToggleGroupItem>
       ))}
     </ToggleGroup>
+  );
+}
+
+function UiFontPicker() {
+  const { t } = useLingui();
+  const [font, setFont] = useState<AppFontId>(getUiFontPreference);
+  return (
+    <OptionSelect
+      className="w-56 max-w-full"
+      data-testid="ui-font-select"
+      aria-label={t`Font`}
+      options={APP_FONTS.map((option) => ({
+        value: option.id,
+        label: option.family ? option.label : t`System`,
+      }))}
+      value={font}
+      onValueChange={(next: AppFontId) => {
+        setFont(next);
+        setUiFont(next);
+      }}
+    />
   );
 }
 

@@ -10,6 +10,7 @@ import {
   ByokTierSchema,
   ModelCreditAmountSchema,
 } from "./billing.js";
+import { DailyCreditsSchema } from "./daily-credits.js";
 import {
   PaymentWalletStatusSchema,
   SpendingLimitSchema,
@@ -30,6 +31,8 @@ export const billingRpc = {
     status: oc
       .input(z.object({ referralCode: z.string().min(1).max(64).optional() }).optional())
       .output(BillingStatusSchema),
+    /** Today's credits: every user gets the same daily allowance, refilled at midnight UTC. */
+    dailyCredits: oc.output(DailyCreditsSchema),
     computerUsage: oc.output(
       z.object({
         computers: z.array(

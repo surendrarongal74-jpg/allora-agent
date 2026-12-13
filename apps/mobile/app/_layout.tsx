@@ -5,6 +5,7 @@ import type { LinkFavicons } from "@rakazo/chat-ui/native";
 import {
   CodeCopyButtonContext,
   LinkFaviconsContext,
+  LivePreviewContext,
   MarkdownLinkPromptProvider,
   MermaidDiagramContext,
   RemoteImagesContext,
@@ -33,6 +34,7 @@ import { IncomingCall } from "../components/calls/IncomingCall";
 import { VoicePlayerBar } from "../components/calls/voice-player-bar";
 import { ComputerUpdateProgress } from "../components/computers/computer-update-progress";
 import { CodeCopyButton } from "../components/messages/code-copy-button";
+import { LivePreview } from "../components/messages/live-preview";
 import { MermaidDiagram } from "../components/messages/mermaid-diagram";
 import { MessageMenuHost } from "../components/messages/message-action-menu";
 import { MessageActionSheetHost } from "../components/messages/message-action-sheet-host";
@@ -72,6 +74,7 @@ import { useCallActive } from "../lib/calls/call-session";
 import { startIncomingCalls } from "../lib/calls/incoming-calls";
 import { loadComposerEnterToSendPreference } from "../lib/composer/composer-enter-to-send-preference";
 import { loadComposerModelPickerPreference } from "../lib/composer/composer-model-picker-preference";
+import { loadAppFont } from "../lib/fonts/app-font";
 import { bootstrapI18n, refreshDeviceDateFormat } from "../lib/i18n/i18n";
 import { clearLastBot } from "../lib/inbox/last-bot";
 import { clearSavedChats } from "../lib/inbox/saved-chats";
@@ -96,6 +99,7 @@ import {
 import { useNotificationResponses } from "../lib/notifications/open-notification";
 import { invalidateWatchChat } from "../lib/notifications/watch-chat";
 import { startWorkActivities } from "../lib/notifications/work-activity";
+import { restoreThreadForSend } from "../lib/phone-store/phone-hydrate";
 import { subscribeAppState } from "../lib/platform/app-foreground";
 import { setMobileMonitoringScreen } from "../lib/platform/monitoring";
 import {
@@ -103,6 +107,7 @@ import {
   markMobileStartupMounted,
   trackMobileStartup,
 } from "../lib/platform/startup";
+import { loadPhoneStoragePreference } from "../lib/preferences/phone-storage-preference";
 import {
   getCachedRemoteImagesEnabled,
   loadRemoteImagesPreference,
@@ -116,8 +121,12 @@ import {
   trustLinkSite,
   useTrustedLinkSites,
 } from "../lib/settings/trusted-link-sites";
+import { setThreadRestore } from "../lib/thread/send/thread-feedback";
 import { startUnsentSends } from "../lib/thread/send/unsent-sends";
 import { InboxPane } from "./index";
+
+// A chat moved to the phone sends its context back before its next run.
+setThreadRestore(restoreThreadForSend);
 
 // Before anything renders: text grows with the iOS text size only up to a fixed maximum.
 capTextScaling();
@@ -140,6 +149,7 @@ const DIVIDER_GRAB_WIDTH = 24;
 // Screens that take the whole window even when it is wide enough for the chat list beside them.
 const FULL_WINDOW_ROUTES = new Set([
   "/sign-in",
+  "/welcome",
   "/server",
   "/image",
   "/computer",
@@ -287,7 +297,9 @@ function ChatContentProviders({
         <LinkFaviconsContext.Provider value={linkFavicons}>
           <MermaidDiagramContext.Provider value={MermaidDiagram}>
             <CodeCopyButtonContext.Provider value={CodeCopyButton}>
-              <OpenPageContext.Provider value={openPage}>{children}</OpenPageContext.Provider>
+              <LivePreviewContext.Provider value={LivePreview}>
+                <OpenPageContext.Provider value={openPage}>{children}</OpenPageContext.Provider>
+              </LivePreviewContext.Provider>
             </CodeCopyButtonContext.Provider>
           </MermaidDiagramContext.Provider>
         </LinkFaviconsContext.Provider>
@@ -384,6 +396,12 @@ function LayoutContent() {
     };
   }, [resolved]);
 
+  // Never leave the launch image up for long, even if a startup step stalls.
+  useEffect(() => {
+    const timer = setTimeout(() => void SplashScreen.hideAsync().catch(() => undefined), 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
   useEffect(() => {
     if (appearanceReady && ready)
       void SplashScreen.hideAsync()
@@ -424,11 +442,13 @@ function LayoutContent() {
     void Promise.all([
       Promise.all([
         trackMobileStartup("server", loadApiBase()),
-        trackMobileStartup("appearance", loadAppearancePreference()).finally(() =>
-          setAppearanceReady(true),
-        ),
+        trackMobileStartup(
+          "appearance",
+          Promise.all([loadAppearancePreference(), loadAppFont()]),
+        ).finally(() => setAppearanceReady(true)),
         trackMobileStartup("streaming", loadResponseStreamingPreference()),
         trackMobileStartup("images", loadRemoteImagesPreference()),
+        loadPhoneStoragePreference(),
         trackMobileStartup("enterToSend", loadComposerEnterToSendPreference()),
         trackMobileStartup("modelPicker", loadComposerModelPickerPreference()),
         trackMobileStartup("inbox", loadInboxWidth()),
@@ -506,6 +526,10 @@ function LayoutContent() {
                       />
                       <Stack.Screen name="share" options={{ headerShown: false }} />
                       <Stack.Screen name="sign-in" options={{ headerShown: false }} />
+                      <Stack.Screen
+                        name="welcome"
+                        options={{ headerShown: false, animation: "fade" }}
+                      />
                       <Stack.Screen
                         name="paywall"
                         options={{

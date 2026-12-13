@@ -75,7 +75,7 @@ export {
 export { MarkdownLinkPromptProvider } from "./markdown-link-prompt";
 export { PageIcon } from "./native/chips";
 export type { MermaidDiagramProps } from "./native/code";
-export { CodeCopyButtonContext, MermaidDiagramContext } from "./native/code";
+export { CodeCopyButtonContext, LivePreviewContext, MermaidDiagramContext } from "./native/code";
 export { LinkifiedText } from "./native/linkified-text";
 export { useNativeLinkConfirm } from "./native/links";
 export type { MentionLink } from "./native/native-markdown";

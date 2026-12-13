@@ -109,6 +109,9 @@ with `--api-key`, or a company gateway. Every request to `RAKAZO_LOCAL_MODELS_UR
 keys, it stays on the API and worker and is redacted from run output. Use HTTPS unless the network
 is trusted. To make a local model the deployment model, set `PI_DEFAULT_PROVIDER=local`,
 `PI_DEFAULT_MODEL` to one of `RAKAZO_LOCAL_MODELS` and `PI_DEFAULT_CREDENTIALS=host`.
+`RAKAZO_LOCAL_MODELS_NAME` sets what **Settings → Models** calls the server (default
+"Local (Ollama / LM Studio)"). `infra/compose/docker-compose.freellmapi.yml` uses all of this to
+make the FreeLLMAPI router, with its model `auto`, the deployment model with no API key.
 
 A model in `RAKAZO_LOCAL_REASONING_MODELS` offers thinking levels and sends the chosen level as
 `reasoning_effort` (`medium` by default, `none` when thinking is off). Other local models never
@@ -421,7 +424,7 @@ MEDIA_GENERATION_VIDEO_MODEL=google/veo-3.1-fast
 
 The video model must accept a four-second duration.
 
-`MEDIA_GENERATION_PROVIDER` accepts `disabled` (the default), `fal`, `openai`, `openrouter`, or `fake`
+`MEDIA_GENERATION_PROVIDER` accepts `disabled` (the default), `fal`, `openai`, `openrouter`, `freellmapi` (images and video through FreeLLMAPI, free, set by `docker-compose.freellmapi.yml`), or `fake`
 (for offline testing only). The base URL is optional and defaults to the provider's URL above.
 Only set the image/video model fields for capabilities you want enabled; `openai` takes an
 image model only. Compatible servers can use the same connection fields; models must support

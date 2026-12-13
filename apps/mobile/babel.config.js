@@ -46,6 +46,56 @@ function asyncArrowRestPattern({ types: t }) {
   };
 }
 
+
+// The font a person picks in Settings applies to every text in the app: each <Text> and
+// <TextInput> from react-native in the app's own code and the shared chat UI gets the chosen
+// family as its first style, so a style that names its own fontFamily (code, icons) still wins.
+const APP_FONT_FILES = /[\\/](apps[\\/]mobile[\\/](app|components|lib)|packages[\\/]chat-ui[\\/]src)[\\/]/;
+const FONT_ELEMENTS = new Set(["Text", "TextInput"]);
+
+function appFontStyle({ types: t }) {
+  return {
+    name: "app-font-style",
+    visitor: {
+      Program(program, state) {
+        const file = state.filename ?? "";
+        if (!APP_FONT_FILES.test(file) || /node_modules|\.test\.|[\\/]e2e[\\/]/.test(file)) return;
+        let helper = null;
+        program.traverse({
+          JSXOpeningElement(path) {
+            const name = path.node.name;
+            if (!t.isJSXIdentifier(name) || !FONT_ELEMENTS.has(name.name)) return;
+            const binding = path.scope.getBinding(name.name);
+            const source = binding?.path?.parent?.source?.value;
+            if (binding?.kind !== "module" || source !== "react-native") return;
+            if (!helper) {
+              helper = program.scope.generateUidIdentifier("appFontStyle");
+              program.unshiftContainer(
+                "body",
+                t.importDeclaration(
+                  [t.importSpecifier(helper, t.identifier("appFontStyle"))],
+                  t.stringLiteral("@rakazo/ui-tokens"),
+                ),
+              );
+            }
+            const call = t.callExpression(t.cloneNode(helper), []);
+            const attrs = path.node.attributes;
+            const style = attrs.find((a) => t.isJSXAttribute(a) && a.name.name === "style");
+            if (style) {
+              const value = t.isJSXExpressionContainer(style.value) ? style.value.expression : null;
+              if (!value || t.isJSXEmptyExpression(value)) return;
+              style.value = t.jsxExpressionContainer(t.arrayExpression([call, value]));
+              return;
+            }
+            // Before any spread, so a style passed through props replaces it.
+            attrs.unshift(t.jsxAttribute(t.jsxIdentifier("style"), t.jsxExpressionContainer(call)));
+          },
+        });
+      },
+    },
+  };
+}
+
 // The preset is Expo's own dependency; resolving it through `expo` keeps the version it pins.
 const preset = require.resolve("babel-preset-expo", {
   paths: [require.resolve("expo/package.json")],
@@ -57,6 +107,7 @@ module.exports = (api) => {
     presets: [preset],
     plugins: [
       asyncArrowRestPattern,
+      appFontStyle,
       // Release builds keep each string's English text, so a string the catalogs do not list yet
       // shows in English instead of its id.
       ["@lingui/babel-plugin-lingui-macro", { descriptorFields: "message" }],

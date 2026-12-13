@@ -1,5 +1,6 @@
 import { t } from "@lingui/core/macro";
 import type { AgentSkillCatalogEntry, RpcPath } from "@rakazo/contracts";
+import { ATTACHMENT_MAX_COUNT } from "@rakazo/contracts";
 import type { ComposerMention, resolveComposerSendPlan } from "@rakazo/core";
 import {
   isImageInputConfirmation,
@@ -9,6 +10,7 @@ import {
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { RpcOptions, rpc } from "../../api/api";
 import type { PickedAttachment } from "../../composer/pick-attachments";
+import type { restoreThreadForSend } from "../../phone-store/phone-hydrate";
 
 export type ComposerSnapshot = {
   promptText: string;
@@ -67,6 +69,7 @@ export async function deliverSend(
   attempt: SendAttempt,
   request: typeof rpc,
   foregroundCalendarDeviceKey?: () => string | undefined,
+  restoreThread?: typeof restoreThreadForSend,
 ): Promise<number | undefined> {
   const { plan, groupTarget, botTarget, reroutedToGroup, attachments } = payload;
   const target = groupTarget ? { groupId: groupTarget } : { botId: botTarget! };
@@ -99,6 +102,16 @@ export async function deliverSend(
     }
     artifactIds.push(id);
   }
+  // A chat moved to the phone gets its context back before the run that needs it.
+  artifactIds.push(
+    ...((await restoreThread?.(
+      target,
+      plan.trimmed,
+      attempt,
+      Math.max(0, ATTACHMENT_MAX_COUNT - artifactIds.length),
+      request,
+    )) ?? []),
+  );
   const deviceKey = groupTarget ? undefined : foregroundCalendarDeviceKey?.();
   const message = {
     ...target,
@@ -120,6 +133,13 @@ export async function deliverSend(
   const accepted = sent ?? (await request("threads/send", message));
   attempt.acceptedRun = { runId: accepted.runId, taskId: accepted.taskId };
   return accepted.seq;
+}
+
+let restoreThread: typeof restoreThreadForSend | undefined;
+
+/** Sends a chat's kept context back before its first message after moving to the phone. */
+export function setThreadRestore(restore: typeof restoreThreadForSend) {
+  restoreThread = restore;
 }
 
 export type OutboxScope = Pick<SendAttempt, "apiBase" | "spaceId" | "userId" | "cacheSession">;
@@ -405,6 +425,7 @@ export function sendWaitingMessages(force = false): Promise<void> {
             attempt,
             request,
             config.foregroundCalendarDeviceKey,
+            restoreThread,
           );
           // The retry under the new session gets the same seq back for the same nonce.
           if (stale()) {

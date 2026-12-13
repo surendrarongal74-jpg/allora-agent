@@ -1,0 +1,27 @@
+# The dev tools MCP server (infra/devtools) beside the stack. Layer it like the FreeLLMAPI file:
+#   docker compose -f docker-compose.images.yml -f docker-compose.devtools.yml up -d
+# then connect "ALLORA Dev Tools" in Settings -> Plugins at http://devtools:8790/mcp.
+# Publish 8791 (APK downloads, OAuth callback) and preview ports through your reverse proxy and
+# set DEVTOOLS_PUBLIC_URL_TEMPLATE to how a browser reaches a port, such as https://{port}.example.com.
+services:
+  devtools:
+    build: ../devtools
+    restart: unless-stopped
+    environment:
+      DEVTOOLS_SECRET: ${DEVTOOLS_SECRET:?Set DEVTOOLS_SECRET in .env (openssl rand -hex 32)}
+      DEVTOOLS_PUBLIC_URL_TEMPLATE: ${DEVTOOLS_PUBLIC_URL_TEMPLATE:-http://localhost:{port}}
+    ports:
+      - "${DEVTOOLS_BIND:-127.0.0.1}:8791:8791"
+    volumes:
+      - devtools-data:/data
+    networks: [app]
+
+  api:
+    environment:
+      MCP_ALLOW_PRIVATE_ENDPOINT: "true"
+  worker:
+    environment:
+      MCP_ALLOW_PRIVATE_ENDPOINT: "true"
+
+volumes:
+  devtools-data:

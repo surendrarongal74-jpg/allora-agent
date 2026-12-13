@@ -59,6 +59,7 @@ import {
 import { useMarkdownCopy } from "./markdown-copy";
 import { useMarkdownLinkCopy, useMarkdownLinkTrust } from "./markdown-link-prompt";
 import { MarkdownTable, MarkdownTableSourceContext } from "./markdown-table";
+import { isLivePreviewFence, livePreviewUrl } from "./live-preview";
 import { isMermaidFence, mermaidSvgImage } from "./mermaid";
 import { useMermaidSvg } from "./mermaid.web";
 import { PAGE_ICON } from "./page-icon";
@@ -177,11 +178,70 @@ function MermaidDiagram({ source, fallback }: { source: string; fallback: ReactN
   );
 }
 
+/** A running site or app, live inside the reply, with a way to open it full size. */
+function LivePreview({ url }: { url: string }) {
+  const [generation, setGeneration] = useState(0);
+  const [narrow, setNarrow] = useState(false);
+  const host = new URL(url).host;
+  return (
+    <div className="rk-chat-markdown-pre-wrap">
+      <figure className="rk-chat-live-preview" data-testid="chat-live-preview">
+        <figcaption className="rk-chat-live-preview-bar">
+          <span className="rk-chat-live-preview-dot" aria-hidden="true" />
+          <span className="rk-chat-live-preview-host" title={url}>
+            {host}
+          </span>
+          <button
+            type="button"
+            className="rk-chat-live-preview-action"
+            aria-label="Phone width"
+            aria-pressed={narrow}
+            onClick={() => setNarrow((value) => !value)}
+          >
+            📱
+          </button>
+          <button
+            type="button"
+            className="rk-chat-live-preview-action"
+            aria-label="Reload preview"
+            onClick={() => setGeneration((value) => value + 1)}
+          >
+            ↻
+          </button>
+          <a
+            className="rk-chat-live-preview-action"
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open preview in a new tab"
+          >
+            ↗
+          </a>
+        </figcaption>
+        <iframe
+          key={generation}
+          src={url}
+          title={`Preview of ${host}`}
+          className={narrow ? "rk-chat-live-preview-frame rk-narrow" : "rk-chat-live-preview-frame"}
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
+          allow="accelerometer; gyroscope; fullscreen; clipboard-write"
+          loading="lazy"
+          referrerPolicy="no-referrer"
+        />
+      </figure>
+    </div>
+  );
+}
+
 function MarkdownPre({
   node,
   ...props
 }: React.ComponentPropsWithoutRef<"pre"> & { node?: MarkdownHast }) {
   const streamingSource = useContext(StreamingSourceContext);
+  if (isLivePreviewFence(fenceLanguage(node))) {
+    const url = livePreviewUrl(codeText(codeElement(node)));
+    if (url) return <LivePreview url={url} />;
+  }
   const diagram = mermaidFenceSource(node);
   const prose = diagram === undefined && isProseFence(fenceLanguage(node));
   const codeBlock = (

@@ -25,6 +25,12 @@ export type MermaidDiagramProps = {
 export const MermaidDiagramContext = createContext<ComponentType<MermaidDiagramProps> | null>(null);
 
 /**
+ * Draws a ```allora-preview fence: a running site or app the bot started. The app supplies the
+ * view (a WebView); without one, the fence stays a code block with its address.
+ */
+export const LivePreviewContext = createContext<ComponentType<{ url: string }> | null>(null);
+
+/**
  * The app's control for copying a code block, given the code exactly as written. Without one,
  * code blocks have no copy control.
  */

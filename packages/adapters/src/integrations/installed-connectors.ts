@@ -85,7 +85,12 @@ export function applyMcpSourcePreset(
   if (!preset) return { source, config: { ...config, preset: "custom" } };
   return {
     source: preset.url ?? source,
-    config: { ...config, preset: preset.url ? preset.id : "custom", auth: { type: "bearer" } },
+    config: {
+      ...config,
+      preset: preset.url ? preset.id : "custom",
+      // A free, open server takes no token; every other preset connects with a bearer token.
+      auth: { type: preset.noAuth ? "none" : "bearer" },
+    },
   };
 }
 
