@@ -168,7 +168,7 @@ function createStyles() {
       paddingHorizontal: 16,
       paddingVertical: 12,
       color: native.label,
-      fontSize: 16,
+      fontSize: 15,
     },
     multiline: { minHeight: 96 },
   });

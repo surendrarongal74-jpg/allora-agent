@@ -189,7 +189,7 @@ export default function GroupSettingsScreen() {
             borderRadius: 11,
             padding: 14,
             color: tokens.foreground,
-            fontSize: 16,
+            fontSize: 15,
           }}
         />
         {group ? (

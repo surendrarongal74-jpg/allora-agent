@@ -303,12 +303,12 @@ describe("thread cards", () => {
         expect(style).not.toHaveProperty("paddingVertical");
       }
       expect(styleOf(outer.firstElementChild)).toMatchObject({
-        borderRadius: 22,
+        borderRadius: 16,
         paddingHorizontal: 14,
         paddingVertical: 12,
       });
       expect(styleOf(outer.lastElementChild)).toMatchObject({
-        borderRadius: 22,
+        borderRadius: 16,
         paddingHorizontal: 14,
         paddingVertical: 12,
       });
@@ -586,11 +586,11 @@ describe("thread cards", () => {
   });
 
   it.each([
-    ["an unmarked", undefined, undefined, 15],
-    ["a text", "text" as const, undefined, 15],
-    ["a code", "code" as const, "Menlo", 14],
-    ["an unmarked approval", undefined, "Menlo", 14, "effect-1"],
-    ["a text approval", "text" as const, undefined, 15, "effect-1"],
+    ["an unmarked", undefined, undefined, 13],
+    ["a text", "text" as const, undefined, 13],
+    ["a code", "code" as const, "Menlo", 12],
+    ["an unmarked approval", undefined, "Menlo", 12, "effect-1"],
+    ["a text approval", "text" as const, undefined, 13, "effect-1"],
   ])(
     "sets %s question detail in its font",
     (_, detailFormat, fontFamily, fontSize, effectId?: string) => {

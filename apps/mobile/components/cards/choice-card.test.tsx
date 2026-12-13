@@ -156,7 +156,7 @@ describe("ChoiceCard", () => {
       JSON.parse(view.querySelector<HTMLElement>(selector)?.dataset.style ?? "{}");
 
     expect(style('[role="header"]')).toMatchObject({
-      fontSize: 17,
+      fontSize: 15,
       lineHeight: 22,
       fontWeight: "500",
     });
@@ -164,8 +164,8 @@ describe("ChoiceCard", () => {
       (span) => span.textContent === "Pick one to start.",
     );
     expect(JSON.parse(subtitle?.dataset.style ?? "{}")).toMatchObject({
-      fontSize: 15,
-      lineHeight: 19,
+      fontSize: 13,
+      lineHeight: 18,
     });
   });
 

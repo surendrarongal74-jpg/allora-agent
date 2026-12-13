@@ -139,6 +139,7 @@ vi.mock("expo-apple-authentication", () => ({
   AppleAuthenticationButtonStyle: { WHITE: 0, WHITE_OUTLINE: 1, BLACK: 2 },
 }));
 vi.mock("../../components/ui/glass-backdrop", () => ({ GlassBackdrop: () => null }));
+vi.mock("../../components/bots/logo-avatar", () => ({ LogoAvatar: () => null }));
 vi.mock("../../components/native/glass-surface", () => ({
   GlassSurface: ({ children }: { children?: unknown }) => children,
 }));

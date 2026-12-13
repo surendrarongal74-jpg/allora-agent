@@ -269,7 +269,7 @@ function createStyles() {
       backgroundColor: native.fill,
       borderRadius: 11,
       padding: 14,
-      fontSize: 16,
+      fontSize: 15,
       minHeight: 140,
       textAlignVertical: "top",
     },
@@ -281,7 +281,7 @@ function createStyles() {
       borderRadius: 8,
       backgroundColor: native.fill,
       textAlign: "right",
-      fontSize: 16,
+      fontSize: 15,
     },
   });
 }

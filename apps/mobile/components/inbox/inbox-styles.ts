@@ -3,7 +3,8 @@ import { StyleSheet } from "react-native";
 import { mobileTokens } from "../../lib/appearance/appearance";
 import { native } from "../../lib/native/native";
 
-export const INBOX_ROW = { padding: 16, gap: 12, avatarSize: 62 };
+// The web sidebar roster row, sized up a step for touch: 40pt avatars (web 38px), 12pt gap.
+export const INBOX_ROW = { padding: 16, gap: 12, avatarSize: 40 };
 export const COMPACT_INBOX_ROW = { padding: 12, gap: 10 };
 // Drops the Android create menu below the header pill; the trigger's negative margin keeps the layout.
 export const CREATE_MENU_GAP = 6;
@@ -11,9 +12,10 @@ export const CREATE_MENU_GAP = 6;
 export function createInboxStyles() {
   const tokens = mobileTokens();
   return StyleSheet.create({
+    // The web sidebar's surface, which is what the phone-sized web app shows as its chat list.
     screen: {
       flex: 1,
-      backgroundColor: native.page,
+      backgroundColor: tokens.sidebar,
     },
     centered: {
       alignItems: "center",
@@ -97,7 +99,7 @@ export function createInboxStyles() {
     },
     empty: {
       color: native.secondaryLabel,
-      fontSize: 16,
+      ...typeScale.body,
       paddingHorizontal: 20,
       paddingTop: 28,
     },
@@ -110,14 +112,15 @@ export function createInboxStyles() {
       flexDirection: "row",
       alignItems: "center",
       paddingHorizontal: INBOX_ROW.padding,
-      paddingVertical: 10,
+      paddingVertical: 8,
       gap: INBOX_ROW.gap,
     },
+    // The web roster's selected row: an inset rounded-lg on the sidebar accent.
     rowSelected: {
-      marginHorizontal: 12,
-      paddingHorizontal: 4,
-      borderRadius: 12,
-      backgroundColor: native.fillPressed,
+      marginHorizontal: 8,
+      paddingHorizontal: 8,
+      borderRadius: 8,
+      backgroundColor: tokens.sidebarAccent,
     },
     pinnedTiles: {
       flexDirection: "row",
@@ -180,8 +183,7 @@ export function createInboxStyles() {
       flexShrink: 0,
       maxWidth: "100%",
       color: native.label,
-      fontSize: 16,
-      lineHeight: 21,
+      ...typeScale.body,
       writingDirection: "auto",
     },
     time: {
@@ -281,7 +283,7 @@ export function createInboxStyles() {
     },
     groupAvatarLabel: {
       color: native.secondaryLabel,
-      fontSize: 16,
+      fontSize: 15,
       fontWeight: "600",
     },
   });

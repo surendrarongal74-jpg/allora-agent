@@ -610,7 +610,7 @@ function createStyles() {
     content: { padding: 16, gap: 16 },
     actions: { flexDirection: "row", alignItems: "center", gap: 8 },
     code: { color: native.label, paddingHorizontal: 16, paddingVertical: 12 },
-    link: { color: mobileTokens().link, fontSize: 16, fontWeight: "500" },
+    link: { color: mobileTokens().link, fontSize: 15, fontWeight: "500" },
     disabled: { opacity: 0.45 },
     menuButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
     error: { color: mobileTokens().destructive, padding: 12 },

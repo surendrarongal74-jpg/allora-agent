@@ -774,7 +774,7 @@ export function ThreadComposer({
                     top: 11,
                     start: 0,
                     end: 0,
-                    fontSize: 17,
+                    fontSize: 15,
                     lineHeight: 22,
                     color: tokens.faintForeground,
                   }}
@@ -863,7 +863,7 @@ export function ThreadComposer({
                 blurOnSubmit={false}
                 style={{
                   color: tokens.foreground,
-                  fontSize: 17,
+                  fontSize: 15,
                   lineHeight: 22,
                   padding: 0,
                   // Native text and lineHeight scale with Dynamic Type; the viewport must too.

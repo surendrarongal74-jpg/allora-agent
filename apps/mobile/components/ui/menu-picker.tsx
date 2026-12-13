@@ -201,13 +201,13 @@ function createStyles() {
     },
     label: {
       color: native.label,
-      fontSize: 16,
+      fontSize: 15,
     },
     value: {
       flex: 1,
       color: native.secondaryLabel,
       textAlign: "right",
-      fontSize: 16,
+      fontSize: 15,
     },
     pressed: {
       backgroundColor: native.fillPressed,

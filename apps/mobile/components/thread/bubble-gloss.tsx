@@ -1,24 +1,9 @@
-import { View } from "react-native";
 import { BUBBLE_RADIUS } from "../../lib/appearance/glass";
 
 /**
- * The glossy highlight across the top of your own bubble. Faint enough (8% white) that white
- * text over it stays above 4.5:1 on the brand orange.
+ * Your own bubble is a flat `chat-user` fill, as on the web, so it draws no gloss. Kept as a
+ * no-op so callers need no change.
  */
-export function BubbleGloss({ radius = BUBBLE_RADIUS }: { radius?: number }) {
-  return (
-    <View
-      pointerEvents="none"
-      style={{
-        position: "absolute",
-        top: 0,
-        left: 0,
-        right: 0,
-        height: "50%",
-        borderTopLeftRadius: radius,
-        borderTopRightRadius: radius,
-        backgroundColor: "rgba(255, 255, 255, 0.08)",
-      }}
-    />
-  );
+export function BubbleGloss(_props: { radius?: number } = { radius: BUBBLE_RADIUS }) {
+  return null;
 }

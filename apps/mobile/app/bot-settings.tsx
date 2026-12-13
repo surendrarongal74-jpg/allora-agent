@@ -827,5 +827,5 @@ const NO_MODELS: MobileModel[] = [];
 const NO_CREDENTIALS: MobileModelCredential[] = [];
 
 const styles = StyleSheet.create({
-  voiceError: { flexShrink: 1, fontSize: 17 },
+  voiceError: { flexShrink: 1, fontSize: 15 },
 });

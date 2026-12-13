@@ -112,7 +112,7 @@ export function createModelsStyles() {
       paddingHorizontal: 14,
       paddingVertical: 10,
       marginTop: 4,
-      fontSize: 16,
+      fontSize: 15,
     },
     error: {
       color: tokens.destructive,

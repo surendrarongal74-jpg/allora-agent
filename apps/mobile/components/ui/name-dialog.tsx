@@ -182,7 +182,7 @@ function createStyles() {
     },
     fieldError: { borderColor: tokens.destructive },
     label: { fontSize: 12, color: tokens.mutedForeground },
-    input: { minHeight: 40, fontSize: 16, color: tokens.foreground, paddingVertical: 8 },
+    input: { minHeight: 40, fontSize: 15, color: tokens.foreground, paddingVertical: 8 },
     error: { fontSize: 12, color: tokens.destructive },
     actions: { flexDirection: "row", justifyContent: "flex-end", gap: 8 },
     action: { minHeight: 48, justifyContent: "center", paddingHorizontal: 12 },

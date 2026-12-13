@@ -71,10 +71,10 @@ describe("text, fills and separators", () => {
     expect(native.separator).toBe("token-border");
   });
 
-  it("falls back to faint text for tertiary labels and the muted fill for quiet chips", () => {
+  it("uses the web palette, not iOS system colours, for labels and quiet chips", () => {
     expect(native.secondaryLabel).toBe("token-secondary");
     expect(native.tertiaryLabel).toBe("token-faint");
-    expect(native.quietFill).toBe("platform:quaternarySystemFill");
+    expect(native.quietFill).toBe("token-muted");
 
     appearance.preference = "light";
     expect(native.secondaryLabel).toBe("token-secondary");

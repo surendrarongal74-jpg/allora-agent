@@ -474,7 +474,7 @@ export default function Computer() {
     >
       {canRetry && computer?.state !== "running" ? (
         <View style={{ gap: 8, marginBottom: 16 }}>
-          <Text style={{ color: tokens.destructive, fontSize: 17, fontWeight: "600" }}>
+          <Text style={{ color: tokens.destructive, fontSize: 15, fontWeight: "600" }}>
             {t`Couldn't start the computer`}
           </Text>
           <Text style={{ color: tokens.mutedForeground }}>

@@ -252,7 +252,7 @@ function RoutineView({
           selectable
           style={{
             color: tokens.foreground,
-            fontSize: 17,
+            fontSize: 15,
             lineHeight: 24,
             borderRadius: 16,
             borderCurve: "continuous",

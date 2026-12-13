@@ -428,7 +428,7 @@ function createBotOrganizeStyles() {
     actionLabel: {
       flex: 1,
       color: native.label,
-      fontSize: 16,
+      fontSize: 15,
     },
     sectionLabel: {
       color: native.secondaryLabel,
@@ -470,7 +470,7 @@ function createBotOrganizeStyles() {
       backgroundColor: native.fill,
       color: native.label,
       paddingHorizontal: 12,
-      fontSize: 16,
+      fontSize: 15,
     },
     destructive: { color: tokens.destructive },
     error: {

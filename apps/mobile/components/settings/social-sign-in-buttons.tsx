@@ -190,7 +190,7 @@ function Choice({
         }}
       >
         {mark}
-        <Text numberOfLines={1} style={{ color: style.color, fontSize: 16, fontWeight: "600" }}>
+        <Text numberOfLines={1} style={{ color: style.color, fontSize: 15, fontWeight: "600" }}>
           {label}
         </Text>
       </GlassSurface>

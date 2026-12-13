@@ -121,7 +121,7 @@ function createStyles() {
     byline: { flexDirection: "row", alignItems: "baseline", flexWrap: "wrap", gap: 8 },
     time: { color: native.secondaryLabel, fontVariant: ["tabular-nums"] },
     speaker: { color: native.label, fontWeight: "600" },
-    body: { color: native.label, fontSize: 16, lineHeight: 23 },
+    body: { color: native.label, fontSize: 15, lineHeight: 23 },
     error: { color: mobileTokens().destructive },
   });
 }

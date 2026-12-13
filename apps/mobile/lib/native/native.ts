@@ -1,7 +1,6 @@
 import { tokensForAppearance } from "@rakazo/ui-tokens";
 import { useMemo, useSyncExternalStore } from "react";
 import type { ColorValue } from "react-native";
-import { Platform, PlatformColor } from "react-native";
 import type { ResolvedAppearance } from "../appearance/appearance";
 import {
   getCachedAppearancePreference,
@@ -12,11 +11,11 @@ import {
 import { translucentColor } from "../appearance/color";
 import { withGlass } from "../appearance/glass";
 
-function systemColor(iosName: string, fallback: string): ColorValue {
-  // PlatformColor follows the OS scheme, not an explicit app Light/Dark choice.
-  if (Platform.OS === "ios" && getCachedAppearancePreference() === "system") {
-    return PlatformColor(iosName);
-  }
+/**
+ * Native chrome reads the ALLORA web palette on every platform, so the app looks the same as
+ * the web app. The iOS system color name is kept for reference only.
+ */
+function systemColor(_iosName: string, fallback: string): ColorValue {
   return fallback;
 }
 

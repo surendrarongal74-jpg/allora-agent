@@ -149,11 +149,11 @@ export default function ThreadRoute() {
         <ActivityIndicator color={tokens.foreground} />
       ) : (
         <View style={{ alignItems: "center", gap: 12 }}>
-          <Text style={{ color: tokens.foreground, fontSize: 16 }}>
+          <Text style={{ color: tokens.foreground, fontSize: 15 }}>
             {t`Could not switch spaces`}
           </Text>
           <Pressable accessibilityRole="button" onPress={() => router.replace("/")}>
-            <Text style={{ color: tokens.foreground, fontSize: 16 }}>{t`Return to inbox`}</Text>
+            <Text style={{ color: tokens.foreground, fontSize: 15 }}>{t`Return to inbox`}</Text>
           </Pressable>
         </View>
       )}

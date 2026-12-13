@@ -64,7 +64,7 @@ export function BotMemberPicker({
               borderRadius: 11,
               padding: 10,
               color: tokens.foreground,
-              fontSize: 16,
+              fontSize: 15,
             }}
           />
           <Text style={{ color: tokens.mutedForeground, fontSize: 14, marginTop: 8 }}>
@@ -129,5 +129,5 @@ const styles = StyleSheet.create({
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   row: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12 },
   identity: { flex: 1, flexDirection: "row", alignItems: "center", gap: 12 },
-  name: { flex: 1, fontSize: 16 },
+  name: { flex: 1, fontSize: 15 },
 });

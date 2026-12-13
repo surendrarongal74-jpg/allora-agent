@@ -211,7 +211,7 @@ describe("settings group", () => {
     expect(view.innerHTML).toBe("");
   });
 
-  it("sets the group label, row detail and footer at 14pt on an 18pt line", () => {
+  it("sets the group label like the web settings title, and row detail and footer as captions", () => {
     const view = render(
       <SettingsGroup label="Appearance" footer="Applies on this device.">
         <SettingsRow title="Language" detail="Follows the system" />
@@ -224,10 +224,11 @@ describe("settings group", () => {
       return Object.assign({}, ...[JSON.parse(span?.dataset.style ?? "null")].flat());
     };
 
-    for (const content of ["Appearance", "Follows the system", "Applies on this device."]) {
-      expect(textStyle(content)).toMatchObject({ fontSize: 14, lineHeight: 18 });
+    expect(textStyle("Appearance")).toMatchObject({ fontSize: 14, lineHeight: 20, fontWeight: "500" });
+    for (const content of ["Follows the system", "Applies on this device."]) {
+      expect(textStyle(content)).toMatchObject({ fontSize: 12, lineHeight: 16 });
     }
-    expect(textStyle("Language")).toMatchObject({ fontSize: 17 });
+    expect(textStyle("Language")).toMatchObject({ fontSize: 15, lineHeight: 22 });
   });
 
   it("announces the group label as a header", () => {

@@ -96,6 +96,6 @@ function createStyles() {
       backgroundColor: native.groupedPage,
     },
     empty: { alignItems: "center", gap: 8 },
-    message: { color: native.secondaryLabel, fontSize: 17, textAlign: "center" },
+    message: { color: native.secondaryLabel, fontSize: 15, textAlign: "center" },
   });
 }

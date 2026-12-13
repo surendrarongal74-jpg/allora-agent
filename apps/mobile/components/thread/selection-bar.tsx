@@ -42,7 +42,7 @@ export function SelectionBar({
         onPress={onCancel}
         style={{ minHeight: 44, justifyContent: "center" }}
       >
-        <Text style={{ color: tokens.foreground, fontSize: 17 }}>{t`Cancel`}</Text>
+        <Text style={{ color: tokens.foreground, fontSize: 15 }}>{t`Cancel`}</Text>
       </Pressable>
       <View style={{ flexShrink: 1 }}>
         <Text numberOfLines={1} style={{ color: tokens.mutedForeground, fontSize: 15 }}>
@@ -58,7 +58,7 @@ export function SelectionBar({
         onPress={onCopy}
         style={{ minHeight: 44, justifyContent: "center", opacity: count === 0 ? 0.4 : 1 }}
       >
-        <Text style={{ color: tokens.foreground, fontSize: 17, fontWeight: "600" }}>{t`Copy`}</Text>
+        <Text style={{ color: tokens.foreground, fontSize: 15, fontWeight: "600" }}>{t`Copy`}</Text>
       </Pressable>
     </GlassSurface>
   );

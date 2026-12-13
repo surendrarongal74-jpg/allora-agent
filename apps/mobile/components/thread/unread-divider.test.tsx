@@ -68,7 +68,7 @@ describe("UnreadDivider", () => {
       color: "unread-blue",
       textTransform: "uppercase",
       fontWeight: "600",
-      fontSize: 12,
+      fontSize: 11,
       lineHeight: 16,
       letterSpacing: 0.5,
     });

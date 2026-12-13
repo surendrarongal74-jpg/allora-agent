@@ -46,7 +46,7 @@ export function BotChipPicker({
           backgroundColor: native.fill,
         }}
       >
-        <Text style={{ color: tokens.mutedForeground, fontSize: 16 }}>{t`To:`}</Text>
+        <Text style={{ color: tokens.mutedForeground, fontSize: 15 }}>{t`To:`}</Text>
         {selected.map((id) => {
           const bot = bots.find((item) => item.id === id);
           return bot ? (
@@ -94,7 +94,7 @@ export function BotChipPicker({
             minWidth: 100,
             minHeight: 32,
             color: tokens.foreground,
-            fontSize: 16,
+            fontSize: 15,
             padding: 0,
           }}
         />
@@ -130,7 +130,7 @@ export function BotChipPicker({
               size={36}
               status={bot.status}
             />
-            <Text style={{ color: tokens.foreground, fontSize: 16, flex: 1 }}>{bot.name}</Text>
+            <Text style={{ color: tokens.foreground, fontSize: 15, flex: 1 }}>{bot.name}</Text>
           </Pressable>
         ))}
       </View>

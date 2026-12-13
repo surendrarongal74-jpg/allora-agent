@@ -190,7 +190,7 @@ export default function ServerScreen() {
               borderRadius: 13,
               padding: 16,
               color: tokens.foreground,
-              fontSize: 16,
+              fontSize: 15,
             }}
             textContentType="URL"
             value={draft}

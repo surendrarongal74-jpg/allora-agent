@@ -239,51 +239,56 @@ export function SettingsSwitch({
 function createSettingsStyles() {
   const tokens = mobileTokens();
   return StyleSheet.create({
-    group: { gap: 7 },
+    group: { gap: 8 },
+    // The web settings group title: body text, medium, in the ink colour.
     groupLabel: {
-      color: native.secondaryLabel,
-      ...typeScale.caption,
-      paddingStart: 16,
+      color: native.label,
+      fontSize: 14,
+      lineHeight: 20,
+      fontWeight: "500",
+      paddingStart: 4,
     },
     footer: {
       color: native.secondaryLabel,
       ...typeScale.caption,
       paddingHorizontal: 16,
     },
+    // The web's bordered settings surface: rounded-xl, a 1px border, the page showing through.
     card: {
-      borderRadius: 16,
+      borderRadius: 12,
       borderCurve: "continuous",
       overflow: "hidden",
-      backgroundColor: native.groupedCell,
+      borderWidth: 1,
+      borderColor: tokens.border,
+      backgroundColor: native.groupedPage,
     },
     separator: {
       // iOS draws sheets scaled down slightly, which makes a one-pixel line fall between
       // pixels and vanish at some offsets. Two pixels always leave at least one visible.
-      height: StyleSheet.hairlineWidth * 2,
-      marginStart: 16,
+      height: Math.max(StyleSheet.hairlineWidth * 2, 1),
       backgroundColor: native.separator,
     },
     row: {
-      minHeight: 52,
+      minHeight: 48,
       paddingHorizontal: 16,
       paddingVertical: 12,
       flexDirection: "row",
       alignItems: "center",
       gap: 12,
     },
-    compactLabel: { paddingStart: 12 },
-    labelRow: { flexDirection: "row", alignItems: "center", gap: 6, paddingStart: 16 },
+    compactLabel: { paddingStart: 4 },
+    labelRow: { flexDirection: "row", alignItems: "center", gap: 6, paddingStart: 4 },
     labelBeside: { color: native.secondaryLabel, ...typeScale.caption },
-    compactSeparator: { marginStart: 12 },
+    compactSeparator: {},
     compactRow: { paddingHorizontal: 12, gap: 8 },
     titleColumn: { flex: 1, flexShrink: 1, gap: 2 },
     stackedSwitch: { alignSelf: "flex-start", marginTop: 6 },
-    title: { color: native.label, fontSize: 17 },
-    prominent: { fontSize: 20, fontWeight: "600" },
+    title: { color: native.label, ...typeScale.body },
+    prominent: { ...typeScale.headline },
     detail: { color: native.secondaryLabel, ...typeScale.caption },
     destructive: { color: tokens.destructive },
     tinted: { color: tokens.link },
-    value: { flexShrink: 1, color: native.secondaryLabel, fontSize: 17 },
+    value: { flexShrink: 1, color: native.secondaryLabel, ...typeScale.body },
     // A long value truncates instead of pushing the title out of the row.
     inlineValue: { maxWidth: "60%" },
     pressed: { backgroundColor: native.fillPressed },

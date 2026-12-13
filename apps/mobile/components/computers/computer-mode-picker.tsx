@@ -31,7 +31,7 @@ export function ComputerModePicker({
           style={
             plain
               ? { color: tokens.mutedForeground, fontSize: 14 }
-              : { color: tokens.foreground, marginBottom: 12, fontSize: 16, fontWeight: "600" }
+              : { color: tokens.foreground, marginBottom: 12, fontSize: 15, fontWeight: "600" }
           }
         >
           {t`Computer`}

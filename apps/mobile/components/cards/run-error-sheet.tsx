@@ -68,7 +68,7 @@ export function RunErrorSheet({
   if (!error) return null;
   const diagnostic = runErrorDiagnostic(error, dateLocale);
   const whatHappened = runErrorWhatHappened(error);
-  const textStyle = { color: tokens.foreground, fontSize: 16, lineHeight: 24 };
+  const textStyle = { color: tokens.foreground, fontSize: 15, lineHeight: 24 };
   return (
     <RunErrorSheetContainer onClose={onClose} expanded={technical} label={summary ?? error.summary}>
       <View
@@ -105,7 +105,7 @@ export function RunErrorSheet({
               style={{
                 flex: 1,
                 color: tokens.foreground,
-                fontSize: 17,
+                fontSize: 15,
                 lineHeight: 22,
                 fontWeight: "600",
               }}

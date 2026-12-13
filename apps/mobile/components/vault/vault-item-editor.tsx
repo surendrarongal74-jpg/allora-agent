@@ -669,7 +669,7 @@ function createStyles() {
     group: { backgroundColor: tokens.muted, borderRadius: 13, overflow: "hidden" },
     row: { paddingHorizontal: 16, paddingTop: 10, paddingBottom: 8, gap: 2 },
     label: { color: tokens.mutedForeground, fontSize: 13 },
-    input: { color: tokens.foreground, fontSize: 17, paddingVertical: 4, minHeight: 28 },
+    input: { color: tokens.foreground, fontSize: 15, paddingVertical: 4, minHeight: 28 },
     brand: {
       position: "absolute",
       right: 16,

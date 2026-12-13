@@ -191,7 +191,7 @@ function createStyles() {
     input: { flex: 1, minWidth: 0, paddingVertical: 16, color: tokens.foreground },
     remove: { minWidth: 44, minHeight: 44, marginRight: -8 },
     reveal: { marginRight: -4, alignSelf: "center" },
-    switchLabel: { flex: 1, color: tokens.foreground, fontSize: 17 },
+    switchLabel: { flex: 1, color: tokens.foreground, fontSize: 15 },
     placeholder: { color: tokens.faintForeground },
   });
 }

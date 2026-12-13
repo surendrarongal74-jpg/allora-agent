@@ -33,7 +33,7 @@ function createStyles() {
       borderRadius: 10,
       padding: 12,
       marginBottom: 16,
-      fontSize: 17,
+      fontSize: 15,
     },
   });
 }

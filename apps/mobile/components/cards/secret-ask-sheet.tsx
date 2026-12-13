@@ -199,7 +199,7 @@ function createStyles() {
     replaced: { color: tokens.mutedForeground, fontSize: 13, marginTop: -8, marginBottom: 8 },
     group: { backgroundColor: tokens.muted, borderRadius: 13, overflow: "hidden" },
     row: { flexDirection: "row", alignItems: "center", minHeight: 52, paddingHorizontal: 16 },
-    switchLabel: { flex: 1, color: tokens.foreground, fontSize: 17 },
+    switchLabel: { flex: 1, color: tokens.foreground, fontSize: 15 },
     error: { color: tokens.destructive, fontSize: 13 },
   });
 }

@@ -85,7 +85,7 @@ function createStyles() {
     title: {
       marginTop: 4,
       color: native.label,
-      fontSize: 17,
+      fontSize: 15,
       fontWeight: "600",
       textAlign: "center",
     },

@@ -158,7 +158,7 @@ function createStyles() {
       color: native.label,
       paddingHorizontal: 14,
       paddingVertical: 12,
-      fontSize: 16,
+      fontSize: 15,
     },
     error: { color: tokens.destructive, fontSize: 14 },
   });

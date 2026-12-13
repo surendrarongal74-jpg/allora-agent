@@ -147,7 +147,7 @@ function createStyles() {
       gap: 8,
       backgroundColor: native.groupedPage,
     },
-    message: { color: native.secondaryLabel, fontSize: 17, textAlign: "center" },
+    message: { color: native.secondaryLabel, fontSize: 15, textAlign: "center" },
     // The button aligns itself to the start by default.
     centered: { alignSelf: "center" },
   });

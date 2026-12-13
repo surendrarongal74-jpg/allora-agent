@@ -1,6 +1,6 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { signInProviders } from "@rakazo/contracts";
+import { BOT_COLOR_LIST, signInProviders } from "@rakazo/contracts";
 import {
   credentialIssue,
   MAX_PASSWORD_LENGTH,
@@ -25,6 +25,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
+import { LogoAvatar } from "../components/bots/logo-avatar";
 import { NativeActionButton } from "../components/native/native-action-button";
 import { SocialSignInButtons } from "../components/settings/social-sign-in-buttons";
 import { GlassBackdrop } from "../components/ui/glass-backdrop";
@@ -51,6 +52,10 @@ import { FORM_COLUMN_WIDTH } from "../lib/layout/adaptive-layout";
 import { useMobileTokens } from "../lib/native/native";
 import { queryClient, rpcQuery } from "../lib/query/query";
 import { confirmUnsentSendLoss } from "../lib/thread/send/unsent-send-warning";
+
+// The web sign-in mascot wears the orange bot colour.
+const SIGN_IN_MASCOT_COLOR =
+  BOT_COLOR_LIST.find((color) => color.id === "orange")?.hex ?? "#FF781C";
 
 const CODE_LENGTH = 6;
 
@@ -347,11 +352,22 @@ export default function SignIn() {
                     </Text>
                   </Pressable>
                 ) : null}
+                {/* The ALLORA mascot above the title, as the web sign-in draws it. */}
+                <View style={{ alignItems: "center", marginBottom: presented ? 20 : 28 }}>
+                  <LogoAvatar
+                    color={SIGN_IN_MASCOT_COLOR}
+                    size={74}
+                    activity="idle"
+                    motion="static"
+                  />
+                </View>
                 <Text
                   accessibilityRole="header"
                   style={{
                     color: tokens.foreground,
                     fontSize: 32,
+                    lineHeight: 40,
+                    letterSpacing: -0.64,
                     fontWeight: "500",
                     textAlign: "center",
                   }}

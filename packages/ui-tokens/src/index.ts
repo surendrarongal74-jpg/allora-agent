@@ -282,24 +282,27 @@ export const RADIUS = "0.75rem";
 export const fontWeight = { regular: "400", medium: "500", semibold: "600" } as const;
 
 /**
- * Native text styles on the system font, in points: iOS body text is 17/22. Titles use the
- * font's own line spacing, written out so they don't inherit a smaller body line height.
+ * Native text styles, in points, matched to the web type scale in packages/ui-web/src/styles.css
+ * so the app reads like the web app: chat and body text is the web's body-lg (15/22), secondary
+ * text body-sm (13/18), captions its label (12/16), footnotes its caption (11/16), and titles
+ * heading2 (22/28) and heading3 (17/24).
  */
 export const typeScale = {
-  title: { fontSize: 22, lineHeight: 26, fontWeight: fontWeight.semibold },
-  headline: { fontSize: 19, lineHeight: 23, fontWeight: fontWeight.semibold },
-  cardTitle: { fontSize: 17, lineHeight: 22, fontWeight: fontWeight.medium },
-  body: { fontSize: 17, lineHeight: 22 },
-  secondary: { fontSize: 15, lineHeight: 19 },
-  caption: { fontSize: 14, lineHeight: 18 },
-  footnote: { fontSize: 12, lineHeight: 16 },
+  title: { fontSize: 22, lineHeight: 28, fontWeight: fontWeight.semibold },
+  headline: { fontSize: 17, lineHeight: 24, fontWeight: fontWeight.semibold },
+  cardTitle: { fontSize: 15, lineHeight: 22, fontWeight: fontWeight.medium },
+  body: { fontSize: 15, lineHeight: 22 },
+  secondary: { fontSize: 13, lineHeight: 18 },
+  caption: { fontSize: 12, lineHeight: 16 },
+  footnote: { fontSize: 11, lineHeight: 16 },
 } as const;
 
 /**
- * Text grows with the iOS text size until body text reaches 23pt, the xxxLarge size. Larger
- * accessibility sizes keep that size, so message bubbles, rows and cards keep their layout.
+ * Text grows with the system text size until it is about a third larger (the iOS xxxLarge
+ * ratio, 23/17). Larger accessibility sizes keep that size, so bubbles, rows and cards keep
+ * their layout.
  */
-export const MAX_FONT_SCALE = 23 / typeScale.body.fontSize;
+export const MAX_FONT_SCALE = 23 / 17;
 
 /**
  * The rising bars on the page icon, the same in both themes. The folded icon was measured from

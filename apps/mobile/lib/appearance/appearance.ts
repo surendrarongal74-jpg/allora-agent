@@ -8,7 +8,7 @@ import {
 import * as SecureStore from "expo-secure-store";
 import type { ColorSchemeName } from "react-native";
 import { Appearance } from "react-native";
-import { withGlass } from "./glass";
+import { registerAppearanceResolver, withGlass } from "./glass";
 
 export type { AppearancePreference, ResolvedAppearance };
 
@@ -94,6 +94,8 @@ async function persistAppearancePreference(
 function applyNativeColorScheme(preference: AppearancePreference) {
   Appearance.setColorScheme(preference === "system" ? "unspecified" : preference);
 }
+
+registerAppearanceResolver(() => resolveMobileAppearance());
 
 Appearance.addChangeListener(() => {
   if (getCachedAppearancePreference() === "system") notify();

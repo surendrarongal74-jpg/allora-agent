@@ -160,7 +160,7 @@ export function MessageMenuHost() {
                     })}
                   >
                     <Ionicons name={item.icon} size={20} color={tokens.foreground} />
-                    <Text style={{ color: tokens.foreground, fontSize: 16 }}>{item.text}</Text>
+                    <Text style={{ color: tokens.foreground, fontSize: 15 }}>{item.text}</Text>
                   </Pressable>
                 ))}
               </View>

@@ -638,7 +638,7 @@ function createStyles() {
     note: { color: native.secondaryLabel, fontSize: 14 },
     empty: { color: native.secondaryLabel, fontSize: 15, textAlign: "center", paddingVertical: 24 },
     add: { flexDirection: "row", alignItems: "center", gap: 8, alignSelf: "flex-end", padding: 8 },
-    addLabel: { color: native.label, fontSize: 17 },
+    addLabel: { color: native.label, fontSize: 15 },
     tile: {
       width: 32,
       height: 32,

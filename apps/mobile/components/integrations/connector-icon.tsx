@@ -118,6 +118,6 @@ function createStyles() {
       justifyContent: "center",
       overflow: "hidden",
     },
-    letter: { color: native.label, fontSize: 16, fontWeight: "600" },
+    letter: { color: native.label, fontSize: 15, fontWeight: "600" },
   });
 }

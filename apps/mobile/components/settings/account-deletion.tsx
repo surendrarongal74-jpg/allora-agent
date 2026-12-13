@@ -293,7 +293,7 @@ function createStyles() {
     },
     dialogTitle: {
       color: native.label,
-      fontSize: 17,
+      fontSize: 15,
       fontWeight: "600",
     },
     dialogBody: {
@@ -307,7 +307,7 @@ function createStyles() {
       backgroundColor: native.fill,
       color: native.label,
       paddingHorizontal: 14,
-      fontSize: 16,
+      fontSize: 15,
     },
     dialogError: {
       color: tokens.destructive,

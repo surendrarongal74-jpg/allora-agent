@@ -72,7 +72,7 @@ export function createIntegrationsStyles() {
       alignItems: "center",
       justifyContent: "space-between",
     },
-    sectionTitle: { color: native.label, fontSize: 16, fontWeight: "600" },
+    sectionTitle: { color: native.label, fontSize: 15, fontWeight: "600" },
     accountActions: {
       flexDirection: "row",
       flexWrap: "wrap",

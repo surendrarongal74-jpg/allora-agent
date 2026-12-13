@@ -40,11 +40,10 @@ export function createThreadHeaderStyles() {
       justifyContent: "center",
     },
     composerFill: {
-      borderWidth: StyleSheet.hairlineWidth,
-      borderColor: tokens.glassStroke,
+      // The web composer bar: a 1px border round a card fill (dark) or the page (light).
+      borderWidth: 1,
+      borderColor: tokens.border,
       backgroundColor: tokens.glassFill,
-      // The composer floats as a curved glass pill above the thread.
-      ...shadow,
     },
   });
 }

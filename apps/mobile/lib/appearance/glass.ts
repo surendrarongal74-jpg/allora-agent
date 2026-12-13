@@ -1,90 +1,94 @@
 import type { ColorTokens, ResolvedAppearance } from "@rakazo/ui-tokens";
+import { webTokensForAppearance } from "@rakazo/ui-tokens";
 import { Platform } from "react-native";
 
 /**
- * The mobile glass theme: frosted, translucent surfaces over a warm gradient.
- * Text keeps WCAG AA contrast: dark ink on light glass, white on the deep brand orange.
+ * The mobile surface theme, matched to the ALLORA web app: the same neutral palette the web
+ * reads from tokens.css (near-black #0A0A0A by night, white by day), flat filled surfaces,
+ * hairline borders and soft "floating" controls. The module keeps its glass-era names so every
+ * caller keeps working; the values are the web ones.
  */
-const lightGlass = {
-  background: "#FFF3E6",
-  card: "rgba(255, 255, 255, 0.55)",
-  muted: "rgba(255, 255, 255, 0.62)",
-  glassFill: "rgba(255, 250, 244, 0.6)",
-  glassStroke: "rgba(255, 255, 255, 0.85)",
-  border: "rgba(120, 60, 20, 0.12)",
-  chatUser: "rgba(184, 58, 10, 0.95)",
-  chatUserForeground: "#FFFFFF",
-} as const satisfies Partial<ColorTokens>;
+function webSurfaces(appearance: ResolvedAppearance): Partial<ColorTokens> {
+  const web = webTokensForAppearance(appearance);
+  return {
+    // The web's floating controls are tinted with the card colour in dark and the page in light
+    // (`--glass-tint` in packages/ui-web/src/styles.css).
+    glassFill: appearance === "dark" ? web.card : web.background,
+    glassStroke: web.border,
+  };
+}
 
-const darkGlass = {
-  background: "#17110D",
-  card: "rgba(255, 240, 225, 0.08)",
-  muted: "rgba(255, 240, 225, 0.1)",
-  glassFill: "rgba(44, 32, 25, 0.62)",
-  glassStroke: "rgba(255, 255, 255, 0.16)",
-  border: "rgba(255, 255, 255, 0.09)",
-  chatUser: "rgba(184, 58, 10, 0.94)",
-  chatUserForeground: "#FFFFFF",
-} as const satisfies Partial<ColorTokens>;
-
+/** Web palette for the appearance, with the slots mobile alone reads filled from the web ones. */
 export function withGlass(tokens: ColorTokens, appearance: ResolvedAppearance): ColorTokens {
-  return { ...tokens, ...(appearance === "dark" ? darkGlass : lightGlass) };
-}
-
-/** The brand orange (the mascot's), deep enough for white text at 4.5:1 or better. */
-export const glassBrand = {
-  fill: "#B83A0A",
-  foreground: "#FFFFFF",
-  /** The pulsing live dot and other small accents that carry no text. */
-  accent: "#FF7A2F",
-} as const;
-
-/** The warm backdrop: peach to cream by day, deep ember to near-black by night. */
-export function glassGradient(appearance: ResolvedAppearance) {
-  return appearance === "dark"
-    ? { stops: ["#3A2214", "#22160F", "#120D0A"], glow: "#FF7A2F", glowOpacity: 0.12 }
-    : { stops: ["#FFD3AE", "#FFE6D0", "#FFF8EF"], glow: "#FFB27A", glowOpacity: 0.45 };
-}
-
-/** Rim colors: bright on the top-left edge where light catches the glass, faint elsewhere. */
-export function glassRim(appearance: ResolvedAppearance) {
-  return appearance === "dark"
-    ? { bright: "rgba(255, 255, 255, 0.34)", faint: "rgba(255, 255, 255, 0.06)" }
-    : { bright: "rgba(255, 255, 255, 0.95)", faint: "rgba(255, 255, 255, 0.35)" };
+  const { primaryHover: _hover, primaryDisabled: _disabled, ...web } =
+    webTokensForAppearance(appearance);
+  return { ...tokens, ...web, ...webSurfaces(appearance) };
 }
 
 /**
- * A frosted surface for bubbles and cards: translucent fill, a 1px edge that is brighter on top
- * and left (a cheap specular highlight), and a soft iOS shadow. Android skips elevation, which
- * would darken through a translucent fill.
+ * The primary action fill (send, call, take over), as the web's default button draws it:
+ * the ink colour with the page colour on top. Read at render, so it follows the appearance.
  */
-export function glassSurfaceStyle(tokens: ColorTokens, appearance: ResolvedAppearance) {
-  const rim = glassRim(appearance);
+export const glassBrand = {
+  get fill() {
+    return currentWebTokens().primary;
+  },
+  get foreground() {
+    return currentWebTokens().primaryForeground;
+  },
+  /** The pulsing live dot and other small accents that carry no text. */
+  get accent() {
+    return currentWebTokens().statusWorking;
+  },
+};
+
+// appearance.ts registers its resolver here, so this module stays free of an import cycle.
+let currentAppearance: () => ResolvedAppearance = () => "dark";
+
+export function registerAppearanceResolver(resolve: () => ResolvedAppearance) {
+  currentAppearance = resolve;
+}
+
+function currentWebTokens() {
+  return webTokensForAppearance(currentAppearance());
+}
+
+/** The page behind the thread and sign-in: the web's flat page colour, no gradient. */
+export function glassGradient(appearance: ResolvedAppearance) {
+  const page = webTokensForAppearance(appearance).background;
+  return { stops: [page, page, page], glow: page, glowOpacity: 0 };
+}
+
+/** Edge of a floating control: the web's faint top shine in dark, a 4% edge in light. */
+export function glassRim(appearance: ResolvedAppearance) {
+  return appearance === "dark"
+    ? { bright: "rgba(255, 255, 255, 0.1)", faint: "rgba(255, 255, 255, 0.06)" }
+    : { bright: "rgba(0, 0, 0, 0.06)", faint: "rgba(0, 0, 0, 0.04)" };
+}
+
+/** A filled surface for cards and replies, as the web draws `bg-muted`: flat, no rim. */
+export function glassSurfaceStyle(tokens: ColorTokens, _appearance: ResolvedAppearance) {
   return {
     backgroundColor: tokens.muted,
-    borderWidth: 1,
-    borderColor: rim.faint,
-    borderTopColor: rim.bright,
-    borderLeftColor: rim.bright,
-    ...glassShadow(appearance),
   } as const;
 }
 
+/** The web's floating-control drop (`--glass-drop`): soft on iOS, none on Android. */
 export function glassShadow(appearance: ResolvedAppearance) {
   return Platform.OS === "ios"
     ? ({
-        shadowColor: appearance === "dark" ? "#000000" : "#8A3A0A",
-        shadowOpacity: appearance === "dark" ? 0.35 : 0.12,
-        shadowRadius: 14,
-        shadowOffset: { width: 0, height: 6 },
+        shadowColor: "#000000",
+        shadowOpacity: appearance === "dark" ? 0.5 : 0.07,
+        shadowRadius: 4,
+        shadowOffset: { width: 0, height: 2 },
       } as const)
     : ({} as const);
 }
 
-/** Bubble corners: rounded like a texting thread. */
-export const BUBBLE_RADIUS = 22;
+/** Bubble corners: the web's `rounded-2xl` (16px). */
+export const BUBBLE_RADIUS = 16;
 
-/** A chat bubble: frosted glass for replies, glossy translucent orange for your own messages. */
+/** A chat bubble as the web draws it: `bg-chat-user` for yours, `bg-muted` for replies. */
 export function chatBubbleStyle(
   outgoing: boolean,
   tokens: ColorTokens,
@@ -93,18 +97,18 @@ export function chatBubbleStyle(
   if (!outgoing) return glassSurfaceStyle(tokens, appearance);
   return {
     backgroundColor: tokens.chatUser,
-    borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.06)",
-    borderTopColor: "rgba(255, 255, 255, 0.32)",
-    borderLeftColor: "rgba(255, 255, 255, 0.18)",
-    ...glassShadow(appearance),
   } as const;
 }
 
-/** The white light glass catches: specular rims, inner glow and the press sweep. */
+/** The white the press sweep uses. */
 export const glassLight = "#FFFFFF";
 
-/** Which appearance a palette is for, read from its ink: white text means dark. */
+/** Which appearance a palette is for, read from its ink: light text means dark. */
 export function tokensAppearance(tokens: Pick<ColorTokens, "foreground">): ResolvedAppearance {
-  return tokens.foreground.toUpperCase().startsWith("#FFF") ? "dark" : "light";
+  const hex = tokens.foreground.replace("#", "");
+  if (hex.length < 6) return hex.toUpperCase().startsWith("F") ? "dark" : "light";
+  const r = Number.parseInt(hex.slice(0, 2), 16);
+  const g = Number.parseInt(hex.slice(2, 4), 16);
+  const b = Number.parseInt(hex.slice(4, 6), 16);
+  return (r * 299 + g * 587 + b * 114) / 1000 > 128 ? "dark" : "light";
 }

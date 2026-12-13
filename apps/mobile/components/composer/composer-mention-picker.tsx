@@ -78,7 +78,7 @@ export function ComposerMentionPicker({
             <MentionOptionIcon mention={mention} />
             <Text
               numberOfLines={1}
-              style={{ flexShrink: 1, color: tokens.foreground, fontSize: 17 }}
+              style={{ flexShrink: 1, color: tokens.foreground, fontSize: 15 }}
             >
               {mention.name}
             </Text>
