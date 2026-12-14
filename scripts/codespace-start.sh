@@ -30,18 +30,20 @@ setenv SANDBOX_COMPUTER_EGRESS open
 # without a model of their own (an admin can still pick another in Settings). Provider keys
 # (FREE_MODEL_*_API_KEY) are optional.
 cp "$REPO/infra/compose/docker-compose.free-model.yml" docker-compose.override.yml
+# The failover gateway in front of the three free routers (mounted read-only by ai-gateway).
+rm -rf ai-gateway && cp -r "$REPO/infra/ai-gateway" ai-gateway
 setdefault RAKAZO_LOCAL_MODELS_API_KEY "fllm-$(openssl rand -hex 24)"
 setenv PI_DEFAULT_PROVIDER local
 setenv PI_DEFAULT_MODEL "auto:coding"
 setenv PI_DEFAULT_CREDENTIALS host
 setenv RAKAZO_LOCAL_MODELS "auto:coding"
-setenv RAKAZO_LOCAL_MODELS_URL "http://free-llm:4000/v1"
+setenv RAKAZO_LOCAL_MODELS_URL "http://ai-gateway:4100/v1"
 setdefault RAKAZO_LOCAL_CONTEXT_WINDOW 65536
 setdefault RAKAZO_LOCAL_MAX_TOKENS 8192
 setdefault RAKAZO_LOCAL_MODELS_NAME "ALLORA Free"
 setdefault RAKAZO_FREE_USAGE_LIMITS 1
 # The free model router image is built here, not pulled from a registry.
-docker compose --env-file .env -f docker-compose.images.yml -f docker-compose.override.yml build free-llm || true
+docker compose --env-file .env -f docker-compose.images.yml -f docker-compose.override.yml build free-llm freellm || true
 
 # Build this checkout's server code (prompts, limits, usage, free images) first, so the stack
 # never starts an image that does not know these settings. If the build fails, the upstream

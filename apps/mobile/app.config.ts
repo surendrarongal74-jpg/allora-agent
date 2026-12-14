@@ -88,7 +88,13 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       ...withoutOwner,
       ...(ownOwner ? { owner: ownOwner } : {}),
       extra: { ...result.extra, eas: { ...result.extra?.eas, projectId: ownProjectId } },
-      updates: { ...result.updates, url: `https://u.expo.dev/${ownProjectId}` },
+      updates: {
+        ...result.updates,
+        url: `https://u.expo.dev/${ownProjectId}`,
+        // Plain Gradle builds (build-allora-apk.yml) carry no EAS channel; default them to the
+        // production channel so they receive the OTA updates allora-auto-update.yml publishes.
+        requestHeaders: { "expo-channel-name": "production", ...result.updates?.requestHeaders },
+      },
     };
   } else {
     if (movedOffUpstreamBundle) {

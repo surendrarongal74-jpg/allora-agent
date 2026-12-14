@@ -25,6 +25,8 @@ jobs:
       CI: "1"
       # The server a fresh install signs up on. Set the repo variable ALLORA_SERVER_URL to change it.
       EXPO_PUBLIC_DEFAULT_SERVER_URL: ${{ vars.ALLORA_SERVER_URL || 'https://5173-agrenfs23dnn3ep3o7n2dl55lm.instabox.tech' }}
+      # Links the APK to your Expo project so it receives over-the-air updates (allora-auto-update.yml).
+      RAKAZO_EXPO_PROJECT_ID: ${{ vars.RAKAZO_EXPO_PROJECT_ID }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:

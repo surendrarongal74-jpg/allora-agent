@@ -1,0 +1,92 @@
+name: allora-auto-update
+
+# Every push to main updates ALLORA with no manual work:
+#   - phones get the new app code over the air (EAS Update), no reinstall needed
+#   - the server redeploys through its host's deploy hook
+# Each job turns itself on once its secret exists, so nothing fails before setup.
+# A cron ping also keeps a free host that sleeps when idle awake.
+#
+# Setup (Settings -> Secrets and variables -> Actions):
+#   secret EXPO_TOKEN                 https://expo.dev/settings/access-tokens (free, no card)
+#   variable RAKAZO_EXPO_PROJECT_ID   your Expo project id (also used by build-allora-apk.yml)
+#   secret ALLORA_SERVER_DEPLOY_HOOK  the deploy hook URL your server host gives you
+#   variable ALLORA_SERVER_URL        the server's public URL (already used by the APK build)
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: allora-auto-update-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  mobile-ota:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      RAKAZO_EXPO_PROJECT_ID: ${{ vars.RAKAZO_EXPO_PROJECT_ID }}
+      EXPO_PUBLIC_DEFAULT_SERVER_URL: ${{ vars.ALLORA_SERVER_URL }}
+    steps:
+      - name: Check setup
+        id: setup
+        run: |
+          if [[ -n "$EXPO_TOKEN" && -n "$RAKAZO_EXPO_PROJECT_ID" ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "OTA skipped: add the EXPO_TOKEN secret and RAKAZO_EXPO_PROJECT_ID variable to turn it on." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        if: steps.setup.outputs.ready == 'true'
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: steps.setup.outputs.ready == 'true'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        if: steps.setup.outputs.ready == 'true'
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        if: steps.setup.outputs.ready == 'true'
+        run: pnpm install --frozen-lockfile
+      - name: Publish over-the-air update
+        if: steps.setup.outputs.ready == 'true'
+        working-directory: apps/mobile
+        run: pnpm exec eas update --platform android --channel production --message "$GITHUB_SHA" --non-interactive
+
+  server-deploy:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      HOOK: ${{ secrets.ALLORA_SERVER_DEPLOY_HOOK }}
+    steps:
+      - name: Trigger server redeploy
+        run: |
+          if [[ -z "$HOOK" ]]; then
+            echo "Server deploy skipped: add the ALLORA_SERVER_DEPLOY_HOOK secret to turn it on." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          curl -fsS -X POST --retry 3 --retry-delay 10 "$HOOK" > /dev/null
+          echo "Server redeploy triggered for $GITHUB_SHA." >> "$GITHUB_STEP_SUMMARY"
+
+  keep-awake:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    env:
+      URL: ${{ vars.ALLORA_SERVER_URL }}
+    steps:
+      - name: Ping the server
+        run: |
+          [[ -z "$URL" ]] && exit 0
+          curl -fsS --max-time 60 -o /dev/null "$URL" || echo "Server did not answer this ping." >> "$GITHUB_STEP_SUMMARY"

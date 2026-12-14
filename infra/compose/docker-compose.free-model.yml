@@ -28,6 +28,15 @@ services:
       GROQ_API_KEY: ${FREE_MODEL_GROQ_API_KEY:-}
       GEMINI_API_KEY: ${FREE_MODEL_GEMINI_API_KEY:-}
       OPENROUTER_API_KEY: ${FREE_MODEL_OPENROUTER_API_KEY:-}
+      NVIDIA_API_KEY: ${FREE_MODEL_NVIDIA_API_KEY:-}
+      SAMBANOVA_API_KEY: ${FREE_MODEL_SAMBANOVA_API_KEY:-}
+      COHERE_API_KEY: ${FREE_MODEL_COHERE_API_KEY:-}
+      HUGGINGFACE_API_KEY: ${FREE_MODEL_HUGGINGFACE_API_KEY:-}
+      MODELSCOPE_API_KEY: ${FREE_MODEL_MODELSCOPE_API_KEY:-}
+      SILICONFLOW_API_KEY: ${FREE_MODEL_SILICONFLOW_API_KEY:-}
+      CEREBRAS_API_KEY: ${FREE_MODEL_CEREBRAS_API_KEY:-}
+      MISTRAL_API_KEY: ${FREE_MODEL_MISTRAL_API_KEY:-}
+      LLM7_API_KEY: ${FREE_MODEL_LLM7_API_KEY:-}
     volumes:
       - free-llm:/data
     healthcheck:
@@ -36,9 +45,95 @@ services:
       timeout: 5s
       retries: 5
 
+  # Second free router: Devansh-365/freellm (MIT), pinned to a reviewed commit.
+  freellm:
+    build:
+      context: https://github.com/Devansh-365/freellm.git#5fbcada3140fa0233f39047b66dbd0a6fa4499ce
+    image: allora/freellm:5fbcada
+    restart: unless-stopped
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 384m
+    networks:
+      - app
+    environment:
+      PORT: "3000"
+      FREELLM_API_KEY: ${RAKAZO_LOCAL_MODELS_API_KEY:?Set RAKAZO_LOCAL_MODELS_API_KEY in .env}
+      GROQ_API_KEY: ${FREE_MODEL_GROQ_API_KEY:-}
+      GEMINI_API_KEY: ${FREE_MODEL_GEMINI_API_KEY:-}
+      OPENROUTER_API_KEY: ${FREE_MODEL_OPENROUTER_API_KEY:-}
+      NVIDIA_NIM_API_KEY: ${FREE_MODEL_NVIDIA_API_KEY:-}
+      CLOUDFLARE_ACCOUNT_ID: ${FREE_MODEL_CLOUDFLARE_ACCOUNT_ID:-}
+      CLOUDFLARE_API_KEY: ${FREE_MODEL_CLOUDFLARE_API_KEY:-}
+      # Keyless Kilo free models (may train on prompts); a last resort when every key is spent.
+      KILO_ENABLED: ${FREE_MODEL_KILO_ENABLED:-true}
+
+  # Third free router: kaiser-data/free-llm-proxy-router (MIT), pinned release image.
+  llm-proxy:
+    image: ghcr.io/kaiser-data/free-llm-proxy-router:0.1.18
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 256m
+    networks:
+      - app
+    environment:
+      PROXY_AUTH_TOKEN: ${RAKAZO_LOCAL_MODELS_API_KEY:?Set RAKAZO_LOCAL_MODELS_API_KEY in .env}
+      GROQ_API_KEY: ${FREE_MODEL_GROQ_API_KEY:-}
+      GEMINI_API_KEY: ${FREE_MODEL_GEMINI_API_KEY:-}
+      OPENROUTER_API_KEY: ${FREE_MODEL_OPENROUTER_API_KEY:-}
+      NVIDIA_API_KEY: ${FREE_MODEL_NVIDIA_API_KEY:-}
+      COHERE_API_KEY: ${FREE_MODEL_COHERE_API_KEY:-}
+      HF_API_KEY: ${FREE_MODEL_HUGGINGFACE_API_KEY:-}
+      MODELSCOPE_API_KEY: ${FREE_MODEL_MODELSCOPE_API_KEY:-}
+      SILICONFLOW_API_KEY: ${FREE_MODEL_SILICONFLOW_API_KEY:-}
+      CEREBRAS_API_KEY: ${FREE_MODEL_CEREBRAS_API_KEY:-}
+      MISTRAL_API_KEY: ${FREE_MODEL_MISTRAL_API_KEY:-}
+      CLOUDFLARE_API_KEY: ${FREE_MODEL_CLOUDFLARE_API_KEY:-}
+    volumes:
+      - llm-proxy:/home/nonroot/.config
+
+  # One endpoint for ALLORA in front of all three routers: when one is rate-limited, erroring or
+  # down, the same request goes to the next (infra/ai-gateway/server.mjs). The API and worker
+  # talk only to this service.
+  ai-gateway:
+    image: node:24-alpine
+    restart: unless-stopped
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 128m
+    networks:
+      - app
+    command: ["node", "/gateway/server.mjs"]
+    volumes:
+      - ./ai-gateway:/gateway:ro
+    environment:
+      AI_GATEWAY_PORT: "4100"
+      AI_GATEWAY_API_KEY: ${RAKAZO_LOCAL_MODELS_API_KEY:?Set RAKAZO_LOCAL_MODELS_API_KEY in .env}
+      FREE_LLM_API_KEY: ${RAKAZO_LOCAL_MODELS_API_KEY}
+      FREELLM_API_KEY: ${RAKAZO_LOCAL_MODELS_API_KEY}
+      PROXY_AUTH_TOKEN: ${RAKAZO_LOCAL_MODELS_API_KEY}
+    depends_on:
+      - free-llm
+      - freellm
+      - llm-proxy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4100/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
   api:
     depends_on:
-      free-llm:
+      ai-gateway:
         condition: service_started
     environment: &free-model-environment
       RAKAZO_LOCAL_MODELS_NAME: ${RAKAZO_LOCAL_MODELS_NAME:-ALLORA Free}
@@ -57,9 +152,10 @@ services:
 
   worker:
     depends_on:
-      free-llm:
+      ai-gateway:
         condition: service_started
     environment: *free-model-environment
 
 volumes:
   free-llm:
+  llm-proxy:
