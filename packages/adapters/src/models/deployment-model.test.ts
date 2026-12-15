@@ -29,14 +29,15 @@ describe("resolveDeploymentModel", () => {
 
   it("pairs the deployment model key with the provider it belongs to", () => {
     const both = {
+      GROQ_API_KEY: "gsk-key",
       OPENROUTER_API_KEY: "or-key",
       ANTHROPIC_API_KEY: "sk-ant-key",
       DEEPSEEK_API_KEY: "sk-deepseek-key",
     };
     expect(resolveDeploymentModel(both)).toEqual({
-      provider: "openrouter",
-      model: "anthropic/claude-haiku-5.5",
-      key: "or-key",
+      provider: "groq",
+      model: "openai/gpt-oss-120b",
+      key: "gsk-key",
       configured: true,
       hostCredentials: false,
     });

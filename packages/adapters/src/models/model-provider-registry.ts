@@ -200,10 +200,15 @@ export const modelProviders = {
   // Retired, answered with "does not exist" / "no longer available".
   groq: {
     recommendedModel: "openai/gpt-oss-120b",
-    keyCheck: { url: "https://api.groq.com/openai/v1/models", headers: bearer, rejected: unauthorized },
-    // ALLORA: Groq's free tier is the deployment default.
+    keyCheck: {
+      url: "https://api.groq.com/openai/v1/models",
+      headers: bearer,
+      rejected: unauthorized,
+    },
+    // ALLORA's deployment default. The free plan's 8K-token request cap is smaller than one agent
+    // turn, so it needs a Developer plan key.
     deployment: { keyEnv: "GROQ_API_KEY", defaultModel: "openai/gpt-oss-120b" },
-    unservedModels: ["llama-3.1-8b-instant", "llama-3.3-70b-versatile"],
+    unservedModels: ["llama-3.1-8b-instant", "llama-3.3-70b-versatile", "qwen/qwen3.6-27b"],
   },
   minimax: { recommendedModel: "MiniMax-M3", unservedModels: ["MiniMax-M2.7"] },
   "github-copilot": {

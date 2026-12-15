@@ -19,6 +19,12 @@ picks the provider and `PI_DEFAULT_MODEL` the model:
 
 Pick a vision-capable model so screenshot computer tools stay available.
 
+Groq's free plan caps one request at 8,000 tokens for `openai/gpt-oss-120b`, while one agent turn
+sends more than that (the built-in tool definitions alone are about 16,000 tokens). On a free key
+every run stops with "This connection's request limit is too small. Choose another model." Use a
+Developer plan key, another provider, or the built-in free model router as a
+[local model](#local-models) (the "Built-in free model" section of `.env.example`).
+
 A provider that authenticates from the host needs no key: for Amazon Bedrock with an ECS task,
 IRSA or EC2 instance role, opt in with `PI_DEFAULT_CREDENTIALS=host` and set
 `PI_DEFAULT_PROVIDER=amazon-bedrock`, `PI_DEFAULT_MODEL` and `AWS_REGION`. With an instance
