@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { listPiCatalog } from "../runtime/pi/models/pi-models.js";
 import {
   adminDeploymentModel,
+  deploymentModelBackups,
   deploymentModelProviders,
   matchingAdminDeploymentModel,
   resolveDeploymentModel,
@@ -221,5 +222,45 @@ describe("an admin's default for everyone", () => {
     expect(providers.find((provider) => provider.id === "anthropic")?.models).toContainEqual(
       expect.objectContaining({ id: "claude-sonnet-5" }),
     );
+  });
+});
+
+describe("the deployment's backup models", () => {
+  const keys = { GEMINI_API_KEY: "fake-gemini-key", OPENROUTER_API_KEY: "fake-openrouter-key" };
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("keeps the listed order, splitting each entry at its first colon", () => {
+    expect(
+      deploymentModelBackups({
+        ...keys,
+        PI_DEFAULT_BACKUPS:
+          " openrouter:google/gemma-4-31b-it:free , google ,openrouter:google/gemma-4-31b-it:free",
+      }),
+    ).toEqual([
+      { provider: "openrouter", modelId: "google/gemma-4-31b-it:free" },
+      { provider: "google", modelId: "gemini-3.8-flash" },
+    ]);
+  });
+
+  it("skips entries no deployment key or catalog model can serve", () => {
+    expect(
+      deploymentModelBackups({
+        ...keys,
+        PI_DEFAULT_BACKUPS:
+          "cerebras,unknown-provider:model,google:not-a-catalog-model,,google:gemini-3.8-flash",
+      }),
+    ).toEqual([{ provider: "google", modelId: "gemini-3.8-flash" }]);
+    vi.stubEnv("RAKAZO_MODEL_PROVIDER_ALLOWLIST", "openrouter");
+    expect(deploymentModelBackups({ ...keys, PI_DEFAULT_BACKUPS: "google" })).toEqual([]);
+  });
+
+  it("offers none under model credits", () => {
+    expect(
+      deploymentModelBackups({
+        ...keys,
+        PI_DEFAULT_BACKUPS: "google",
+        MODEL_CREDIT_OFFERINGS: JSON.stringify({ defaultOfferingId: null, offerings: [] }),
+      }),
+    ).toEqual([]);
   });
 });

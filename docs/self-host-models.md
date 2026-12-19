@@ -10,14 +10,39 @@ English | [简体中文](./zh-CN/self-host-models.md)
 The deployment model is used by anyone who has not connected a model of their own. `PI_DEFAULT_PROVIDER`
 picks the provider and `PI_DEFAULT_MODEL` the model:
 
-| `PI_DEFAULT_PROVIDER`  | Key                  | Default model                |
-| ---------------------- | -------------------- | ---------------------------- |
-| `groq` (default)       | `GROQ_API_KEY`       | `openai/gpt-oss-120b`        |
-| `openrouter`           | `OPENROUTER_API_KEY` | `anthropic/claude-haiku-5.5` |
-| `anthropic`            | `ANTHROPIC_API_KEY`  | `claude-sonnet-5`            |
-| `deepseek`             | `DEEPSEEK_API_KEY`   | `deepseek-flash`             |
+| `PI_DEFAULT_PROVIDER` | Key                  | Default model                |
+| --------------------- | -------------------- | ---------------------------- |
+| `groq` (default)      | `GROQ_API_KEY`       | `openai/gpt-oss-120b`        |
+| `openrouter`          | `OPENROUTER_API_KEY` | `anthropic/claude-haiku-5.5` |
+| `anthropic`           | `ANTHROPIC_API_KEY`  | `claude-sonnet-5`            |
+| `deepseek`            | `DEEPSEEK_API_KEY`   | `deepseek-flash`             |
+| `google`              | `GEMINI_API_KEY`     | `gemini-3.8-flash`           |
+| `cerebras`            | `CEREBRAS_API_KEY`   | `gpt-oss-120b`               |
+| `mistral`             | `MISTRAL_API_KEY`    | `mistral-small-latest`       |
 
 Pick a vision-capable model so screenshot computer tools stay available.
+
+### Backup models
+
+`PI_DEFAULT_BACKUPS` lists models to try, in order, when the deployment model cannot start or a
+call fails before any reply text: a rate limit (429), an exhausted quota or credit balance, a 408
+or 5xx answer, a timeout or dropped connection, or a rejected key. Other request errors do not
+switch. Each entry is `provider:model` (the model is everything after the first colon) or a bare
+provider for its default model above, and runs on that provider's key from the table. An entry
+whose key is unset, or whose model the allowlist or catalog rules out, is skipped. People who pick
+their own model use their own backups instead, and deployments with model credits ignore the list.
+
+A chain on free tiers, each rate-limited by its provider:
+
+```sh
+GROQ_API_KEY=...        # https://console.groq.com/keys
+GEMINI_API_KEY=...      # https://aistudio.google.com/apikey
+CEREBRAS_API_KEY=...    # https://cloud.cerebras.ai
+MISTRAL_API_KEY=...     # https://console.mistral.ai/api-keys
+OPENROUTER_API_KEY=...  # https://openrouter.ai/settings/keys
+PI_DEFAULT_PROVIDER=groq
+PI_DEFAULT_BACKUPS=google,cerebras,mistral,openrouter:google/gemma-4-31b-it:free
+```
 
 A provider that authenticates from the host needs no key: for Amazon Bedrock with an ECS task,
 IRSA or EC2 instance role, opt in with `PI_DEFAULT_CREDENTIALS=host` and set

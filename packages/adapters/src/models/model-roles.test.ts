@@ -225,6 +225,23 @@ describe("model roles", () => {
     ).toEqual({ primary: { provider: "local-provider", modelId: "judge" }, backups: [] });
   });
 
+  it("backs the deployment's main model with the operator's other keyed models", () => {
+    const env = {
+      GROQ_API_KEY: "fake-groq-key",
+      GEMINI_API_KEY: "fake-gemini-key",
+      PI_DEFAULT_BACKUPS: "groq,google,cerebras",
+    };
+    const deployment = { provider: "groq", model: "openai/gpt-oss-120b" };
+    expect(deploymentModelRole("main", { deployment, env }).backups).toEqual([
+      { provider: "google", modelId: "gemini-3.8-flash" },
+    ]);
+    expect(
+      deploymentModelRole("main", { settings: { modelCreditsEnabled: true }, deployment, env })
+        .backups,
+    ).toEqual([]);
+    expect(deploymentModelRole("main", { env }).backups).toEqual([]);
+  });
+
   it("uses the deployment's defaults for a member who chose nothing", async () => {
     await expect(
       effectiveModelRole(roleClient([]), scope, "main", deploymentDefaults),

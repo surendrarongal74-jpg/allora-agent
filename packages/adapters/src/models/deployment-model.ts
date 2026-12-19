@@ -68,6 +68,50 @@ export function resolveDeploymentModel(env: NodeJS.ProcessEnv = process.env) {
   };
 }
 
+/**
+ * Backup models offered to everyone on the deployment default, in order, from PI_DEFAULT_BACKUPS:
+ * comma-separated `provider:modelId` entries, or a bare provider for its default model. The model
+ * id is everything after the first colon, since ids can contain colons. An entry runs only on its
+ * provider's deployment key, so one without a key or a model the catalog cannot run is skipped.
+ * Model credits run only their approved offerings, so they take no backups.
+ */
+export function deploymentModelBackups(
+  env: NodeJS.ProcessEnv = process.env,
+): { provider: string; modelId: string }[] {
+  if (modelCreditOfferings(env)) return [];
+  const backups = new Map<string, { provider: string; modelId: string }>();
+  for (const raw of env.PI_DEFAULT_BACKUPS?.split(",") ?? []) {
+    const entry = raw.trim();
+    const colon = entry.indexOf(":");
+    const provider = (colon === -1 ? entry : entry.slice(0, colon)).trim();
+    const deployment = modelProviderDefinition(provider)?.deployment;
+    const modelId = colon === -1 ? deployment?.defaultModel : entry.slice(colon + 1).trim();
+    if (!deployment || !modelId || !env[deployment.keyEnv]?.trim()) continue;
+    if (
+      !listPiCatalog().some(
+        (model) =>
+          model.provider === provider && model.id === modelId && eligibleDeploymentModel(model),
+      )
+    )
+      continue;
+    backups.set(JSON.stringify([provider, modelId]), { provider, modelId });
+  }
+  return [...backups.values()];
+}
+
+/** The deployment key that serves a backup model offered to everyone, if it is one. */
+export function deploymentBackupKey(
+  provider: string,
+  modelId: string,
+  env: NodeJS.ProcessEnv = process.env,
+): string | undefined {
+  const offered = deploymentModelBackups(env).some(
+    (backup) => backup.provider === provider && backup.modelId === modelId,
+  );
+  const keyEnv = modelProviderDefinition(provider)?.deployment?.keyEnv;
+  return offered && keyEnv ? env[keyEnv]?.trim() : undefined;
+}
+
 export function deploymentModelUsageLookup(): ModelUsageLookup | undefined {
   const model = resolveDeploymentModel();
   return model.key ? modelProviderDefinition(model.provider)?.usageLookup?.(model.key) : undefined;

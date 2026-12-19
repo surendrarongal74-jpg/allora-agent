@@ -191,6 +191,7 @@ export const modelProviders = {
       rejected: (response) =>
         response.status === 400 ? googleKeyWasRejected(response) : unauthorized(response),
     },
+    deployment: { keyEnv: "GEMINI_API_KEY", defaultModel: "gemini-3.8-flash" },
   },
   "google-vertex": {
     recommendedModel: "gemini-4-hydrogen",
@@ -200,11 +201,17 @@ export const modelProviders = {
   // Retired, answered with "does not exist" / "no longer available".
   groq: {
     recommendedModel: "openai/gpt-oss-120b",
-    keyCheck: { url: "https://api.groq.com/openai/v1/models", headers: bearer, rejected: unauthorized },
+    keyCheck: {
+      url: "https://api.groq.com/openai/v1/models",
+      headers: bearer,
+      rejected: unauthorized,
+    },
     // ALLORA: Groq's free tier is the deployment default.
     deployment: { keyEnv: "GROQ_API_KEY", defaultModel: "openai/gpt-oss-120b" },
     unservedModels: ["llama-3.1-8b-instant", "llama-3.3-70b-versatile"],
   },
+  cerebras: { deployment: { keyEnv: "CEREBRAS_API_KEY", defaultModel: "gpt-oss-120b" } },
+  mistral: { deployment: { keyEnv: "MISTRAL_API_KEY", defaultModel: "mistral-small-latest" } },
   minimax: { recommendedModel: "MiniMax-M3", unservedModels: ["MiniMax-M2.7"] },
   "github-copilot": {
     // "Not available for integrator", the Copilot integration the registry identifies as.
