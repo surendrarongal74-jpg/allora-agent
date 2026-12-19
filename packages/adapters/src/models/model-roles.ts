@@ -11,7 +11,7 @@ import { appliedModelRole } from "@rakazo/db";
 import { resolveAutoReviewChecker } from "../approvals/auto-review.js";
 import { approvedModelCreditOffering, modelCreditOfferings } from "../model-credits/offerings.js";
 import type { SavedDeploymentModel } from "./deployment-model.js";
-import { adminDeploymentModel } from "./deployment-model.js";
+import { adminDeploymentModel, deploymentModelBackups } from "./deployment-model.js";
 import type { ModelChoice, ModelCredential } from "./model-selection.js";
 import { findConnectedModelCredential } from "./model-selection.js";
 
@@ -57,7 +57,14 @@ export function deploymentModelRole(
       backups: [],
     };
   }
-  return { primary: provider && modelId ? { provider, modelId } : null, backups: [] };
+  if (!provider || !modelId) return { primary: null, backups: [] };
+  // A credits deployment bills every call, so the operator's backup keys never serve it.
+  const backups = defaults.settings?.modelCreditsEnabled
+    ? []
+    : deploymentModelBackups(defaults.env).filter(
+        (backup) => backup.provider !== provider || backup.modelId !== modelId,
+      );
+  return { primary: { provider, modelId }, backups };
 }
 
 export type EffectiveModelRole = ModelRoleSettings & {

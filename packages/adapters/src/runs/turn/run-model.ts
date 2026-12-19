@@ -26,6 +26,7 @@ import {
 } from "../../models/credits/model-credit-observer.js";
 import type { SavedDeploymentModel } from "../../models/deployment-model.js";
 import {
+  deploymentBackupKey,
   loadAdminDeploymentModelKey,
   matchingAdminDeploymentModel,
   resolveDeploymentModel,
@@ -467,11 +468,15 @@ async function resolveModelKeyMaterial(
   }
   cloudflareProviderEnv({ provider });
   const admin = !operatorFunded && matchingAdminDeploymentModel(adminSettings, provider, modelId);
+  const operatorKey = operatorModelKey(deps, provider);
+  // Model credits bill calls to the operator's own connection, never to a backup key.
+  const backupKey = operatorKey ? undefined : deploymentBackupKey(provider, modelId);
+  const billingEnabled = (admin || backupKey) && (await modelCreditBillingEnabled(deps));
   return {
     apiKey:
-      admin && !(await modelCreditBillingEnabled(deps))
+      admin && !billingEnabled
         ? await loadAdminDeploymentModelKey(deps.secretStore, admin.cipher)
-        : operatorModelKey(deps, provider),
+        : (operatorKey ?? (billingEnabled ? undefined : backupKey)),
     redact: [],
   };
 }
@@ -574,6 +579,19 @@ export async function resolveConnectedModelKey(
         modelId,
         registerSecrets,
         { adminSettings },
+      );
+      return { credential: null, resolved };
+    }
+    // A backup the operator offers everyone runs on the deployment's key for its provider.
+    if (deploymentBackupKey(provider, modelId)) {
+      const resolved = await resolveModelKey(
+        deps,
+        scope.userId,
+        scope.spaceId,
+        null,
+        provider,
+        modelId,
+        registerSecrets,
       );
       return { credential: null, resolved };
     }
