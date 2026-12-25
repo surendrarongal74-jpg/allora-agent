@@ -125,6 +125,14 @@ export const LogoAvatar = memo(function LogoAvatar({
                   color={traits.color}
                   originalOrange={traits.originalOrange}
                 />
+                <path
+                  d="M24 39C24 25 35 18 50 18C65 18 76 25 76 39C76 52 66 61 50 61C34 61 24 52 24 39Z"
+                  fill="#FFE6D0"
+                />
+                <ellipse cx="31" cy="52" rx="5.5" ry="3.2" fill="#F48E91" opacity=".42" />
+                <ellipse cx="69" cy="52" rx="5.5" ry="3.2" fill="#F48E91" opacity=".42" />
+                <path className="logo-avatar-mouth-smile" d="M43 56Q50 64 57 56" fill="none" stroke="#241812" strokeWidth="2.7" strokeLinecap="round" />
+                <ellipse className="logo-avatar-mouth-open" cx="50" cy="59" rx="3.6" ry="0" fill="#241812" />
                 <g className="logo-avatar-gaze">
                   <g className="logo-avatar-scan">
                     {[eyes.leftCx, eyes.rightCx].map((x, index) => (
