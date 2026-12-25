@@ -1,28 +1,25 @@
 import type { ColorTokens, ResolvedAppearance } from "@rakazo/ui-tokens";
 import { Platform } from "react-native";
 
-/**
- * The mobile glass theme: frosted, translucent surfaces over a warm gradient.
- * Text keeps WCAG AA contrast: dark ink on light glass, white on the deep brand orange.
- */
+/** ALLORA 2.0 glass palette: midnight navy, cool blue glass and readable contrast. */
 const lightGlass = {
-  background: "#FFF3E6",
-  card: "rgba(255, 255, 255, 0.55)",
-  muted: "rgba(255, 255, 255, 0.62)",
-  glassFill: "rgba(255, 250, 244, 0.6)",
-  glassStroke: "rgba(255, 255, 255, 0.85)",
-  border: "rgba(120, 60, 20, 0.12)",
+  background: "#EAF0FF",
+  card: "rgba(255, 255, 255, 0.72)",
+  muted: "rgba(255, 255, 255, 0.78)",
+  glassFill: "rgba(247, 250, 255, 0.82)",
+  glassStroke: "rgba(255, 255, 255, 0.94)",
+  border: "rgba(35, 58, 104, 0.13)",
   chatUser: "rgba(184, 58, 10, 0.95)",
   chatUserForeground: "#FFFFFF",
 } as const satisfies Partial<ColorTokens>;
 
 const darkGlass = {
-  background: "#17110D",
-  card: "rgba(255, 240, 225, 0.08)",
-  muted: "rgba(255, 240, 225, 0.1)",
-  glassFill: "rgba(44, 32, 25, 0.62)",
-  glassStroke: "rgba(255, 255, 255, 0.16)",
-  border: "rgba(255, 255, 255, 0.09)",
+  background: "#17264F",
+  card: "rgba(34, 50, 88, 0.78)",
+  muted: "rgba(255, 255, 255, 0.085)",
+  glassFill: "rgba(31, 46, 82, 0.76)",
+  glassStroke: "rgba(222, 231, 255, 0.18)",
+  border: "rgba(222, 231, 255, 0.11)",
   chatUser: "rgba(184, 58, 10, 0.94)",
   chatUserForeground: "#FFFFFF",
 } as const satisfies Partial<ColorTokens>;
@@ -31,33 +28,28 @@ export function withGlass(tokens: ColorTokens, appearance: ResolvedAppearance): 
   return { ...tokens, ...(appearance === "dark" ? darkGlass : lightGlass) };
 }
 
-/** The brand orange (the mascot's), deep enough for white text at 4.5:1 or better. */
+/** Brand orange belongs to the mascot; teal is reserved for live/active accents. */
 export const glassBrand = {
   fill: "#B83A0A",
   foreground: "#FFFFFF",
-  /** The pulsing live dot and other small accents that carry no text. */
-  accent: "#FF7A2F",
+  accent: "#20C5B1",
 } as const;
 
-/** The warm backdrop: peach to cream by day, deep ember to near-black by night. */
+/** Cool atmospheric gradient shared by the native chat and inbox surfaces. */
 export function glassGradient(appearance: ResolvedAppearance) {
   return appearance === "dark"
-    ? { stops: ["#3A2214", "#22160F", "#120D0A"], glow: "#FF7A2F", glowOpacity: 0.12 }
-    : { stops: ["#FFD3AE", "#FFE6D0", "#FFF8EF"], glow: "#FFB27A", glowOpacity: 0.45 };
+    ? { stops: ["#263B70", "#1B2C58", "#111D3D"], glow: "#5278D4", glowOpacity: 0.2 }
+    : { stops: ["#DDE7FF", "#EAF0FF", "#F7F9FF"], glow: "#7395E8", glowOpacity: 0.32 };
 }
 
-/** Rim colors: bright on the top-left edge where light catches the glass, faint elsewhere. */
+/** Specular rim: a subtle cool highlight instead of a bright white outline. */
 export function glassRim(appearance: ResolvedAppearance) {
   return appearance === "dark"
-    ? { bright: "rgba(255, 255, 255, 0.34)", faint: "rgba(255, 255, 255, 0.06)" }
-    : { bright: "rgba(255, 255, 255, 0.95)", faint: "rgba(255, 255, 255, 0.35)" };
+    ? { bright: "rgba(222, 231, 255, 0.25)", faint: "rgba(222, 231, 255, 0.07)" }
+    : { bright: "rgba(255, 255, 255, 0.96)", faint: "rgba(35, 58, 104, 0.12)" };
 }
 
-/**
- * A frosted surface for bubbles and cards: translucent fill, a 1px edge that is brighter on top
- * and left (a cheap specular highlight), and a soft iOS shadow. Android skips elevation, which
- * would darken through a translucent fill.
- */
+/** Frosted surface with a restrained specular edge. */
 export function glassSurfaceStyle(tokens: ColorTokens, appearance: ResolvedAppearance) {
   const rim = glassRim(appearance);
   return {
@@ -73,18 +65,17 @@ export function glassSurfaceStyle(tokens: ColorTokens, appearance: ResolvedAppea
 export function glassShadow(appearance: ResolvedAppearance) {
   return Platform.OS === "ios"
     ? ({
-        shadowColor: appearance === "dark" ? "#000000" : "#8A3A0A",
-        shadowOpacity: appearance === "dark" ? 0.35 : 0.12,
-        shadowRadius: 14,
-        shadowOffset: { width: 0, height: 6 },
+        shadowColor: appearance === "dark" ? "#050B1B" : "#38548D",
+        shadowOpacity: appearance === "dark" ? 0.32 : 0.1,
+        shadowRadius: 16,
+        shadowOffset: { width: 0, height: 7 },
       } as const)
     : ({} as const);
 }
 
-/** Bubble corners: rounded like a texting thread. */
 export const BUBBLE_RADIUS = 22;
 
-/** A chat bubble: frosted glass for replies, glossy translucent orange for your own messages. */
+/** Assistant replies use glass; user messages retain the recognizable ALLORA orange. */
 export function chatBubbleStyle(
   outgoing: boolean,
   tokens: ColorTokens,
@@ -101,10 +92,8 @@ export function chatBubbleStyle(
   } as const;
 }
 
-/** The white light glass catches: specular rims, inner glow and the press sweep. */
 export const glassLight = "#FFFFFF";
 
-/** Which appearance a palette is for, read from its ink: white text means dark. */
 export function tokensAppearance(tokens: Pick<ColorTokens, "foreground">): ResolvedAppearance {
   return tokens.foreground.toUpperCase().startsWith("#FFF") ? "dark" : "light";
 }

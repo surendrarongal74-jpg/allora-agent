@@ -155,3 +155,81 @@ body,
   background-color: var(--primary);
   color: var(--primary-foreground);
 }
+
+
+/* ALLORA 2.0 — atmospheric navy glass workspace. Keep the existing component
+   tree and behavior; this layer only refreshes surfaces, contrast and motion. */
+:root {
+  --background: #17264f;
+  --foreground: #f7f8ff;
+  --card: #202d50;
+  --card-foreground: #f7f8ff;
+  --popover: #202d50;
+  --popover-foreground: #f7f8ff;
+  --muted: #293a63;
+  --muted-foreground: #aab6d2;
+  --border: rgb(222 231 255 / 12%);
+  --input: rgb(222 231 255 / 15%);
+  --primary: #20c5b1;
+  --primary-foreground: #092a36;
+  --sidebar: #17264f;
+  --sidebar-foreground: #f7f8ff;
+  --sidebar-accent: rgb(255 255 255 / 9%);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(222 231 255 / 10%);
+  --ring: #20c5b1;
+  --chat-top-clearance: 5.25rem;
+}
+html:has([data-space-switch="main"]),
+html:has([data-space-switch="main"]) body,
+html:has([data-space-switch="main"]) #root {
+  background: radial-gradient(ellipse at 78% 8%, rgb(70 105 184 / 24%), transparent 42%),
+    linear-gradient(145deg, #1b2c58 0%, #17264f 52%, #111d3d 100%);
+  color: #f7f8ff;
+}
+html:has([data-space-switch="main"]) [data-space-switch="sidebar"],
+html:has([data-space-switch="main"]) [data-testid="app-rail"] {
+  background: rgb(18 30 62 / 76%);
+  border-color: rgb(222 231 255 / 10%);
+  backdrop-filter: blur(28px) saturate(145%);
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+}
+html:has([data-space-switch="main"]) [data-space-switch="main"] {
+  background: transparent;
+}
+html:has([data-space-switch="main"]) [data-testid="chat-top-fade"] {
+  background: linear-gradient(180deg, rgb(23 38 79 / 96%), rgb(23 38 79 / 72%) 55%, transparent);
+}
+html:has([data-space-switch="main"]) [data-slot="card"],
+html:has([data-space-switch="main"]) [data-slot="popover-content"],
+html:has([data-space-switch="main"]) [data-slot="dialog-content"] {
+  border-color: rgb(226 235 255 / 13%);
+  background: rgb(31 44 78 / 82%);
+  color: #f7f8ff;
+  box-shadow: 0 18px 55px rgb(3 10 30 / 22%);
+  backdrop-filter: blur(26px) saturate(140%);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+}
+html:has([data-space-switch="main"]) button,
+html:has([data-space-switch="main"]) a {
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+html:has([data-space-switch="main"]) button:focus-visible,
+html:has([data-space-switch="main"]) a:focus-visible,
+html:has([data-space-switch="main"]) input:focus-visible,
+html:has([data-space-switch="main"]) textarea:focus-visible {
+  outline: 2px solid #20c5b1;
+  outline-offset: 3px;
+}
+@keyframes allora-glass-enter {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+html:has([data-space-switch="main"]) [data-space-switch="main"] > * {
+  animation: allora-glass-enter 360ms cubic-bezier(.2,.7,.2,1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has([data-space-switch="main"]) [data-space-switch="main"] > * { animation: none; }
+  html:has([data-space-switch="main"]) button,
+  html:has([data-space-switch="main"]) a { transition: none; }
+}
