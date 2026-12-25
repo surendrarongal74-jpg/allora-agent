@@ -187,7 +187,7 @@ export function SettingsRow({
       style={({ pressed }) => [
         styles.row,
         stacked && styles.compactRow,
-        pressed && Platform.OS !== "android" && styles.pressed,
+        pressed && styles.pressed,
         dimmed && styles.dimmed,
       ]}
     >
@@ -254,14 +254,16 @@ function createSettingsStyles() {
       borderRadius: 16,
       borderCurve: "continuous",
       overflow: "hidden",
-      backgroundColor: native.groupedCell,
+      backgroundColor: tokens.glassFill,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: tokens.glassStroke,
     },
     separator: {
       // iOS draws sheets scaled down slightly, which makes a one-pixel line fall between
       // pixels and vanish at some offsets. Two pixels always leave at least one visible.
       height: StyleSheet.hairlineWidth * 2,
       marginStart: 16,
-      backgroundColor: native.separator,
+      backgroundColor: tokens.glassStroke,
     },
     row: {
       minHeight: 52,
@@ -286,7 +288,7 @@ function createSettingsStyles() {
     value: { flexShrink: 1, color: native.secondaryLabel, fontSize: 17 },
     // A long value truncates instead of pushing the title out of the row.
     inlineValue: { maxWidth: "60%" },
-    pressed: { backgroundColor: native.fillPressed },
+    pressed: { backgroundColor: tokens.muted, opacity: 0.92 },
     dimmed: { opacity: 0.45 },
   });
 }
