@@ -13,7 +13,7 @@ export function createInboxStyles() {
   return StyleSheet.create({
     screen: {
       flex: 1,
-      backgroundColor: native.page,
+      backgroundColor: tokens.background,
     },
     centered: {
       alignItems: "center",
