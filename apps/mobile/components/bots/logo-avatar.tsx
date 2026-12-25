@@ -119,6 +119,12 @@ export function LogoAvatar({
     matrix: [1, 0, 0, 1, frame.value.pointerX, frame.value.pointerY],
   }));
   const selection = useAnimatedProps(() => ({ opacity: frame.value.selection }));
+  const mouthSmile = useAnimatedProps(() => ({
+    opacity: activity === "writing" && frame.value.bodyY > 0.4 ? 0 : 1,
+  }));
+  const mouthOpen = useAnimatedProps(() => ({
+    ry: activity === "writing" ? 0.7 + Math.abs(frame.value.bodyY) * 1.5 : 0,
+  }));
   const stroke = Math.max(2.4, 100 / Math.max(1, size));
   const compact = size <= 38;
   const artwork = (
@@ -306,6 +312,12 @@ export function LogoAvatar({
             <Path d={LOGO_BODY_PATH} fill={`url(#fill-${id})`} />
             <Path d={LOGO_BODY_PATH} fill={`url(#shade-${id})`} />
             <Path d={LOGO_BODY_PATH} fill={`url(#light-${id})`} />
+            <Path
+              d="M24 39C24 25 35 18 50 18C65 18 76 25 76 39C76 52 66 61 50 61C34 61 24 52 24 39Z"
+              fill="#FFE6D0"
+            />
+            <Ellipse cx={31} cy={52} rx={5.5} ry={3.2} fill="#F48E91" opacity={0.42} />
+            <Ellipse cx={69} cy={52} rx={5.5} ry={3.2} fill="#F48E91" opacity={0.42} />
             <G clipPath={`url(#body-${id})`}>
               <Path
                 d={LOGO_BODY_PATH}
@@ -327,6 +339,21 @@ export function LogoAvatar({
           </G>
           <AnimatedEllipse animatedProps={leftEye} rx={eyes.width / 2} fill={eyeInk} />
           <AnimatedEllipse animatedProps={rightEye} rx={eyes.width / 2} fill={eyeInk} />
+          <AnimatedPath
+            animatedProps={mouthSmile}
+            d="M43 56Q50 64 57 56"
+            fill="none"
+            stroke="#241812"
+            strokeWidth={2.7}
+            strokeLinecap="round"
+          />
+          <AnimatedEllipse
+            animatedProps={mouthOpen}
+            cx={50}
+            cy={59}
+            rx={3.6}
+            fill="#241812"
+          />
           {size >= 24 ? (
             <G
               fill="none"
