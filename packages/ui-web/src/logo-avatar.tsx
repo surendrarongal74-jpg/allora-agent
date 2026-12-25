@@ -132,7 +132,7 @@ export const LogoAvatar = memo(function LogoAvatar({
                 <ellipse cx="31" cy="52" rx="5.5" ry="3.2" fill="#F48E91" opacity=".42" />
                 <ellipse cx="69" cy="52" rx="5.5" ry="3.2" fill="#F48E91" opacity=".42" />
                 <path className="logo-avatar-mouth-smile" d="M43 56Q50 64 57 56" fill="none" stroke="#241812" strokeWidth="2.7" strokeLinecap="round" />
-                <ellipse className="logo-avatar-mouth-open" cx="50" cy="59" rx="3.6" ry="0" fill="#241812" />
+                <ellipse className="logo-avatar-mouth-open" cx="50" cy="59" rx="3.6" ry="2.4" fill="#241812" />
                 <g className="logo-avatar-gaze">
                   <g className="logo-avatar-scan">
                     {[eyes.leftCx, eyes.rightCx].map((x, index) => (
