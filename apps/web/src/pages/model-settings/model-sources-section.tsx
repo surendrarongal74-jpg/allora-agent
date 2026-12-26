@@ -1,6 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import { Cloud, Cpu, Sparkles } from "lucide-react";
 import { useState } from "react";
+import type { ReactNode } from "react";
 import type { ModelCredential } from "../../lib/models/model-auth";
 import type { ConnectableProvider } from "./role-model-picker";
 import { ProvidersSection } from "./providers-section";
@@ -52,7 +53,7 @@ export function ModelSourcesSection({
   disabled?: boolean;
   onAdd: (provider: ConnectableProvider) => void;
   onOpen: (credential: ModelCredential) => void;
-  panel?: React.ReactNode;
+  panel?: ReactNode;
 }) {
   const [source, setSource] = useState<Source>("cloud");
   const localCredentials = credentials.filter((entry) => entry.provider === "local");
