@@ -18,3 +18,16 @@ android {
 dependencies {
   implementation 'net.java.dev.jna:jna:5.17.0@aar'
 }
+
+tasks.register("buildPhononNative", Exec) {
+  workingDir projectDir
+  commandLine "bash", file("build-phonon-android.sh").absolutePath
+  onlyIf {
+    !file("android/src/main/jniLibs/arm64-v8a/libptts_ffi.so").isFile() ||
+      !file("android/src/main/jniLibs/x86_64/libptts_ffi.so").isFile()
+  }
+}
+
+tasks.named("preBuild").configure {
+  dependsOn("buildPhononNative")
+}
