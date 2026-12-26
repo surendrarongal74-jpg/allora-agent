@@ -8,6 +8,7 @@ import { useParams, useSearchParams } from "react-router-dom";
 import { useBilling } from "../../../components/billing/SubscriptionGate";
 import { IconTooltip } from "../../../components/IconTooltip";
 import { InviteDialog } from "../../../components/spaces/InviteDialog";
+import { TryAppButton } from "../../../components/TryAppButton";
 import { WindowChrome } from "../../../components/WindowChrome";
 import { desktopBridge, windowChromeKind } from "../../../lib/platform/desktop";
 
@@ -131,6 +132,7 @@ export function ChatHeader({
             </Button>
           </IconTooltip>
         ) : null}
+        <TryAppButton />
       </div>
       {referral ? (
         <InviteDialog referral={referral} open={inviteOpen} onOpenChange={setInviteOpen} />
