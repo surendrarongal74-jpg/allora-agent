@@ -55,8 +55,13 @@ class RakazoPhononModule : Module() {
           track.play()
           tts?.speak(text) { pcm ->
             if (stopRequested.get()) return@speak false
-            val written = track.write(pcm, 0, pcm.size, AudioTrack.WRITE_BLOCKING)
-            written > 0 && !stopRequested.get()
+            var offset = 0
+            while (offset < pcm.size && !stopRequested.get()) {
+              val written = track.write(pcm, offset, pcm.size - offset, AudioTrack.WRITE_BLOCKING)
+              if (written <= 0) return@speak false
+              offset += written
+            }
+            offset == pcm.size && !stopRequested.get()
           }
         } finally {
           try { track.pause(); track.flush(); track.stop() } catch (_: Throwable) {}
@@ -74,8 +79,9 @@ class RakazoPhononModule : Module() {
     }
 
     AsyncFunction("unload") {
+      stopRequested.set(true)
+      try { activeTrack?.pause(); activeTrack?.flush() } catch (_: Throwable) {}
       synchronized(lock) {
-        stopRequested.set(true)
         tts?.close()
         tts = null
       }
@@ -84,8 +90,9 @@ class RakazoPhononModule : Module() {
 
     OnDestroy {
       stopRequested.set(true)
+      try { activeTrack?.pause(); activeTrack?.flush() } catch (_: Throwable) {}
       synchronized(lock) {
-        try { activeTrack?.pause(); activeTrack?.flush(); activeTrack?.release() } catch (_: Throwable) {}
+        try { activeTrack?.release() } catch (_: Throwable) {}
         activeTrack = null
         tts?.close()
         tts = null
