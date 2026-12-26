@@ -40,7 +40,8 @@ import { ModelRoleSettings, useModelRole } from "./ModelRoleSettings";
 import { MediaModelSettings } from "./media-model-settings";
 import { ModelSettingsPanel } from "./model-settings-panel";
 import { ProviderPage } from "./provider-page";
-import { ConnectionNameField, ProvidersSection } from "./providers-section";
+import { ModelSourcesSection } from "./model-sources-section";
+import { ConnectionNameField } from "./providers-section";
 import type { ConnectableProvider } from "./role-model-picker";
 import { SpaceBotsModelButton } from "./space-bots-model";
 import { useModelSettings } from "./use-model-settings";
@@ -455,7 +456,7 @@ export function ModelSettingsOverlay({
             />
           )}
           {scope === "space" || firstConnection ? null : (
-            <ProvidersSection
+            <ModelSourcesSection
               credentials={credentials}
               providers={allProviders}
               name={connectionName}
