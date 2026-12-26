@@ -78,6 +78,11 @@ vi.mock("../api/api", () => ({
 vi.mock("../api/api-server", () => ({
   subscribeConfirmedSpaceSwitch: vi.fn(() => () => {}),
 }));
+vi.mock("./phonon", () => ({
+  phononStatus: () => ({ available: false, installed: false }),
+  speakPhononEnglish: vi.fn(async () => false),
+  stopPhononSpeech: vi.fn(),
+}));
 
 async function waitFor(predicate: () => boolean, attempts = 50): Promise<void> {
   for (let i = 0; i < attempts; i++) {
