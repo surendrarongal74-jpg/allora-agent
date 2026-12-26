@@ -29,6 +29,7 @@ import { errorText, voiceAccountErrorText } from "../api/user-error";
 import { promptAiConsent } from "../settings/ai-consent";
 import { voiceForBot } from "./bot-voices";
 import { loadDeviceVoiceEnabled, subscribeDeviceVoiceChoice } from "./device-voice";
+import { getActiveUiLocale } from "../i18n/i18n";
 import { phononStatus, speakPhononEnglish, stopPhononSpeech } from "./phonon";
 
 /** Who is speaking, for the dock: it is mounted outside any one thread's bot list. */
@@ -658,7 +659,8 @@ async function loadExpoSpeech(): Promise<typeof ExpoSpeech> {
 
 function isPhononEnglishText(text: string): boolean {
   const value = text.trim();
-  return value.length > 0 && /[A-Za-z]/.test(value) &&
+  return getActiveUiLocale().toLowerCase().startsWith("en") &&
+    value.length > 0 && /[A-Za-z]/.test(value) &&
     /^[\p{Script=Latin}\p{N}\p{P}\p{Z}\p{S}]+$/u.test(value);
 }
 
