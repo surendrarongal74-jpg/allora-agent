@@ -85,9 +85,9 @@ export function productionDeps({
   };
   const own: CallDeps = {
     dictate: dictateTurn,
-    record: async (signal) => {
+    record: async (signal, onLevel) => {
       await ensureVoiceConsent(await callContext());
-      return recordClip(signal);
+      return recordClip(signal, undefined, onLevel);
     },
     transcribe: async (clip, signal) =>
       transcribeClip(clip, signal, await callContext(), { callId: sessionCallId, autoLanguage }),
