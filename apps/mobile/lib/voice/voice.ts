@@ -659,7 +659,7 @@ async function loadExpoSpeech(): Promise<typeof ExpoSpeech> {
 function isPhononEnglishText(text: string): boolean {
   const value = text.trim();
   return value.length > 0 && /[A-Za-z]/.test(value) &&
-    /^[\\p{Script=Latin}\\p{N}\\p{P}\\p{Z}\\p{S}]+$/u.test(value);
+    /^[\p{Script=Latin}\p{N}\p{P}\p{Z}\p{S}]+$/u.test(value);
 }
 
 function speakOneUtterance(Speech: typeof ExpoSpeech, text: string, voice?: string): Promise<void> {
