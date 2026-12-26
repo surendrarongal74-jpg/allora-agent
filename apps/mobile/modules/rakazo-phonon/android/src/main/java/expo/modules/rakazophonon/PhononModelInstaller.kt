@@ -49,7 +49,9 @@ internal class PhononModelInstaller(private val context: Context) {
         val expectedOid = entry.optString("oid")
         require(expectedOid.isNotBlank()) { "No integrity metadata for $name" }
         val lfs = entry.optJSONObject("lfs")
-        val expectedSha256 = lfs?.optString("sha256")?.takeIf { it.matches(Regex("[a-fA-F0-9]{64}")) }
+        val lfsOid = lfs?.optString("sha256")?.takeIf { it.isNotBlank() }
+          ?: lfs?.optString("oid")?.removePrefix("sha256:")?.takeIf { it.isNotBlank() }
+        val expectedSha256 = lfsOid?.takeIf { it.matches(Regex("[a-fA-F0-9]{64}")) }
         val declaredSize = entry.optLong("size", -1L)
         require(declaredSize in 1..MAX_FILE_BYTES) { "Unexpected file size for $name" }
         val target = File(staging, name)
