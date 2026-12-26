@@ -251,7 +251,7 @@ function Waveform({ phase, muted, level }: { phase: CallPhase; muted: boolean; l
         <Animated.View key={`bar-${index + 1}`} style={{
           width: 4, height, borderRadius: 3,
           backgroundColor: still ? tokens.mutedForeground : tokens.accent,
-          transform: [{ scaleY: phase === "listening" && !muted ? Math.max(0.16, level * (0.45 + (index % 3) * 0.2)) : (values[index] ?? 1) }],
+          transform: [{ scaleY: phase === "listening" && !muted && level !== null ? Math.max(0.16, level * (0.45 + (index % 3) * 0.2)) : (values[index] ?? 1) }],
         }} />
       ))}
     </View>
