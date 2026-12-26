@@ -690,6 +690,35 @@ export default function SignIn() {
                             </Text>
                           </Pressable>
                         </View>
+                        {mode !== "forgot" ? (
+                          <Text
+                            style={{
+                              color: tokens.mutedForeground,
+                              fontSize: 13,
+                              lineHeight: 18,
+                              marginTop: 16,
+                              textAlign: "center",
+                            }}
+                          >
+                            {t`By continuing you agree to the`}{" "}
+                            <Text
+                              accessibilityRole="link"
+                              onPress={() => router.push("/terms")}
+                              style={{ color: tokens.foreground, fontWeight: "600" }}
+                            >
+                              {t`Terms`}
+                            </Text>{" "}
+                            {t`and`}{" "}
+                            <Text
+                              accessibilityRole="link"
+                              onPress={() => router.push("/privacy-policy")}
+                              style={{ color: tokens.foreground, fontWeight: "600" }}
+                            >
+                              {t`Privacy Policy`}
+                            </Text>
+                            .
+                          </Text>
+                        ) : null}
                       </>
                     ) : null}
                   </>
