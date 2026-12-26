@@ -134,7 +134,7 @@ export function CallCard() {
         <Text style={[styles.hint, { color: tokens.mutedForeground }]}>
           {call.muted ? t`Turn your microphone back on to speak` : call.phase === "speaking" ? t`You can interrupt anytime` : call.phase === "thinking" ? t`Putting a response together` : t`Go ahead, I'm listening`}
         </Text>
-        <Waveform phase={call.phase} muted={call.muted} />
+        <Waveform phase={call.phase} muted={call.muted} level={call.inputLevel} />
       </View>
 
       {caption || call.transcriptOpen ? (
@@ -226,11 +226,11 @@ function RoundButton({
   );
 }
 
-function Waveform({ phase, muted }: { phase: CallPhase; muted: boolean }) {
+function Waveform({ phase, muted, level }: { phase: CallPhase; muted: boolean; level: number }) {
   const tokens = useMobileTokens();
   const reduceMotion = useReducedMotion();
   const values = useRef(BARS.map(() => new Animated.Value(0.28))).current;
-  const still = muted || phase === "thinking" || reduceMotion;
+  const still = muted || phase !== "listening" || reduceMotion;
   useEffect(() => {
     if (still) {
       for (const value of values) value.setValue(0.28);
@@ -251,7 +251,7 @@ function Waveform({ phase, muted }: { phase: CallPhase; muted: boolean }) {
         <Animated.View key={`bar-${index + 1}`} style={{
           width: 4, height, borderRadius: 3,
           backgroundColor: still ? tokens.mutedForeground : tokens.accent,
-          transform: [{ scaleY: values[index] ?? 1 }],
+          transform: [{ scaleY: phase === "listening" && !muted ? Math.max(0.16, level * (0.45 + (index % 3) * 0.2)) : (values[index] ?? 1) }],
         }} />
       ))}
     </View>
