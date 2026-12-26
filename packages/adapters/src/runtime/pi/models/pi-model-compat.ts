@@ -49,6 +49,19 @@ export function applyPiModelCompatibility(models: MutableModels): MutableModels 
     );
     models.setProvider({ ...compatible, getModels: () => systemModels });
   }
+  // Pi sends `store: false` on chat completions unless a model opts out, and only OpenAI's
+  // own endpoints accept the field. Groq (the deployment default) and other strict hosts
+  // reject the whole request ("body: Unrecognized key: \"store\""), so every chat-completions
+  // model outside OpenAI's endpoints opts out unless its catalog already decided.
+  for (const compatible of models.getProviders?.() ?? []) {
+    if (STORE_PROVIDERS.has(compatible.id)) continue;
+    const original = compatible.getModels();
+    if (!original.some(defaultsToStore)) continue;
+    const storeless = original.map((model) =>
+      defaultsToStore(model) ? { ...model, compat: { ...model.compat, supportsStore: false } } : model,
+    );
+    models.setProvider({ ...compatible, getModels: () => storeless });
+  }
   const getModel = models.getModel.bind(models);
   models.getModel = (provider, id) => getModel(canonicalPiProviderId(provider), id);
   const getProvider = models.getProvider?.bind(models);
@@ -57,6 +70,16 @@ export function applyPiModelCompatibility(models: MutableModels): MutableModels 
 }
 
 const DEVELOPER_ROLE_PROVIDERS = new Set(["openai", "azure", "openrouter"]);
+
+/** Providers whose chat-completions endpoints accept OpenAI's `store` field. */
+const STORE_PROVIDERS = new Set(["openai", "azure"]);
+
+/** A chat-completions model whose catalog leaves `store` to pi's default (sent). */
+function defaultsToStore(model: Model<Api>): boolean {
+  if (model.api !== "openai-completions") return false;
+  const compat = model.compat as { supportsStore?: boolean } | undefined;
+  return compat?.supportsStore === undefined;
+}
 
 /** A reasoning chat-completions model that pi would send the developer role by default. */
 function defaultsToDeveloperRole(model: Model<Api>): boolean {

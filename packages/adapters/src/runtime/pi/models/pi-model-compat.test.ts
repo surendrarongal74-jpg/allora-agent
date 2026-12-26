@@ -87,3 +87,35 @@ it.each([
   expect(result.errorMessage).toBeUndefined();
   expect(thinkingLevel).toBe("HIGH");
 });
+
+// Observed: 400 invalid_request_error "body: Unrecognized key: \"store\"" from Groq, which made
+// every run on the deployment default (ALLORA Free) fail before its first token.
+it.each([
+  ["groq", "openai/gpt-oss-120b"],
+  ["groq", "openai/gpt-oss-20b"],
+])("leaves OpenAI's store field out of %s %s requests", async (provider, id) => {
+  const models = applyPiModelCompatibility(builtinModels());
+  const model = models.getModel(provider, id);
+  expect(model).toBeDefined();
+  if (!model) return;
+  let body: Record<string, unknown> = {};
+  const result = await models
+    .streamSimple(
+      model,
+      { messages: [{ role: "user", content: "Fixture request.", timestamp: 1 }] },
+      {
+        apiKey: "fixture-key",
+        maxRetries: 0,
+        fetch: async (_input, init) => {
+          body = JSON.parse(String(init?.body)) as Record<string, unknown>;
+          return new Response(
+            'data: {"choices":[{"index":0,"delta":{"content":"Ready"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n',
+            { headers: { "content-type": "text/event-stream" } },
+          );
+        },
+      },
+    )
+    .result();
+  expect(result.errorMessage).toBeUndefined();
+  expect(body).not.toHaveProperty("store");
+});
