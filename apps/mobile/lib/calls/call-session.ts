@@ -46,6 +46,8 @@ export type CallState = {
   caption: string;
   heard: string;
   exchanges: CallExchange[];
+  /** Normalized microphone input level, sampled from the active recorder. */
+  inputLevel: number;
 };
 
 /** What one microphone session reports back: a running guess, then the finished turn. */
@@ -63,7 +65,7 @@ export type CallDeps = {
    * Fallback when the device cannot: record a clip and send it to the voice provider. Asks for
    * voice data sharing first, so it can throw AiConsentBlocked before the microphone opens.
    */
-  record: (signal: AbortSignal) => Promise<VoiceClip | null>;
+  record: (signal: AbortSignal, onLevel?: (level: number) => void) => Promise<VoiceClip | null>;
   transcribe: (clip: VoiceClip, signal: AbortSignal) => Promise<string>;
   /** Resolves with the run the message started, so only that run's reply is spoken. */
   send: (botId: string, text: string, clientNonce: string) => Promise<string | undefined>;
@@ -243,6 +245,7 @@ export function startCall(
     caption: "",
     heard: "",
     exchanges: [],
+    inputLevel: 0,
   };
   // An ended call's watcher can still deliver a buffered snapshot; it must not reach this call.
   const watchedCallId = callId;
@@ -479,7 +482,8 @@ async function openMic(): Promise<void> {
       });
       return;
     }
-    const clip = await deps.record(controller.signal);
+    const clip = await deps.record(controller.signal, (inputLevel) => set({ inputLevel }));
+    set({ inputLevel: 0 });
     if (!mine()) return;
     let text = "";
     if (clip) {
