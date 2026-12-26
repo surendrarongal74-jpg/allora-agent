@@ -19,7 +19,7 @@ import { bestEffort } from "@rakazo/logging/best-effort";
 import { isCancelledError } from "@tanstack/react-query";
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, ScrollView, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Platform, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { DisclosureRow } from "../../components/models/model-connection-fields";
 import { VoiceModelConnectionActions } from "../../components/models/voice-model-connection-actions";
@@ -47,6 +47,8 @@ import { queryClient, rpcQuery } from "../../lib/query/query";
 import type { SettingsTarget } from "../../lib/query/settings-target";
 import { settingsRpc, settingsTarget } from "../../lib/query/settings-target";
 import { loadDeviceVoiceEnabled, saveDeviceVoiceEnabled } from "../../lib/voice/device-voice";
+import { installPhononEnglish, phononStatus } from "../../lib/voice/phonon";
+import type { PhononProgress } from "../../lib/voice/phonon";
 import { speakText } from "../../lib/voice/voice";
 import { createVoiceStyles } from "../../lib/voice/voice-settings-styles";
 
@@ -165,6 +167,8 @@ export default function VoiceSettings() {
   const loadRevision = useRef(0);
   const speechModelSave = useRef<string | null>(null);
   const [deviceVoice, setDeviceVoice] = useState(false);
+  const [phonon, setPhonon] = useState(() => phononStatus());
+  const [phononProgress, setPhononProgress] = useState<PhononProgress | null>(null);
   const [deviceVoiceReady, setDeviceVoiceReady] = useState(!deviceSettings);
   const [callSounds, setCallSounds] = useState<boolean | null>(null);
   const [waitSound, setWaitSound] = useState<boolean | null>(null);
@@ -176,7 +180,7 @@ export default function VoiceSettings() {
   // Only the first visit waits; a revisit paints what it saw last and refreshes behind it.
   const [loading, setLoading] = useState(!cached);
   const [pending, setPending] = useState<
-    "connect" | "disconnect" | "voice" | "speech" | "test" | "device-voice" | null
+    "connect" | "disconnect" | "voice" | "speech" | "test" | "device-voice" | "phonon" | null
   >(null);
   const [error, setError] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -248,6 +252,7 @@ export default function VoiceSettings() {
     useCallback(() => {
       open();
       if (!deviceSettings) return;
+      setPhonon(phononStatus());
       const revision = ++deviceVoiceRevision.current;
       void loadDeviceVoiceEnabled()
         .then((value) => {
@@ -338,6 +343,23 @@ export default function VoiceSettings() {
     } finally {
       deviceVoiceSaveInFlight.current = false;
       deviceVoiceRevision.current++;
+    }
+  }
+
+  async function downloadPhonon() {
+    if (pending !== null || phonon.installed) return;
+    setPending("phonon");
+    setError(null);
+    setPhononProgress(null);
+    try {
+      const installed = await installPhononEnglish(setPhononProgress);
+      setPhonon(phononStatus());
+      if (!installed) throw new Error("The offline voice could not be installed.");
+    } catch (err) {
+      setError(errorText(err, t`Could not download the offline English voice`));
+    } finally {
+      setPhononProgress(null);
+      setPending(null);
     }
   }
 
@@ -941,6 +963,29 @@ export default function VoiceSettings() {
             label={t`Hear a sample`}
             onPress={() => void testVoice()}
           />
+        ) : null}
+        {deviceSettings && Platform.OS === "android" ? (
+          <View style={styles.group}>
+            <View style={styles.groupRow}>
+              <View style={styles.rowCopy}>
+                <Text style={styles.cardTitle}>{t`Offline English voice`}</Text>
+                <Text style={{ color: native.secondaryLabel, fontSize: 13 }}>
+                  {phonon.installed ? t`Downloaded and ready for offline speech` : t`Optional download for offline English replies`}
+                </Text>
+              </View>
+              <NativeActionButton
+                disabled={pending !== null || phonon.installed}
+                label={phonon.installed ? t`Downloaded` : pending === "phonon" ? t`Downloading…` : t`Download`}
+                onPress={() => void downloadPhonon()}
+                prominence="secondary"
+              />
+            </View>
+            {phononProgress && phononProgress.totalBytes > 0 ? (
+              <Text style={{ color: native.secondaryLabel, fontSize: 12, paddingHorizontal: 16, paddingBottom: 12 }}>
+                {`${Math.min(100, Math.round((phononProgress.receivedBytes / phononProgress.totalBytes) * 100))}% · ${phononProgress.file}`}
+              </Text>
+            ) : null}
+          </View>
         ) : null}
         {deviceSettings ? (
           <View style={styles.group}>
