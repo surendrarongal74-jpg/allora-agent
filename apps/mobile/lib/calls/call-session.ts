@@ -47,7 +47,7 @@ export type CallState = {
   heard: string;
   exchanges: CallExchange[];
   /** Normalized microphone input level, sampled from the active recorder. */
-  inputLevel: number;
+  inputLevel: number | null;
 };
 
 /** What one microphone session reports back: a running guess, then the finished turn. */
@@ -245,7 +245,7 @@ export function startCall(
     caption: "",
     heard: "",
     exchanges: [],
-    inputLevel: 0,
+    inputLevel: null,
   };
   // An ended call's watcher can still deliver a buffered snapshot; it must not reach this call.
   const watchedCallId = callId;
@@ -483,7 +483,7 @@ async function openMic(): Promise<void> {
       return;
     }
     const clip = await deps.record(controller.signal, (inputLevel) => set({ inputLevel }));
-    set({ inputLevel: 0 });
+    set({ inputLevel: null });
     if (!mine()) return;
     let text = "";
     if (clip) {
