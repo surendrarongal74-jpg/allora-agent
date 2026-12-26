@@ -29,6 +29,7 @@ import { errorText, voiceAccountErrorText } from "../api/user-error";
 import { promptAiConsent } from "../settings/ai-consent";
 import { voiceForBot } from "./bot-voices";
 import { loadDeviceVoiceEnabled, subscribeDeviceVoiceChoice } from "./device-voice";
+import { phononStatus, speakPhononEnglish, stopPhononSpeech } from "./phonon";
 
 /** Who is speaking, for the dock: it is mounted outside any one thread's bot list. */
 export type PlaybackSpeaker = { name?: string; color?: string };
@@ -507,12 +508,19 @@ function openQueuedSpeech(opts: SpeechOptions): QueuedSpeech {
     render: async (utterance, signal) =>
       (await onDevice) ? utterance : renderUtterance(utterance, opts, await context, signal),
     play: async (clip, _utterance, signal) => {
-      const device = typeof clip === "string" ? await deviceEngine() : undefined;
+      const usePhonon =
+        typeof clip === "string" &&
+        Platform.OS === "android" &&
+        phononStatus().installed &&
+        isPhononEnglishText(clip);
+      const device = typeof clip === "string" && !usePhonon ? await deviceEngine() : undefined;
       if (signal.aborted) return;
-      const stop = () => (device ? void device.Speech.stop() : session.stop());
+      const stop = () =>
+        usePhonon ? stopPhononSpeech() : device ? void device.Speech.stop() : session.stop();
       signal.addEventListener("abort", stop, { once: true });
       try {
         if (typeof clip !== "string") await playSpeechClip(clip, session);
+        else if (usePhonon) await speakPhononEnglish(clip);
         else if (device) await speakOneUtterance(device.Speech, clip, device.voice);
       } finally {
         signal.removeEventListener("abort", stop);
@@ -561,6 +569,30 @@ async function speakOnDevice(
   // Claim the session before importing so a newer call cannot start during
   // that await and then overlap this call's remaining chunks.
   const session = startDeviceSpeechSession();
+  if (Platform.OS === "android" && phononStatus().installed && isPhononEnglishText(text)) {
+    const control: VoiceControl = {
+      pause() {},
+      resume() {},
+      stop: () => {
+        deviceSpeechSession += 1;
+        stopPhononSpeech();
+        setPlayback(IDLE_PLAYBACK, null);
+      },
+    };
+    setPlayback({ status: "playing", botId, messageId, canPause: false }, control);
+    let finished = false;
+    try {
+      for (const utterance of utterances) {
+        if (!isCurrentDeviceSpeechSession(session) || !isCurrentSpeech(mine)) return true;
+        const spoken = await speakPhononEnglish(utterance);
+        if (!spoken || !isCurrentDeviceSpeechSession(session) || !isCurrentSpeech(mine)) return true;
+      }
+      finished = isCurrentDeviceSpeechSession(session) && isCurrentSpeech(mine);
+      return true;
+    } finally {
+      releasePlayback(mine, isCurrentDeviceSpeechSession(session), finished);
+    }
+  }
   const Speech = await loadExpoSpeech();
   // Each bot keeps its own offline voice; without one the engine's default speaks.
   const voice = botId ? await voiceForBot(botId).catch(() => undefined) : undefined;
@@ -622,6 +654,12 @@ async function loadExpoSpeech(): Promise<typeof ExpoSpeech> {
     throw new Error(t`Could not play that clip.`);
   }
   return Speech as typeof ExpoSpeech;
+}
+
+function isPhononEnglishText(text: string): boolean {
+  const value = text.trim();
+  return value.length > 0 && /[A-Za-z]/.test(value) &&
+    /^[\\p{Script=Latin}\\p{N}\\p{P}\\p{Z}\\p{S}]+$/u.test(value);
 }
 
 function speakOneUtterance(Speech: typeof ExpoSpeech, text: string, voice?: string): Promise<void> {
