@@ -530,3 +530,34 @@
     animation: none;
   }
 }
+
+
+/* ALLORA mascot expression layer. The body remains vector artwork and follows the existing
+   activity clock; voice output changes only the mouth, not the underlying avatar state. */
+.logo-avatar-mouth-open {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.rakazo-logo-avatar[data-motion="true"]
+  .logo-avatar-layer[data-activity="writing"] .logo-avatar-mouth-smile {
+  opacity: 0;
+}
+.rakazo-logo-avatar[data-motion="true"]
+  .logo-avatar-layer[data-activity="writing"] .logo-avatar-mouth-open {
+  opacity: 1;
+  animation: allora-mascot-speaking 280ms ease-in-out infinite alternate;
+}
+@keyframes allora-mascot-speaking {
+  from { transform: scaleY(0.45); }
+  to { transform: scaleY(1.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-avatar-mouth-open {
+    animation: none !important;
+    transform: none;
+  }
+  .logo-avatar-mouth-smile {
+    opacity: 1 !important;
+  }
+}
