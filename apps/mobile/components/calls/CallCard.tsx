@@ -174,23 +174,31 @@ export function CallCard() {
 function VoiceHalo({ phase, muted }: { phase: CallPhase; muted: boolean }) {
   const tokens = useMobileTokens();
   const reduceMotion = useReducedMotion();
-  const pulse = useRef(new Animated.Value(0)).current;
+  const scale = useRef(new Animated.Value(1)).current;
+  const opacity = useRef(new Animated.Value(0.28)).current;
   useEffect(() => {
-    pulse.stopAnimation();
+    scale.stopAnimation();
+    opacity.stopAnimation();
     if (reduceMotion || muted || phase === "thinking") {
-      pulse.setValue(0);
+      scale.setValue(1);
+      opacity.setValue(0.28);
       return;
     }
     const duration = phase === "speaking" ? 650 : 1150;
+    const peakScale = phase === "speaking" ? 1.22 : 1.12;
     const animation = Animated.loop(Animated.sequence([
-      Animated.timing(pulse, { toValue: 1, duration, useNativeDriver: true }),
-      Animated.timing(pulse, { toValue: 0, duration, useNativeDriver: true }),
+      Animated.parallel([
+        Animated.timing(scale, { toValue: peakScale, duration, useNativeDriver: true }),
+        Animated.timing(opacity, { toValue: 0.06, duration, useNativeDriver: true }),
+      ]),
+      Animated.parallel([
+        Animated.timing(scale, { toValue: 1, duration, useNativeDriver: true }),
+        Animated.timing(opacity, { toValue: 0.28, duration, useNativeDriver: true }),
+      ]),
     ]));
     animation.start();
     return () => animation.stop();
-  }, [muted, phase, pulse, reduceMotion]);
-  const scale = pulse.interpolate({ inputRange: [0, 1], outputRange: [1, phase === "speaking" ? 1.22 : 1.12] });
-  const opacity = pulse.interpolate({ inputRange: [0, 1], outputRange: [0.28, 0.06] });
+  }, [muted, opacity, phase, reduceMotion, scale]);
   return (
     <View pointerEvents="none" style={styles.haloStage}>
       <Animated.View style={[styles.haloOuter, { borderColor: muted ? tokens.border : tokens.accent, opacity, transform: [{ scale }] }]} />
