@@ -95,3 +95,21 @@ export function tokensAppearance(tokens: Pick<ColorTokens, "foreground">): Resol
   const b = Number.parseInt(hex.slice(4, 6), 16);
   return (r * 299 + g * 587 + b * 114) / 1000 > 128 ? "dark" : "light";
 }
+
+
+// appearance.ts registers its resolver here, so this module stays free of an import cycle.
+let currentAppearance: () => ResolvedAppearance = () => "dark";
+
+export function registerAppearanceResolver(resolve: () => ResolvedAppearance) {
+  currentAppearance = resolve;
+}
+
+/** The appearance the app currently resolves to. */
+export function resolvedGlassAppearance(): ResolvedAppearance {
+  return currentAppearance();
+}
+
+
+
+
+
