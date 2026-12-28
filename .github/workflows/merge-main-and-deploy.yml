@@ -1,0 +1,30 @@
+name: merge-main-and-deploy
+on:
+  push:
+    branches: [all-branches]
+    paths: ['.github/workflows/merge-main-and-deploy.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: all-branches
+          fetch-depth: 0
+      - name: Merge main into all-branches
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git merge -X theirs --no-edit origin/main
+          git push origin HEAD:all-branches
+      - name: Build server images and APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run build-server-images.yml --ref all-branches -R ${{ github.repository }}
+          gh workflow run build-allora-apk.yml --ref all-branches -R ${{ github.repository }}
