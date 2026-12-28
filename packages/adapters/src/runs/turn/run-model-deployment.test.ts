@@ -1,5 +1,6 @@
 import { MISSING_MODEL_RUN_ERROR } from "@rakazo/core";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { PINNED_PROVIDER_NOT_CONNECTED } from "../../models/model-selection.js";
 import type { ExecutorDeps } from "../executor/executor-deps.js";
 import { resolveConnectedModelKey, resolveModelKey } from "./run-model.js";
 
@@ -129,5 +130,40 @@ describe("the model an admin set for everyone", () => {
       ),
     ).rejects.toThrow(MISSING_MODEL_RUN_ERROR);
     expect(load).not.toHaveBeenCalled();
+  });
+});
+
+describe("a backup model the operator offers everyone", () => {
+  const stubBackup = () => {
+    vi.stubEnv("PI_DEFAULT_BACKUPS", "cerebras:gpt-oss-120b");
+    vi.stubEnv("CEREBRAS_API_KEY", "fake-cerebras-key");
+  };
+
+  it("runs on the deployment's key for its provider and redacts it", async () => {
+    stubBackup();
+    const { deps } = setup(false);
+    vi.mocked(deps.prisma.deploymentSettings.findUnique).mockResolvedValue(null);
+    const registerSecrets = vi.fn();
+    const result = await resolveConnectedModelKey(
+      deps,
+      scope,
+      "cerebras",
+      "gpt-oss-120b",
+      registerSecrets,
+      true,
+    );
+    expect(result.credential).toBeNull();
+    expect(result.resolved.apiKey).toBe("fake-cerebras-key");
+    expect(result.resolved.billing).toBe("deployment");
+    expect(registerSecrets).toHaveBeenCalledWith(["fake-cerebras-key"]);
+  });
+
+  it("serves only the listed model", async () => {
+    stubBackup();
+    const { deps } = setup(false);
+    vi.mocked(deps.prisma.deploymentSettings.findUnique).mockResolvedValue(null);
+    await expect(
+      resolveConnectedModelKey(deps, scope, "cerebras", "qwen-3.8-27b", undefined, true),
+    ).rejects.toThrow(PINNED_PROVIDER_NOT_CONNECTED);
   });
 });
